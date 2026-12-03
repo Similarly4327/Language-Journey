@@ -1,6 +1,7 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
 const csv=require('../passport-csv.js');
+const content=require('../language-journey-content/content.js');
 const {createCrashCourseProbe}=require('./app-probe.cjs');
 
 const personal={lemma:'怖い',reading:'こわい',meaning:'eng',contexts:[{example_sentence:'この本は怖いです。',example_translation:'Dit boek is eng.'}]};
@@ -57,6 +58,7 @@ test('additional senses have separate cards, one word in the export, and a round
   assert.equal(apply(app,preview.rows),true);
   const items=app.passportItems();
   assert.equal(app.passportWordCount(items),1);
+  assert.match(app.jlptProgressHtml(),/0,2 \/ 1000/);
   assert.equal(items.filter(item=>['SENSE','VOCABULARY'].includes(item.record_type)).length,2);
   assert.equal(app.passportImportPlan(csv.exportCSV({items})).valid,true);
   const fresh=createCrashCourseProbe(),roundTrip=plan(fresh,items);
@@ -76,4 +78,41 @@ test('supplementary context on a seen word preserves its existing Recall eligibi
   assert.equal(app.state.passportKnowledge.entries[0].contextOnly,true);
   assert.ok(!app.recallCards('jp-nl').some(card=>card.id===seen.id));
   assert.match(app.dictionaryArticleHtml(seen),/Een tas die je draagt/);
+});
+
+test('eleven confirmed lexemes move 292 to 303 and contribute 2.2 word equivalents without reviews',()=>{
+  const introducedVocabIds=content.vocabCatalog.filter(word=>!word.legacy).slice(0,292).map(word=>word.id);
+  const sharedStorage=new Map();
+  const app=createCrashCourseProbe({sharedStorage,savedState:{introducedVocabIds}});
+  const entries=[...'あいうえおかきくけこさ'].map(kana=>({lemma:`テスト${kana}`,reading:`てすと${kana}`,meaning:`testwoord ${kana}`}));
+  const preview=plan(app,entries);
+  assert.equal(preview.valid,true);
+  assert.equal(app.knowledgeSnapshot().vocab,292);
+  assert.equal(apply(app,preview.rows),true);
+  assert.equal(app.knowledgeSnapshot().vocab,303);
+  assert.equal(app.passportWordCount(app.passportItems()),303);
+  assert.match(app.jlptProgressHtml(),/2,2 \/ 1000/);
+  assert.deepEqual(Object.keys(app.state.jlptMilestones.attempts),[]);
+  assert.deepEqual(Object.keys(app.state.jlptMilestones.kanji),[]);
+  assert.deepEqual(Object.keys(app.state.flashcardProgress.cards),[]);
+  assert.equal(apply(app,plan(app,entries).rows),true);
+  const reload=createCrashCourseProbe({sharedStorage});
+  assert.equal(reload.knowledgeSnapshot().vocab,303);
+  assert.match(reload.jlptProgressHtml(),/2,2 \/ 1000/);
+  assert.equal(reload.dictionarySearch(entries[0].lemma)[0].id,'passport-1');
+  assert.ok(reload.recallCards('jp-nl').some(card=>card.id==='passport-1'));
+});
+
+test('an earlier personal import and its later course identity keep a single introduction and strongest existing evidence',()=>{
+  const {createCrashCourseProbe}=require('./app-probe.cjs');
+  const milestones=require('../language-journey-content/jlpt-milestones.js');
+  const profile=milestones.empty();
+  profile.lexemes['passport-1']={streak:3,creditUnits:3};
+  profile.lexemes['vocab-かばん']={streak:2,creditUnits:2};
+  const app=createCrashCourseProbe({savedState:{introducedVocabIds:['vocab-かばん'],jlptMilestones:profile,passportKnowledge:{version:1,entries:[{...future,id:'passport-1'}]}}});
+  assert.equal(app.knowledgeSnapshot().vocab,1);
+  assert.equal(app.passportWordCount(app.passportItems()),1);
+  assert.match(app.jlptProgressHtml(),/0,6 \/ 1000/);
+  assert.equal(app.state.jlptMilestones.lexemes['passport-1'].creditUnits,3);
+  assert.equal(app.state.jlptMilestones.lexemes['vocab-かばん'].creditUnits,2);
 });

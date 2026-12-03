@@ -1,5 +1,10 @@
 window.LanguageJourneyLocales=window.LanguageJourneyLocales||{};
 window.LanguageJourneyLocales.nl={
+  'flashcards.freeNoAnswers':'Geen vragen beantwoord.',
+  "flashcards.jumpLevel":"Spring naar level…",
+  "flashcards.freeResultStats":"Beantwoord: {total} · Direct goed: {correct} · Fout: {incorrect} · Overgeslagen: {skipped}",
+  "flashcards.freeOriginalScore":"Eerste ronde: {correct} / {total}",
+
   'passport.source':"Passport Import",
   'passport.infoLabel':"Over Language Passport",
   'passport.info':"Language Journey is de thuisbasis van jouw taalkennis. Exporteer je Language Passport en upload dit naar een AI-assistent naar keuze. Vraag om een gesprek, verhaal of oefening op jouw niveau. Neem nieuwe woorden en betekenissen weer mee naar Language Journey en oefen ze in Recall. Je kennis is van jou.",

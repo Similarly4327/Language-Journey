@@ -62,15 +62,15 @@
       B:part('まどぐち\nおとな：500えん\nこども：300えん\nきっぷ を ひとつ ください。\nタクシー：うんてんしゅ','Loket. Volwassene: 500 yen. Kind: 300 yen. Eén kaartje graag. Taxi: chauffeur.','まどぐち。おとな、ごひゃくえん。こども、さんびゃくえん。きっぷ お ひとつ ください。タクシー、うんてんしゅ。',[question('こども の きっぷ は？','300えん','500えん','100えん'),question('きっぷ を ひとつ ください。','één kaartje','twee kaartjes','drie kaartjes')],'fare-board')},
     'l13-3':{canDo:'Een korte looproute en informatie over metro en eindhalte begrijpen.',
       A:part('まっすぐ いきます。かいだん の まえ で ひだり に まがります。えき は そこ です。','Ik ga rechtdoor. Vóór de trap sla ik linksaf. Het station is daar.','まっすぐ いきます。かいだん の まえ で ひだり に まがります。えき わ そこ です。',[question('どこ で まがります か。','かいだん の まえ','ホテル の なか','でんしゃ の なか'),question('どちら に まがります か。','ひだり','みぎ','まっすぐ')]),
-      B:part('ちか：ちかてつ いりぐち ↓\nちじょう：でぐち →\nバス おりば：ホテルまえ\nしゅうてん：ホテルまえ','Ondergronds: metro-ingang beneden. Bovengronds: uitgang rechts. Uitstaphalte bus: Hotelmae. Eindhalte: Hotelmae.','ちか、ちかてつ いりぐち、した。ちじょう、でぐち、みぎ。バス おりば、ホテルまえ。しゅうてん、ホテルまえ。',[question('ちじょう の でぐち は？','みぎ','ひだり','した'),question('しゅうてん は？','ホテルまえ','くうこう','えき')],'route-map')},
+      B:part('ちか：ちかてつ いりぐち ↓\nちじょう：でぐち →\nバス おりば：ホテルまえ\nしゅうてん：ホテルまえ','Ondergronds: metro-ingang beneden. Bovengronds: uitgang rechts. Uitstaphalte bus: voor het hotel. Eindhalte: voor het hotel.','ちか、ちかてつ いりぐち、した。ちじょう、でぐち、みぎ。バス おりば、ホテルまえ。しゅうてん、ホテルまえ。',[question('ちじょう の でぐち は？','みぎ','ひだり','した'),question('しゅうてん は？','ホテルまえ','くうこう','えき')],'route-map')},
     'l13-4':{canDo:'Vertrektijden vergelijken en bestemming, spoor en vertraging op een bord lezen.',
       note:'じ en ふん zijn de bekende uur- en minutenbouwstenen. Op een bord is ホテルいき een kort label: richting hotel. Herken いき hier bij het bekende いきます.',
       A:part('しゅっぱつ の じかん を みます。でんしゃ は 10じ15ふん に でます。バス は 11じ に でます。でんしゃ の しゅっぱつ は はやい です。バス は おそい です。','Ik bekijk de vertrektijd. De trein vertrekt om 10:15. De bus vertrekt om 11:00. De trein vertrekt vroeg. De bus is later.','しゅっぱつ の じかん お みます。でんしゃ わ じゅうじ じゅうごふん に でます。バス わ じゅういちじ に でます。でんしゃ の しゅっぱつ わ はやい です。バス わ おそい です。',[question('でんしゃ の しゅっぱつ は？','10:15','11:00','10:50'),question('しゅっぱつ が はやい の は？','でんしゃ','バス')]),
       B:part('ホテルいき\nしゅっぱつ：10:15\nばん：3\nおくれ：0ふん','Richting hotel. Vertrek: 10:15. Nummer: 3. Vertraging: 0 minuten.','ホテルいき。しゅっぱつ、じゅうじ じゅうごふん。ばん、さん。おくれ、ゼロふん。',[question('おくれ は？','0ふん','15ふん','30ふん'),question('ばん は？','3','2','5')],'departure-board')},
     'l13-5':{canDo:'Een complete eenvoudige reis met trein, overstap en bus naar het hotel volgen.',
       integrationModels:[['えき で バス に のりかえ です。','えき で バス に のりかえ です。','Op het station is de overstap naar de bus.']],
-      A:part('くうこう から ホテル まで いきます。きっぷ は 500えん です。10じ15ふん に でんしゃ に のります。えき で おります。つぎ は バス です。11じ に バス に のります。ホテルまえ で おります。ホテル に つきます。','Ik ga van de luchthaven naar het hotel. Het kaartje kost 500 yen. Om 10:15 neem ik de trein. Ik stap uit bij het station. Daarna komt de bus. Om 11:00 neem ik de bus. Ik stap uit bij Hotelmae. Ik kom bij het hotel aan.','くうこう から ホテル まで いきます。きっぷ わ ごひゃくえん です。じゅうじ じゅうごふん に でんしゃ に のります。えき で おります。つぎ わ バス です。じゅういちじ に バス に のります。ホテルまえ で おります。ホテル に つきます。',[question('でんしゃ の あと は？','バス','タクシー','ひこうき'),question('ホテルまえ で？','おります','のります','よみます')]),
-      B:part('くうこう → えき\nでんしゃ：3ばんせん 10:15\nえき → ホテルまえ\nバス：11:00\nおりば：ホテルまえ\nしゅうてん：ホテルまえ','Luchthaven naar station. Trein: spoor 3, 10:15. Station naar Hotelmae. Bus: 11:00. Uitstaphalte en eindhalte: Hotelmae.','くうこう から えき。でんしゃ、さんばんせん、じゅうじ じゅうごふん。えき から ホテルまえ。バス、じゅういちじ。おりば、ホテルまえ。しゅうてん、ホテルまえ。',[question('バス は なんじ です か。','11:00','10:15','13:30'),question('おりば は？','ホテルまえ','くうこう','あんないじょ')],'journey-card')}
+      A:part('くうこう から ホテル まで いきます。きっぷ は 500えん です。10じ15ふん に でんしゃ に のります。えき で おります。つぎ は バス です。11じ に バス に のります。ホテルまえ で おります。ホテル に つきます。','Ik ga van de luchthaven naar het hotel. Het kaartje kost 500 yen. Om 10:15 neem ik de trein. Ik stap uit bij het station. Daarna komt de bus. Om 11:00 neem ik de bus. Ik stap uit voor het hotel. Ik kom bij het hotel aan.','くうこう から ホテル まで いきます。きっぷ わ ごひゃくえん です。じゅうじ じゅうごふん に でんしゃ に のります。えき で おります。つぎ わ バス です。じゅういちじ に バス に のります。ホテルまえ で おります。ホテル に つきます。',[question('でんしゃ の あと は？','バス','タクシー','ひこうき'),question('ホテルまえ で？','おります','のります','よみます')]),
+      B:part('くうこう → えき\nでんしゃ：3ばんせん 10:15\nえき → ホテルまえ\nバス：11:00\nおりば：ホテルまえ\nしゅうてん：ホテルまえ','Luchthaven naar station. Trein: spoor 3, 10:15. Station naar de halte voor het hotel. Bus: 11:00. Uitstaphalte en eindhalte: voor het hotel.','くうこう から えき。でんしゃ、さんばんせん、じゅうじ じゅうごふん。えき から ホテルまえ。バス、じゅういちじ。おりば、ホテルまえ。しゅうてん、ホテルまえ。',[question('バス は なんじ です か。','11:00','10:15','13:30'),question('おりば は？','ホテルまえ','くうこう','あんないじょ')],'journey-card')}
   });
   Object.assign(revisions,{
     'l14-1':{canDo:'Een reservering aangeven en de juiste gegevens voor het inchecken herkennen.',
@@ -157,8 +157,8 @@
     'ちか':['ちか に いきます。','ちか に いきます。','Ik ga ondergronds.'],
     'ちじょう':['ちじょう に いきます。','ちじょう に いきます。','Ik ga naar bovengronds.'],
     'ちかてつ':['ちかてつ に のります。','ちかてつ に のります。','Ik neem de metro.'],
-    'おりば':['おりば は ホテルまえ です。','おりば わ ホテルまえ です。','De uitstapplek is Hotelmae.'],
-    'しゅうてん':['しゅうてん は ホテルまえ です。','しゅうてん わ ホテルまえ です。','De eindhalte is Hotelmae.'],
+    'おりば':['おりば は ホテルまえ です。','おりば わ ホテルまえ です。','De uitstapplaats is voor het hotel.'],
+    'しゅうてん':['しゅうてん は ホテルまえ です。','しゅうてん わ ホテルまえ です。','De eindhalte is voor het hotel.'],
     'ホテルまえ':['ホテルまえ で おります。','ホテルまえ で おります。','Ik stap uit bij de halte voor het hotel.'],
     'でます':['でんしゃ は じゅうじ に でます。','でんしゃ わ じゅうじ に でます。','De trein vertrekt om tien uur.'],
     'はやい':['でんしゃ の しゅっぱつ は はやい です。','でんしゃ の しゅっぱつ わ はやい です。','Het vertrek van de trein is vroeg.'],
@@ -304,7 +304,7 @@
       {...dialogue('l11-4','B',[['カード です か。','カード です か。','Met kaart?'],['はい。カード で はらいます。','はい。カード で はらいます。','Ja. Ik betaal met kaart.'],['はい。','はい。','Ja.']]),roleLabels:{A:'Winkelmedewerker',B:'Klant'}},
       dialogue('l12-4','B',[['のりば は どこ です か。','のりば わ どこ です か。','Waar is de halte?'],['のりば は みぎ です。','のりば わ みぎ です。','De halte is rechts.']]),
       dialogue('l13-2','B',[['きっぷ を ひとつ ください。','きっぷ お ひとつ ください。','Eén kaartje graag.'],['500えん です。','ごひゃくえん です。','Dat is 500 yen.']]),
-      dialogue('l13-5','B',[['ホテルまえ は つぎ です か。','ホテルまえ わ つぎ です か。','Is Hotelmae de volgende halte?'],['つぎ は ホテルまえ です。','つぎ わ ホテルまえ です。','De volgende halte is Hotelmae.']]),
+      dialogue('l13-5','B',[['ホテルまえ は つぎ です か。','ホテルまえ わ つぎ です か。','Is de halte voor het hotel de volgende halte?'],['つぎ は ホテルまえ です。','つぎ わ ホテルまえ です。','De volgende halte is voor het hotel.']]),
       dialogue('l14-1','B',[['よやく が あります。','よやく が あります。','Ik heb een reservering.'],['パスポート を みせてください。','パスポート お みせてください。','Laat uw paspoort zien.'],['おねがいします。','おねがいします。','Alstublieft.']]),
       dialogue('l14-3','B',[['タオル は あります か。','タオル わ あります か。','Zijn er handdoeken?'],['タオル が あります。','タオル が あります。','Er zijn handdoeken.']]),
       dialogue('l14-4','B',[['にもつ を あずけます。おねがいします。','にもつ お あずけます。おねがいします。','Mijn bagage in bewaring, alstublieft.'],['にもつ を あずかります。','にもつ お あずかります。','Ik bewaar uw bagage.']]),

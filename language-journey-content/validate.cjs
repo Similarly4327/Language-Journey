@@ -49,6 +49,13 @@ function validate(manifest = content.manifest, options = {}) {
   const diagnostics=[];
   const add=(severity,code,message,location='curriculum')=>diagnostics.push({severity,code,message,location});
   reviewContextGlosses(manifest,add);
+  // Unknown components stay on an explicit review list; authored component
+  // data must be complete before any generator may assess that character.
+  for(const word of manifest.vocabulary||[])for(const note of word.kanjiComponents||[]){
+    if(!/^\p{Script=Han}$/u.test(note.character||'')||!String(word.kanjiForm||'').includes(note.character)||!note.meaning||!note.source||!note.reading||/[^\p{Script=Hiragana}\p{Script=Katakana}ー]/u.test(note.reading))add('ERROR','KANJI_COMPONENT_DATA','Component needs its real character, contextual kana reading, meaning contribution and source.',word.id);
+  }
+  for(const row of manifest.kanjiComponentReview||[])add('INFO','REVIEW_KANJI_COMPONENT',row.reason,row.wordId);
+  for(const row of manifest.kanjiIntroductionReview||[])add('INFO','REVIEW_KANJI_CHECK',row.reason,row.wordId);
   if(!Number.isInteger(manifest.schemaVersion)||manifest.schemaVersion<1)add('ERROR','SCHEMA_VERSION','schemaVersion must be a positive integer');
   if(typeof manifest.contentVersion!=='string'||!/^\d+\.\d+\.\d+$/.test(manifest.contentVersion))add('ERROR','CONTENT_VERSION','contentVersion must use major.minor.patch');
   const registries={vocabulary:manifest.vocabulary,grammar:manifest.grammar,patterns:manifest.patterns,lessons:manifest.lessons,exercises:manifest.exercises,readings:manifest.readings,bonus:manifest.bonus,kanji:manifest.kanji,instructions:manifest.instructions};

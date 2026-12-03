@@ -52,6 +52,10 @@ function texts() {
   }
   for(const e of content.manifest.exercises) {
     const lesson=content.manifest.lessons.find(l=>l.id===e.lessonId), p=e.payload;
+    if(e.audioPolicy==='feedback-only'){
+      for(const id of e.targetKanjiWordIds||[])add(content.vocabById[id]?.kana,lesson?.level||4,e.lessonId);
+      continue;
+    }
     if(p){for(const s of [p[1],p[2],...(p[3]||[]),e.context])add(s,lesson?.level||4,e.lessonId);if(p[0]==='fill'&&p[1].includes('___'))add(p[1].replace(/___/g,p[2]),lesson?.level||4,e.lessonId);}
   }
   for(const i of content.manifest.instructions)add(i.textJa,11,'l11-home-1');

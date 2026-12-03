@@ -1,5 +1,10 @@
 window.LanguageJourneyLocales=window.LanguageJourneyLocales||{};
 window.LanguageJourneyLocales.de={
+  'flashcards.freeNoAnswers':'Keine Fragen beantwortet.',
+  "flashcards.jumpLevel":"Zu Level springen…",
+  "flashcards.freeResultStats":"Beantwortet: {total} · Sofort richtig: {correct} · Falsch: {incorrect} · Übersprungen: {skipped}",
+  "flashcards.freeOriginalScore":"Erste Runde: {correct} / {total}",
+
   'passport.source':"Passport-Import",
   'passport.infoLabel':"Über den Language Passport",
   'passport.info':"Language Journey ist der Ort für dein Sprachwissen. Exportiere deinen Language Passport und teile ihn mit einem KI-Assistenten deiner Wahl. Bitte um ein Gespräch, eine Geschichte oder eine Übung auf deinem Niveau. Nimm neue Wörter und Bedeutungen mit zurück und übe sie in Recall. Dein Wissen gehört dir.",

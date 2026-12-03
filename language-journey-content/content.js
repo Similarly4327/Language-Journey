@@ -13913,6 +13913,43 @@
     ['vocab-でんしゃ','電車','13-1-A'],['vocab-えき','駅','13-1-A'],
     ['vocab-みず','水','14-1-A'],['vocab-country-japan','日本',null]
   ]){const word=manifest.vocabulary.find(item=>item.id===id);if(word)Object.assign(word,{kanjiForm:form,kanjiIntroducedAt:point})}
+  // Contextual kanji notes belong to the canonical lexeme. Never infer a
+  // component's meaning from the complete word's gloss.
+  const componentNotes={
+    'vocab-でんしゃ':[['電','でん','elektriciteit'],['車','しゃ','voertuig / auto']],
+    'vocab-えき':[['駅','えき','station']], 'vocab-ひと':[['人','ひと','mens / persoon']],
+    'vocab-みず':[['水','みず','water']], 'vocab-わたし':[['私','わたし','ik']],
+    'vocab-みます':[['見','み','kijken / zien']], 'vocab-いきます':[['行','い','gaan']]
+  };
+  for(const word of manifest.vocabulary){
+    const rows=componentNotes[word.id];
+    word.kanjiComponents=rows?rows.map(([character,reading,meaning])=>({character,reading,meaning,source:'https://marugoto.jpf.go.jp/assets/docs/download/elementary1_c/MarugotoElementary1CompetencesKanjiList.pdf'})):music.components?.[word.id]||[];
+    if(rows)word.dictionaryUsage={...word.dictionaryUsage,note:word.id==='vocab-でんしゃ'?'電（でん） = elektriciteit; 車（しゃ） = voertuig / auto. Samen 電車（でんしゃ） = trein. De delen zijn een geheugensteun, geen algemene vertaalregel.':`${word.kanjiForm}（${word.reading}） = ${word.meaning}. ${rows.map(([c,r,m])=>`${c}（${r}） draagt hier ‘${m}’ bij`).join('; ')}.`};
+  }
+  // Bind every actual introduction to the existing microcheck flow, even if
+  // its kana word is already known. Existing Level 11 checks keep their IDs.
+  for(const lesson of manifest.lessons){
+    if(!lesson.didactics?.microblocks)continue;
+    for(const word of manifest.vocabulary.filter(w=>w.kanjiIntroducedAt?.startsWith(`${lesson.level}-${lesson.order}-`))){
+      if(lesson.didactics.microblocks.some(b=>b.kanjiWordIds?.includes(word.id)))continue;
+      const sourcePart=word.kanjiIntroducedAt.split('-')[2],block=lesson.didactics.microblocks.find(b=>b.sourcePart===sourcePart&&b.wordIds.length+b.grammarIds.length+(b.kanjiWordIds||[]).length<3);
+      if(!block)continue;
+      block.kanjiWordIds=[...(block.kanjiWordIds||[]),word.id];
+      const sourceId=`exercise-${lesson.id}-${word.id}-kanji`,others=manifest.vocabulary.filter(w=>w.id!==word.id&&w.reading&&w.coreOrContext!=='legacy'&&w.introducedAt&&pointOrder(w.introducedAt)<pointOrder(word.kanjiIntroducedAt)).slice(0,8);
+      const answer=`${word.meaning}（${word.reading}）`,choices=[answer,...others.filter(w=>w.meaning!==word.meaning).slice(0,2).map(w=>`${w.meaning}（${w.reading}）`)];
+      const check={sourceId,wordId:word.id,form:word.kanjiForm,reading:word.reading,meaning:word.meaning,prompt:`Welk bekend woord staat hier: ${word.kanjiForm}？`,answer,choices};
+      block.kanjiRecognitions=[...(block.kanjiRecognitions||[]),check];
+      const spellingChoices=manifest.vocabulary.filter(w=>w.kanjiForm&&w.kanjiIntroducedAt&&pointOrder(w.kanjiIntroducedAt)<=pointOrder(word.kanjiIntroducedAt)).map(w=>w.kanjiForm);
+      if(spellingChoices.length>=2)block.kanjiRecognitions.push({...check,sourceId:`${sourceId}-reverse`,prompt:`Welke schrijfwijze hoort bij ${word.reading} (${word.meaning})?`,answer:word.kanjiForm,choices:[word.kanjiForm,...spellingChoices.filter(form=>form!==word.kanjiForm).slice(-2)]});
+      if(word.id==='vocab-でんしゃ')for(const component of word.kanjiComponents){
+        const answer=`${component.meaning}（${component.reading}）`;
+        block.kanjiRecognitions.push({...check,component,sourceId:`${sourceId}-${component.character}`,prompt:`Welke betekenis draagt ${component.character} bij in ${word.kanjiForm}？`,answer,choices:[answer,...word.kanjiComponents.filter(n=>n.character!==component.character).map(n=>`${n.meaning}（${n.reading}）`),'station（えき）']});
+      }
+      for(const question of block.kanjiRecognitions.filter(q=>q.wordId===word.id))manifest.exercises.push({id:question.sourceId,lessonId:lesson.id,type:'order',payload:['order',question.prompt,question.answer,question.choices],requiredVocabIds:[word.id,...others.slice(0,2).map(w=>w.id)],requiredGrammarIds:[],targetKanjiWordIds:[word.id],audioPolicy:'feedback-only',...(question.component?{targetKanjiCharacters:[question.component.character]}:{})});
+    }
+  }
+  manifest.kanjiComponentReview=manifest.vocabulary.filter(w=>w.kanjiForm&&![...w.kanjiForm].filter(c=>/\p{Script=Han}/u.test(c)).every(c=>w.kanjiComponents.some(n=>n.character===c&&n.meaning&&n.reading))).map(w=>({wordId:w.id,form:w.kanjiForm,reason:'Verified contextual component reading/meaning missing; whole-word practice only.'}));
+  manifest.kanjiIntroductionReview=manifest.vocabulary.filter(word=>word.kanjiIntroducedAt&&!manifest.lessons.some(lesson=>lesson.didactics?.microblocks?.some(block=>block.kanjiWordIds?.includes(word.id)))).map(word=>({wordId:word.id,point:word.kanjiIntroducedAt,reason:'No spare target slot in existing lesson microblocks; keep the introduction and progress intact pending an authored lesson adjustment.'}));
   // Contextual explanations enrich the existing lexemes; `meaning` remains the quiz gloss.
   for(const [id,lessonMeaning,dictionaryUsage] of [
     ['vocab-ばん','nummer / volgnummer',{
@@ -13989,7 +14026,7 @@
     const match=v.introducedAt?.match(/^(\d+)-(\d+)/),level=match?Number(match[1]):4,order=match?Number(match[2]):null;
     const source=manifest.lessons.find(l=>l.level===level&&l.order===order&&[...(l.wordIds||[]),...(l.exampleIds||[])].includes(v.id));
     const lessonId=v.legacyLessonId||source?.id||v.lessonId||(match?`l${match[1]}-${match[2]}`:null);
-    return{id:v.id,jp:v.japanese,kana:v.reading,romaji:v.romaji,meaning:v.meaning,meanings:v.meanings,lessonMeaning:v.lessonMeaning,dictionaryUsage:v.dictionaryUsage,partOfSpeech:v.partOfSpeech,lessonId,lessonIndex:order?order-1:Number(v.legacyLessonId?.split('-')[1]||1)-1,lessonTitle:v.coreOrContext==='legacy'?legacyLessonTitles[v.legacyLessonId]||'Historische woorden':lessonById[lessonId]?.title||'',level,routeId:v.routeId||null,kanji:v.kanjiForm,kanjiReading:v.kanjiForm?v.reading:null,kanjiIntroducedAt:v.kanjiIntroducedAt,legacy:v.coreOrContext==='legacy',introducedAt:v.introducedAt,sourceModuleId:v.introducedAt?.match(/-([AB])$/)?.[1]||source?.module||null,coreOrContext:v.coreOrContext,recallCore:v.coreOrContext==='core'||v.recallCore===true,sourceFound:!!source||v.routeId==='music'};
+    return{id:v.id,jp:v.japanese,kana:v.reading,romaji:v.romaji,meaning:v.meaning,meanings:v.meanings,lessonMeaning:v.lessonMeaning,dictionaryUsage:v.dictionaryUsage,kanjiComponents:v.kanjiComponents,partOfSpeech:v.partOfSpeech,lessonId,lessonIndex:order?order-1:Number(v.legacyLessonId?.split('-')[1]||1)-1,lessonTitle:v.coreOrContext==='legacy'?legacyLessonTitles[v.legacyLessonId]||'Historische woorden':lessonById[lessonId]?.title||'',level,routeId:v.routeId||null,kanji:v.kanjiForm,kanjiReading:v.kanjiForm?v.reading:null,kanjiIntroducedAt:v.kanjiIntroducedAt,legacy:v.coreOrContext==='legacy',introducedAt:v.introducedAt,sourceModuleId:v.introducedAt?.match(/-([AB])$/)?.[1]||source?.module||null,coreOrContext:v.coreOrContext,recallCore:v.coreOrContext==='core'||v.recallCore===true,sourceFound:!!source||v.routeId==='music'};
   });
   function pointOrder(point){
     if(point==='foundation-complete'||point==='10-complete')return 10*10000+9999;

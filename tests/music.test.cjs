@@ -80,20 +80,20 @@ test('music questions share static audio for Japanese prompts, choices and kana 
   p.musicSession.practiceQuestion={word:words[0],direction:'jp-nl',prompt:words[0].jp,answer:'gevoel',choices:['gevoel','liefde','droom']};p.renderMusic(host);
   assert.equal((host.innerHTML.match(/class="audio-speaker"/g)||[]).length,1,'Dutch choices do not gain speakers');
   p.musicSession.step='kanji-practice';p.musicSession.index=0;p.musicSession.questions=[{kind:'kanji-meaning',word:words[0],prompt:words[0].kanji,answer:'gevoel',choices:['gevoel','liefde']}];p.renderMusic(host);
-  assert.match(host.innerHTML,new RegExp(`data-audio-key="${ids[0]}"`));assert.match(host.innerHTML,new RegExp(`data-reading-word="${ids[0]}"`));
+  assert.doesNotMatch(host.innerHTML,/class="audio-speaker"|data-reading-word=/,'active kanji recognition has no kana-reading answer leak');
   const reading=content.audioEntryById[ids[0]].pronunciation.audioTextKana;assert.equal(reading,words[0].kana);assert.ok(playback.resolve(content,audioManifest,ids[0],words[0].kanji));
 });
 
 test('music kanji stays preview-only until its recognition check passes, then enters mixed Recall',()=>{
   const p=createCrashCourseProbe(),host=p.element('music-host'),id=music.groups[0].find(wordId=>content.vocabById[wordId]?.kanji);p.state.screen='music';p.state.music={introduced:[...music.groups[0]],kanjiIntroduced:[],score:null};p.state.introducedVocabIds=[...music.groups[0]];
   p.musicSession.step='kanji';p.renderMusic(host);assert.equal(p.state.kanjiExposureIds.length,0);p.element('musicKanjiNext').onclick();assert.equal(p.state.kanjiExposureIds.length,0);const testedId=p.musicSession.kanjiWords[0];
-  assert.equal(p.musicSession.step,'kanji-practice');assert.ok(p.musicSession.questions.length<=5);assert.ok(p.musicSession.questions.some(q=>q.kind==='kanji-component'));
+  assert.equal(p.musicSession.step,'kanji-practice');assert.ok(p.musicSession.questions.length<=5);assert.equal(p.musicSession.questions.some(q=>q.kind==='kanji-component'),!!content.vocabById[testedId].kanjiComponents.length,'only vetted component data generates component questions');
   p.musicSession.index=p.musicSession.questions.length;p.renderMusic(host);assert.equal(p.musicSession.step,'kanji-test');
   for(const q of p.musicSession.questions.filter(q=>q.kind==='kanji-component'))p.musicSession.componentResults[q.character]=true;
   p.musicSession.index=p.musicSession.questions.length;p.musicSession.score=p.musicSession.questions.length;p.renderMusic(host);
   assert.ok(p.state.music.kanjiIntroduced.includes(testedId));assert.ok(p.state.kanjiExposureIds.includes(testedId));
   const characters=[...new Set([...content.vocabById[testedId].kanji].filter(character=>/\p{Script=Han}/u.test(character)))];
-  for(const character of characters)assert.ok(p.flashcardEligibleCards().some(card=>card.id===`kanji-card:${character}`));
+  for(const character of characters){if(content.vocabById[testedId].kanjiComponents.some(n=>n.character===character))assert.ok(p.flashcardEligibleCards().some(card=>card.id===`kanji-card:${character}`));else{assert.ok(!p.flashcardEligibleCards().some(card=>card.id===`kanji-card:${character}`));assert.ok(p.flashcardEligibleCards().some(card=>card.id===`kanji-word:${testedId}`),'unknown components fall back to whole-word recognition')}}
 });
 
 test('known song kanji follow the word groups inside the same Words learning block',()=>{

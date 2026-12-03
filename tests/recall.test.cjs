@@ -17,7 +17,7 @@ function fakeElement(id=''){
 function createRecallApp({runtimeContent=content,locale='nl',isolateEligibility=false,savedState={},savedRanks={},savedVersion=6,now=new Date(2026,2,20,12).getTime()}={}){
   const clock={now};
   const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
-  const inline=html.match(/<script>\s*([\s\S]*?)<\/script>/)[1].replace(/\}\)\(\);\s*$/,`const recallRenderFlashcardsScreen=renderFlashcardsScreen;${isolateEligibility?"flashcardEligible=card=>!!card&&!card.legacy&&(state.introducedVocabIds.includes(card.id)||rankIntroducedWord(card)||flashcardHasReviewHistory(card.id));":""}globalThis.__probe={state,rankState,vocabCatalog,vocabById,flashcardDue,flashcardDueText,flashcardNextDueAt,flashcardCounts,flashcardSelectedCards,flashcardDirections,getNextRecallDueAt,flashcardAnswerChoices,flashcardQuestionIsValid,flashcardAnswerFeedback,flashcardAnswerState,flashcardAnswerFeedbackText,flashcardRate,flashcardSkip,flashcardNextCard,revealFlashcardOptions,startFlashcardSession,pauseFlashcardSession,resumeFlashcardSession,recordVocabEncounter,renderFlashcardsScreen,registeredAudioAsset,speakerButtonHtml,audioOverlayPlacement,show,setAudioAssets(assets){japaneseAudioManifest.assets=assets},viewMarkup(){return $('flashcardView').innerHTML},setNow(value){clock.now=value},enableRender(){renderFlashcardsScreen=recallRenderFlashcardsScreen},disableRender(){renderFlashcardsScreen=()=>{}}};})();`);
+  const inline=html.match(/<script>\s*([\s\S]*?)<\/script>/)[1].replace(/\}\)\(\);\s*$/,`const recallRenderFlashcardsScreen=renderFlashcardsScreen;${isolateEligibility?"flashcardEligible=card=>!!card&&!card.legacy&&(state.introducedVocabIds.includes(card.id)||rankIntroducedWord(card)||flashcardHasReviewHistory(card.id));":""}globalThis.__probe={state,rankState,recordFreePracticeAnswer,renderFreePracticeResult,practiceCurrentErrors,retryCurrent,renderFlashcardScope,returnToFreePractice,element:id=>$(id),vocabCatalog,vocabById,flashcardDue,flashcardDueText,flashcardNextDueAt,flashcardCounts,flashcardSelectedCards,flashcardDirections,getNextRecallDueAt,flashcardAnswerChoices,flashcardQuestionIsValid,flashcardAnswerFeedback,flashcardAnswerState,flashcardAnswerFeedbackText,flashcardRate,flashcardSkip,flashcardNextCard,revealFlashcardOptions,startFlashcardSession,pauseFlashcardSession,resumeFlashcardSession,recordVocabEncounter,renderFlashcardsScreen,registeredAudioAsset,speakerButtonHtml,audioOverlayPlacement,show,setAudioAssets(assets){japaneseAudioManifest.assets=assets},viewMarkup(){return $('flashcardView').innerHTML},setNow(value){clock.now=value},enableRender(){renderFlashcardsScreen=recallRenderFlashcardsScreen},disableRender(){renderFlashcardsScreen=()=>{}}};})();`);
   const elements=new Map(),get=id=>{if(!elements.has(id))elements.set(id,fakeElement(id));return elements.get(id)};
   const document={body:fakeElement('body'),documentElement:fakeElement('html'),hidden:false,getElementById:get,createElement:()=>fakeElement(),querySelectorAll:()=>[],querySelector:()=>fakeElement(),addEventListener(){}};
   const storage=new Map();
@@ -797,4 +797,32 @@ test('Recall recovery pages have all keys in each locale, with Dutch fallback an
  for(const lang of ['nl','en','de']){for(const key of keys)assert.ok(context.window.LanguageJourneyLocales[lang][key],lang+':'+key);for(const name of ['lesson-copper','reviews-without-copper','zero']){const app=recoveryApp(name,{locale:lang});app.renderFlashcardsScreen();assert.doesNotMatch(app.viewMarkup(),/flashcards\.[a-zA-Z]/)}}
  delete context.window.LanguageJourneyLocales.en['flashcards.mixedHelp'];assert.equal(context.window.LanguageJourneyI18n.translate('flashcards.mixedHelp','en'),context.window.LanguageJourneyLocales.nl['flashcards.mixedHelp']);
  const versions=[...html.matchAll(/<script src="\.\/[^"?]+\?v=([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(versions).size,1);assert.equal(versions[0],require('../scripts/version-client-assets.cjs').clientAssetRevision(html));assert.ok(versions.length>=10);assert.ok(!html.includes('20260924-levels'));
+});
+
+
+test('free practice reuses exam results, exact error retry and same-pool restart without knowledge writes',()=>{
+  const app=createSrsFixture(),cards=app.vocabCatalog.filter(v=>!v.legacy).slice(0,3);
+  app.state.introducedVocabIds=cards.map(card=>card.id);
+  app.startFlashcardSession(cards,['jp-nl'],'free');
+  const session=app.state.flashcardSession;
+  const before=JSON.stringify({srs:app.state.flashcardProgress,ranks:app.rankState,jlpt:app.state.jlptMilestones,mastery:app.state.mastery,introduced:app.state.introducedVocabIds,errors:app.state.errorBank});
+  session.queue.forEach((item,index)=>{session.position=index;const card=cards.find(card=>card.id===item.cardId);app.recordFreePracticeAnswer(session,item,card,index===1?'wrong':card.meaning)});
+  session.skipped=2;app.renderFreePracticeResult(session);
+  assert.equal(app.state.quiz.score,2);assert.equal(app.state.quiz.questions.length,3);assert.equal(app.state.quiz.mistakes.length,1);
+  assert.match(app.element('resultStats').textContent,/Beantwoord: 3.*Direct goed: 2.*Fout: 1.*Overgeslagen: 2/);
+  assert.equal(app.element('practiceErrors').disabled,false);
+  const original=app.state.quiz,wrongId=original.mistakes[0].recallItem.cardId;
+  app.practiceCurrentErrors();assert.deepEqual(Array.from(app.state.flashcardSession.queue,item=>item.cardId),[wrongId]);
+  const retry=app.state.flashcardSession;app.recordFreePracticeAnswer(retry,retry.queue[0],cards.find(card=>card.id===wrongId),cards.find(card=>card.id===wrongId).meaning);app.renderFreePracticeResult(retry);
+  assert.equal(original.score,2);assert.equal(original.mistakes.length,1);assert.match(app.element('resultAvatarAssist').innerHTML,/Eerste ronde: 2 \/ 3/);
+  app.retryCurrent();assert.equal(app.state.flashcardSession.answers.length,0);assert.deepEqual(Array.from(app.state.flashcardSession.queue,item=>item.cardId).sort(),cards.map(card=>card.id).sort());
+  assert.equal(JSON.stringify({srs:app.state.flashcardProgress,ranks:app.rankState,jlpt:app.state.jlptMilestones,mastery:app.state.mastery,introduced:app.state.introducedVocabIds,errors:app.state.errorBank}),before);
+});
+
+test('free practice zero errors disables the existing error action and retains retry',()=>{
+ const app=createSrsFixture(),card=app.vocabCatalog.find(v=>!v.legacy);app.state.introducedVocabIds=[card.id];app.startFlashcardSession([card],['jp-nl'],'free');const session=app.state.flashcardSession;app.recordFreePracticeAnswer(session,session.queue[0],card,card.meaning);app.renderFreePracticeResult(session);assert.equal(app.element('practiceErrors').disabled,true);app.retryCurrent();assert.equal(app.state.flashcardSession.queue[0].cardId,card.id);
+});
+
+test('free practice jump is derived from existing groups and only focuses and scrolls',()=>{
+ const app=createSrsFixture();app.state.introducedVocabIds=app.vocabCatalog.filter(v=>!v.legacy).map(v=>v.id);const before=JSON.stringify(app.state.flashcardSelection);app.renderFlashcardScope(app.element('flashcardScope'));const markup=app.scopeMarkup();assert.match(markup,/id="fcJumpLevel"/);for(const level of [1,13,20]){if(!markup.includes(`value="${level}"`))continue;let focused=false,scrolled=false;app.element(`fc-level-${level}`).focus=()=>{focused=true};app.element(`fc-level-${level}`).scrollIntoView=()=>{scrolled=true};app.element('fcJumpLevel').value=String(level);app.element('fcJumpLevel').onchange();assert.equal(focused,true);assert.equal(scrolled,true)}assert.equal(JSON.stringify(app.state.flashcardSelection),before);assert.equal(app.state.flashcardSession,null);
 });

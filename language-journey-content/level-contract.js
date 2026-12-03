@@ -26,7 +26,7 @@
         const order=Number(String(word.kanjiIntroducedAt).split('-')[1]),lesson=lessons.find(item=>item.order===order);
         return{id:word.id,form:word.kanjiForm,point:word.kanjiIntroducedAt,lessonId:lesson?.id||null};
       }).filter(item=>item.lessonId);
-      const kanjiTargets=lessons.flatMap(lesson=>(lesson.didactics?.microblocks||[]).flatMap(block=>(block.kanjiWordIds||[]).map(id=>({id,lessonId:lesson.id,block:block.key,exerciseId:block.kanjiRecognition?.wordId===id?block.kanjiRecognition.sourceId:null}))));
+      const kanjiTargets=lessons.flatMap(lesson=>(lesson.didactics?.microblocks||[]).flatMap(block=>(block.kanjiWordIds||[]).map(id=>({id,lessonId:lesson.id,block:block.key,exerciseId:(block.kanjiRecognitions||[block.kanjiRecognition]).find(check=>check?.wordId===id)?.sourceId||null}))));
       const generatedLessons=def.generated==='kana-foundation'?
         ['hiragana','katakana'].flatMap(script=>content.rowNames.map((name,row)=>({id:`${script}-row-${row}`,title:name,script,characters:content[script==='hiragana'?'hira':'kata'][row].map(item=>item[0])}))).concat(content.numberLessons.map((lesson,index)=>({id:lesson.id||`number-step-${index}`,title:lesson.name,values:[...lesson.values||[]]}))):
         def.generated==='dakuten'?content.dakutenPatterns.map(pattern=>({id:`dak-pattern-${pattern.id}`,title:pattern.name,characters:[...pattern.newH,...pattern.newK].map(item=>item[0])})):[];
