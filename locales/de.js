@@ -1,5 +1,8 @@
 window.LanguageJourneyLocales=window.LanguageJourneyLocales||{};
 window.LanguageJourneyLocales.de={
+  'passport.activityOne':"Language Passport — 1 neues Wort hinzugefügt",
+  'passport.activityMany':"Language Passport — {count} neue Wörter hinzugefügt",
+  'passport.activityReconciled':"Language Passport — aktueller Wortstand erfasst",
   'flashcards.freeNoAnswers':'Keine Fragen beantwortet.',
   "flashcards.jumpLevel":"Zu Level springen…",
   "flashcards.freeResultStats":"Beantwortet: {total} · Sofort richtig: {correct} · Falsch: {incorrect} · Übersprungen: {skipped}",

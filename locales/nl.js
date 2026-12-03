@@ -1,5 +1,8 @@
 window.LanguageJourneyLocales=window.LanguageJourneyLocales||{};
 window.LanguageJourneyLocales.nl={
+  'passport.activityOne':"Language Passport — 1 nieuw woord toegevoegd",
+  'passport.activityMany':"Language Passport — {count} nieuwe woorden toegevoegd",
+  'passport.activityReconciled':"Language Passport — actuele woordmeting vastgelegd",
   'flashcards.freeNoAnswers':'Geen vragen beantwoord.',
   "flashcards.jumpLevel":"Spring naar level…",
   "flashcards.freeResultStats":"Beantwoord: {total} · Direct goed: {correct} · Fout: {incorrect} · Overgeslagen: {skipped}",
