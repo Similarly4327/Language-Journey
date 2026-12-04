@@ -22426,5 +22426,5011 @@
       ],
       "reason": "reading-context-needed"
     }
+  ],
+  "awaitingRecording": [
+    {
+      "rank": 1001,
+      "id": "wf-ja-cd77d0361535f84bd2fb4e12",
+      "form": "やん",
+      "readings": [
+        "ヤン"
+      ],
+      "reason": "standalone-context-needed"
+    },
+    {
+      "rank": 9338,
+      "id": "wf-ja-a4386e08e2e80fca84a3cd6a",
+      "form": "ライヴ",
+      "readings": [
+        "ライヴ"
+      ],
+      "reason": "pronunciation-review"
+    },
+    {
+      "rank": 9339,
+      "id": "wf-ja-0e149a3cd58025d506ac1857",
+      "form": "リビング",
+      "readings": [
+        "リビング"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9340,
+      "id": "wf-ja-ceee34fbfdc1309ad9778b88",
+      "form": "万全",
+      "readings": [
+        "バンゼン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9341,
+      "id": "wf-ja-2cb0a56a47f64f910d704ba9",
+      "form": "不自由",
+      "readings": [
+        "フジユウ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9342,
+      "id": "wf-ja-a3a0ea50865808d114888bd3",
+      "form": "中年",
+      "readings": [
+        "チュウネン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9343,
+      "id": "wf-ja-3478f392ca3653cc0f8711ec",
+      "form": "中盤",
+      "readings": [
+        "チュウバン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9345,
+      "id": "wf-ja-de51bb474e88bef3ca102dc0",
+      "form": "代謝",
+      "readings": [
+        "タイシャ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9347,
+      "id": "wf-ja-1a4c2a41b428608bf8035c1a",
+      "form": "作り上げ",
+      "readings": [
+        "ツクリアゲ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9348,
+      "id": "wf-ja-0fb7d0b133cb76688a024afd",
+      "form": "侮辱",
+      "readings": [
+        "ブジョク"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9349,
+      "id": "wf-ja-0332413aa772e87b9c38cc6b",
+      "form": "債権",
+      "readings": [
+        "サイケン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9350,
+      "id": "wf-ja-dd9e7359d8a516785b623122",
+      "form": "出馬",
+      "readings": [
+        "シュツバ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9351,
+      "id": "wf-ja-eba5f8e613e382c9e69c7d27",
+      "form": "分配",
+      "readings": [
+        "ブンパイ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9352,
+      "id": "wf-ja-63499d887cbb245c8afeee9b",
+      "form": "別荘",
+      "readings": [
+        "ベッソウ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9353,
+      "id": "wf-ja-35e48e04b681c4c1cdff2d15",
+      "form": "到来",
+      "readings": [
+        "トウライ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9354,
+      "id": "wf-ja-e2a745a54ba8dfa9163b3908",
+      "form": "前線",
+      "readings": [
+        "ゼンセン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9355,
+      "id": "wf-ja-d2f134339a2316e8d3d6323e",
+      "form": "加わる",
+      "readings": [
+        "クワワル"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9357,
+      "id": "wf-ja-a00f54a633f33853c47c6a0b",
+      "form": "区画",
+      "readings": [
+        "クカク"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9358,
+      "id": "wf-ja-776a53b8ac4c48e0c9333322",
+      "form": "原宿",
+      "readings": [
+        "ハラジュク"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9359,
+      "id": "wf-ja-1e6d9b2059248d30d989d70f",
+      "form": "反抗",
+      "readings": [
+        "ハンコウ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9360,
+      "id": "wf-ja-e5854349bf6eb57e2af670de",
+      "form": "合間",
+      "readings": [
+        "アイマ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9361,
+      "id": "wf-ja-fd874ca2ce55bc2c12b60a13",
+      "form": "味わい",
+      "readings": [
+        "アジワイ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9362,
+      "id": "wf-ja-ce41a6db8a2abe55ce00ab76",
+      "form": "喋り",
+      "readings": [
+        "シャベリ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9363,
+      "id": "wf-ja-c8f55b203828f4121efd4844",
+      "form": "国防",
+      "readings": [
+        "コクボウ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9365,
+      "id": "wf-ja-5c706f1cb56f964d8ca681e1",
+      "form": "基金",
+      "readings": [
+        "キキン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9366,
+      "id": "wf-ja-11a1a53631b0069460aa15bb",
+      "form": "壁紙",
+      "readings": [
+        "カベガミ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9367,
+      "id": "wf-ja-7af9eba2e1f58da018cd02cb",
+      "form": "売",
+      "readings": [
+        "ウリ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9368,
+      "id": "wf-ja-ad9e0832a65a7a67d252dff0",
+      "form": "多発",
+      "readings": [
+        "タハツ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9369,
+      "id": "wf-ja-fd730ef0b0c869746908c4ca",
+      "form": "奈々",
+      "readings": [
+        "ナナ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9371,
+      "id": "wf-ja-a812dd776950175ae5af52f8",
+      "form": "子猫",
+      "readings": [
+        "コネコ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9374,
+      "id": "wf-ja-2e9145e1cda7a8ec9992d37d",
+      "form": "実務",
+      "readings": [
+        "ジツム"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9375,
+      "id": "wf-ja-47cc06c70e359824709f019d",
+      "form": "宮本",
+      "readings": [
+        "ミヤモト"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9378,
+      "id": "wf-ja-1d331539564f74136b5ef1e7",
+      "form": "待ち合わせ",
+      "readings": [
+        "マチアワセ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9379,
+      "id": "wf-ja-ef7dce2fc4978379e0b6aeb4",
+      "form": "急行",
+      "readings": [
+        "キュウコウ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9380,
+      "id": "wf-ja-9166f659c3f60c4fb4db56e0",
+      "form": "懐かし",
+      "readings": [
+        "ナツカシ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9381,
+      "id": "wf-ja-90d1963e1010171906be9108",
+      "form": "懲役",
+      "readings": [
+        "チョウエキ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9382,
+      "id": "wf-ja-d7faf39480c998f2c45ddbb1",
+      "form": "戦時",
+      "readings": [
+        "センジ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9383,
+      "id": "wf-ja-53881f6dcff3aa232d48061a",
+      "form": "挑む",
+      "readings": [
+        "イドム"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9384,
+      "id": "wf-ja-1d09734a765cfd233db57ff8",
+      "form": "挙げる",
+      "readings": [
+        "アゲル"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9385,
+      "id": "wf-ja-f3005e4856b039783391e8cc",
+      "form": "接種",
+      "readings": [
+        "セッシュ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9386,
+      "id": "wf-ja-66951b54f97c78b0acd05480",
+      "form": "放つ",
+      "readings": [
+        "ハナツ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9387,
+      "id": "wf-ja-5c5f94d9f9843a8434d18459",
+      "form": "放火",
+      "readings": [
+        "ホウカ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9388,
+      "id": "wf-ja-d3806977a8a8f28188035c6d",
+      "form": "景品",
+      "readings": [
+        "ケイヒン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9389,
+      "id": "wf-ja-042cb19475954427087d0d95",
+      "form": "未遂",
+      "readings": [
+        "ミスイ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9391,
+      "id": "wf-ja-0d88ec2d853a293c38e18e2e",
+      "form": "東部",
+      "readings": [
+        "トウブ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9393,
+      "id": "wf-ja-b8a8c5c93ec01cd0cde0824c",
+      "form": "根性",
+      "readings": [
+        "コンジョウ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9396,
+      "id": "wf-ja-96082b3ae149d64062ce737f",
+      "form": "歌声",
+      "readings": [
+        "ウタゴエ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9397,
+      "id": "wf-ja-32171d4bd9b38bda0f5289e5",
+      "form": "気の毒",
+      "readings": [
+        "キノドク"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9398,
+      "id": "wf-ja-5cc7153e4ed1d24597bbc52e",
+      "form": "決算",
+      "readings": [
+        "ケッサン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9399,
+      "id": "wf-ja-0b209fec5ee978afeaa8baf2",
+      "form": "洪水",
+      "readings": [
+        "コウズイ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9400,
+      "id": "wf-ja-6daad9590d2f7b77fee8b260",
+      "form": "湿度",
+      "readings": [
+        "シツド"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9401,
+      "id": "wf-ja-0f836828775516504e579fe9",
+      "form": "炒め",
+      "readings": [
+        "イタメ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9402,
+      "id": "wf-ja-512b94bf11d9c53a184f611f",
+      "form": "生体",
+      "readings": [
+        "セイタイ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9403,
+      "id": "wf-ja-615ad1fd1369e0fdd95ee671",
+      "form": "生息",
+      "readings": [
+        "セイソク"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9404,
+      "id": "wf-ja-e06935bd28669c1f0f8c795e",
+      "form": "生態",
+      "readings": [
+        "セイタイ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9406,
+      "id": "wf-ja-531e24b4b20eae457bf02d51",
+      "form": "短編",
+      "readings": [
+        "タンペン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9409,
+      "id": "wf-ja-d3272f255e062f76e8f71d27",
+      "form": "終始",
+      "readings": [
+        "シュウシ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9410,
+      "id": "wf-ja-f24e4e24eb9182bd72636a2a",
+      "form": "繊細",
+      "readings": [
+        "センサイ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9411,
+      "id": "wf-ja-5a5d55dd32c177a66b669a34",
+      "form": "繋げ",
+      "readings": [
+        "ツナゲ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9413,
+      "id": "wf-ja-11d82fc92fdaf711167c5b7e",
+      "form": "考えろ",
+      "readings": [
+        "カンガエロ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9415,
+      "id": "wf-ja-132b74f3abc9f5f0e5a1c85b",
+      "form": "脳みそ",
+      "readings": [
+        "ノウミソ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9416,
+      "id": "wf-ja-39eedd6d0b32be24847b058b",
+      "form": "自力",
+      "readings": [
+        "ジリキ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9418,
+      "id": "wf-ja-9be50098cdc1ca7c1e20986d",
+      "form": "裏切り",
+      "readings": [
+        "ウラギリ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9419,
+      "id": "wf-ja-027f49ba749cdfd5c556babb",
+      "form": "解ら",
+      "readings": [
+        "ワカラ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9422,
+      "id": "wf-ja-3ec85b4e5035c7d0b33e1455",
+      "form": "資材",
+      "readings": [
+        "シザイ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9423,
+      "id": "wf-ja-c2ccb1b3e68a82aeeb5b4818",
+      "form": "賢く",
+      "readings": [
+        "カシコク"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9424,
+      "id": "wf-ja-34cf25b4f7faa9e05e8c0f67",
+      "form": "起源",
+      "readings": [
+        "キゲン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9425,
+      "id": "wf-ja-b31bf43fb6bebe8aa6a0cda0",
+      "form": "途上",
+      "readings": [
+        "トジョウ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9426,
+      "id": "wf-ja-32750107a02574bdae539666",
+      "form": "適合",
+      "readings": [
+        "テキゴウ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9428,
+      "id": "wf-ja-c652ff3c88ee33e77037aba3",
+      "form": "間近",
+      "readings": [
+        "マジカ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9431,
+      "id": "wf-ja-fba8f8ac5a443599ce24ad31",
+      "form": "音量",
+      "readings": [
+        "オンリョウ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9432,
+      "id": "wf-ja-6ded2211cabb1ec8245689e8",
+      "form": "順次",
+      "readings": [
+        "ジュンジ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9433,
+      "id": "wf-ja-8fa2f6b94dba3635d098117f",
+      "form": "頼る",
+      "readings": [
+        "タヨル"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9434,
+      "id": "wf-ja-a0127b504cfb044135a96c66",
+      "form": "飛ばさ",
+      "readings": [
+        "トバサ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9435,
+      "id": "wf-ja-b6aa28cc1c1a3f050ca84b2a",
+      "form": "高松",
+      "readings": [
+        "タカマツ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9437,
+      "id": "wf-ja-590afa657acb620a99815c18",
+      "form": "いね",
+      "readings": [
+        "イネ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9438,
+      "id": "wf-ja-c1cc3e982a169e2325668db5",
+      "form": "うい",
+      "readings": [
+        "ウイ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9439,
+      "id": "wf-ja-40d16315d3a5e2d1e6bcc290",
+      "form": "えり",
+      "readings": [
+        "エリ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9441,
+      "id": "wf-ja-7860fd278e186c7b7e2370ff",
+      "form": "おそ",
+      "readings": [
+        "オソ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9442,
+      "id": "wf-ja-ae385a02d26047d4f9f1e411",
+      "form": "お疲れさま",
+      "readings": [
+        "オツカレサマ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9443,
+      "id": "wf-ja-1fe9ccd57be6e0a7499056de",
+      "form": "こく",
+      "readings": [
+        "コク"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9444,
+      "id": "wf-ja-ac3915a9412b66e4a275322b",
+      "form": "とっとと",
+      "readings": [
+        "トットト"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9445,
+      "id": "wf-ja-fce6cf77ec3e36b39a1e3c88",
+      "form": "はじまり",
+      "readings": [
+        "ハジマリ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9446,
+      "id": "wf-ja-5a810681a8fd437483c39897",
+      "form": "ぱ",
+      "readings": [
+        "パ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9447,
+      "id": "wf-ja-4f85001e1ee3c94e8ede20b2",
+      "form": "まどか",
+      "readings": [
+        "マドカ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9449,
+      "id": "wf-ja-08ed37dfdd171dc7dcfd3215",
+      "form": "やば",
+      "readings": [
+        "ヤバ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9450,
+      "id": "wf-ja-a3362d8c4f49088887bc6d69",
+      "form": "エリ",
+      "readings": [
+        "エリ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9451,
+      "id": "wf-ja-7f352d95f15aa721f0283c9b",
+      "form": "カトリック",
+      "readings": [
+        "カトリック"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9452,
+      "id": "wf-ja-8e48b186bd31da8c60c5f1fe",
+      "form": "カラダ",
+      "readings": [
+        "カラダ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9453,
+      "id": "wf-ja-56d0fc4fabc793016aa790f3",
+      "form": "キリン",
+      "readings": [
+        "キリン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9454,
+      "id": "wf-ja-cdf0ccbc76794a50e05e5458",
+      "form": "クジラ",
+      "readings": [
+        "クジラ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9456,
+      "id": "wf-ja-fa2b5230a799cb315f0d3f4e",
+      "form": "ゴー",
+      "readings": [
+        "ゴー"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9457,
+      "id": "wf-ja-d51e725ca626b65d1db3f085",
+      "form": "スグ",
+      "readings": [
+        "スグ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9458,
+      "id": "wf-ja-e7b5e87b753eb73300702058",
+      "form": "スケベ",
+      "readings": [
+        "スケベ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9459,
+      "id": "wf-ja-6f05faea52ba125f5a015752",
+      "form": "ソファ",
+      "readings": [
+        "ソファ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9460,
+      "id": "wf-ja-05b9f675a177f141e6b622b2",
+      "form": "トラップ",
+      "readings": [
+        "トラップ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9461,
+      "id": "wf-ja-019cfa0166b0a8c81c678309",
+      "form": "ナナ",
+      "readings": [
+        "ナナ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9462,
+      "id": "wf-ja-1b3f6ffe298da1057f392464",
+      "form": "ネオ",
+      "readings": [
+        "ネオ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9463,
+      "id": "wf-ja-6672fb8d46e11547ba00bfb4",
+      "form": "ネック",
+      "readings": [
+        "ネック"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9464,
+      "id": "wf-ja-a874061104942fa16dca3def",
+      "form": "ハイブリッド",
+      "readings": [
+        "ハイブリッド"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9465,
+      "id": "wf-ja-3bbbff51349156af71d12646",
+      "form": "ハグ",
+      "readings": [
+        "ハグ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9466,
+      "id": "wf-ja-2d648d2c46ee14703fd938ff",
+      "form": "ハラ",
+      "readings": [
+        "ハラ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9467,
+      "id": "wf-ja-e0f82f874792b2523ffb4999",
+      "form": "バケツ",
+      "readings": [
+        "バケツ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9468,
+      "id": "wf-ja-7d01b2403c866c2cca8e3fa2",
+      "form": "パナマ",
+      "readings": [
+        "パナマ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9469,
+      "id": "wf-ja-8dd7fc1ac69f54ebb684749e",
+      "form": "ヒップ",
+      "readings": [
+        "ヒップ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9470,
+      "id": "wf-ja-989eea3e5ba83e1efd66e8f2",
+      "form": "ヒール",
+      "readings": [
+        "ヒール"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9471,
+      "id": "wf-ja-1efcc594c6a060195e06d646",
+      "form": "フー",
+      "readings": [
+        "フー"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9472,
+      "id": "wf-ja-56bd089432294fb0f5450161",
+      "form": "ブラッド",
+      "readings": [
+        "ブラッド"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9473,
+      "id": "wf-ja-16179a26679f75d7469dde18",
+      "form": "ホームズ",
+      "readings": [
+        "ホームズ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9474,
+      "id": "wf-ja-67bdeeb742033e8667ef5828",
+      "form": "ポー",
+      "readings": [
+        "ポー"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9475,
+      "id": "wf-ja-4674813a45eeccc2184786cb",
+      "form": "マーティン",
+      "readings": [
+        "マーティン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9476,
+      "id": "wf-ja-25f541bdc283af41c95aa9ff",
+      "form": "ミン",
+      "readings": [
+        "ミン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9477,
+      "id": "wf-ja-a1f7e361f5eb8264b77ac9ac",
+      "form": "ミーティング",
+      "readings": [
+        "ミーティング"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9478,
+      "id": "wf-ja-de04514c6e15697a921d70e3",
+      "form": "リハビリ",
+      "readings": [
+        "リハビリ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9479,
+      "id": "wf-ja-be38612214825c86403c0d1c",
+      "form": "リーク",
+      "readings": [
+        "リーク"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9480,
+      "id": "wf-ja-79efafe20b99bc61a80bb138",
+      "form": "ロッカー",
+      "readings": [
+        "ロッカー"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9481,
+      "id": "wf-ja-98f1b819457c0b7faa766468",
+      "form": "ワイヤー",
+      "readings": [
+        "ワイヤー"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9482,
+      "id": "wf-ja-83ee82c0a8a282924ee0ab6a",
+      "form": "不愉快",
+      "readings": [
+        "フユカイ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9483,
+      "id": "wf-ja-4db84de9fab669b2ef0355c4",
+      "form": "付加",
+      "readings": [
+        "フカ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9484,
+      "id": "wf-ja-7657d975be2ed71f6ada1d0f",
+      "form": "任せる",
+      "readings": [
+        "マカセル"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9485,
+      "id": "wf-ja-730db95d37b97790243c069a",
+      "form": "作り出し",
+      "readings": [
+        "ツクリダシ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9487,
+      "id": "wf-ja-c359ca455a691659f6c09d8d",
+      "form": "優遇",
+      "readings": [
+        "ユウグウ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9490,
+      "id": "wf-ja-ec048a9053cab64755a10541",
+      "form": "制裁",
+      "readings": [
+        "セイサイ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9491,
+      "id": "wf-ja-275a39a80e911d953bb66852",
+      "form": "刺身",
+      "readings": [
+        "サシミ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9492,
+      "id": "wf-ja-b58baef07cf2fcfdb4a69855",
+      "form": "原点",
+      "readings": [
+        "ゲンテン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9493,
+      "id": "wf-ja-7425fa18337165211536069d",
+      "form": "原画",
+      "readings": [
+        "ゲンガ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9494,
+      "id": "wf-ja-6f191c4f197013ec572c700e",
+      "form": "周期",
+      "readings": [
+        "シュウキ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9495,
+      "id": "wf-ja-7f1d35776ae1520893f87b76",
+      "form": "唄",
+      "readings": [
+        "ウタ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9496,
+      "id": "wf-ja-b8ad3ad64ee735a85e5adf4f",
+      "form": "塁",
+      "readings": [
+        "ルイ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9497,
+      "id": "wf-ja-38db1c8e0e83cdbdbe15c701",
+      "form": "外人",
+      "readings": [
+        "ガイジン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9498,
+      "id": "wf-ja-ee751bc01a7b7529268c5ccb",
+      "form": "外食",
+      "readings": [
+        "ガイショク"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9499,
+      "id": "wf-ja-8ee1529dbb185772faf557e5",
+      "form": "多摩",
+      "readings": [
+        "タマ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9500,
+      "id": "wf-ja-f813c6fba7c5acf35befde75",
+      "form": "夜勤",
+      "readings": [
+        "ヤキン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9501,
+      "id": "wf-ja-270984301ad0e99c234712a5",
+      "form": "大塚",
+      "readings": [
+        "オオツカ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9504,
+      "id": "wf-ja-e86286044ef5d84fd0d5168c",
+      "form": "嫌悪",
+      "readings": [
+        "ケンオ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9505,
+      "id": "wf-ja-41df61efbc647c448d997a73",
+      "form": "完売",
+      "readings": [
+        "カンバイ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9506,
+      "id": "wf-ja-ff1c820bc92fdba9baa11199",
+      "form": "定員",
+      "readings": [
+        "テイイン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9507,
+      "id": "wf-ja-8f4e84d39f276da19051b67e",
+      "form": "定食",
+      "readings": [
+        "テイショク"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9509,
+      "id": "wf-ja-4af54b3be62bcfb3d4d6dad4",
+      "form": "小銭",
+      "readings": [
+        "コゼニ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9510,
+      "id": "wf-ja-c534bfa637701cf8b0bd3d45",
+      "form": "屋外",
+      "readings": [
+        "オクガイ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9512,
+      "id": "wf-ja-bce3c87f63b6826f77b0f4db",
+      "form": "川越",
+      "readings": [
+        "カワゴエ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9514,
+      "id": "wf-ja-48f9e2d906731b25dfb60a7c",
+      "form": "店主",
+      "readings": [
+        "テンシュ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9515,
+      "id": "wf-ja-b9f174b7a606ba6751b16f7c",
+      "form": "庭園",
+      "readings": [
+        "テイエン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9516,
+      "id": "wf-ja-2481055ffb6b9dfee651fa48",
+      "form": "弾薬",
+      "readings": [
+        "ダンヤク"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9517,
+      "id": "wf-ja-b3861dece1758c92b1e387f2",
+      "form": "急増",
+      "readings": [
+        "キュウゾウ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9518,
+      "id": "wf-ja-addf186fb9f5a509a491320d",
+      "form": "択",
+      "readings": [
+        "タク"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9519,
+      "id": "wf-ja-9bd03ddd2dfd0f249d24f48d",
+      "form": "排気",
+      "readings": [
+        "ハイキ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9520,
+      "id": "wf-ja-1c0195cfe72c1f4b6f0c7f3d",
+      "form": "改札",
+      "readings": [
+        "カイサツ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9521,
+      "id": "wf-ja-19e7a7bf752c7a51a4fc765b",
+      "form": "斧",
+      "readings": [
+        "オノ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9522,
+      "id": "wf-ja-4f1742da21ace7ced011a451",
+      "form": "晒す",
+      "readings": [
+        "サラス"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9523,
+      "id": "wf-ja-5d37aaf0dba24530aba727c9",
+      "form": "最小",
+      "readings": [
+        "サイショウ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9524,
+      "id": "wf-ja-2363fd4d6cf47929878a544e",
+      "form": "木材",
+      "readings": [
+        "モクザイ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9525,
+      "id": "wf-ja-641069b91892c1c705b950df",
+      "form": "東京ドーム",
+      "readings": [
+        "トウキョウドーム"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9526,
+      "id": "wf-ja-4f7baa80f63bde76d47d08f8",
+      "form": "柏木",
+      "readings": [
+        "カシワギ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9528,
+      "id": "wf-ja-544d4520585df31534fb73fd",
+      "form": "派生",
+      "readings": [
+        "ハセイ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9529,
+      "id": "wf-ja-9b345be5963d39bb65cb6d25",
+      "form": "派閥",
+      "readings": [
+        "ハバツ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9530,
+      "id": "wf-ja-d1bbe875208dd1873ebda8e8",
+      "form": "海域",
+      "readings": [
+        "カイイキ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9531,
+      "id": "wf-ja-16ae6eff62297d67e0002c58",
+      "form": "清楚",
+      "readings": [
+        "セイソ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9532,
+      "id": "wf-ja-d88869bc35b2e5bb3ad38104",
+      "form": "無言",
+      "readings": [
+        "ムゴン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9533,
+      "id": "wf-ja-88a6a3c23857e3f37170faf5",
+      "form": "特撮",
+      "readings": [
+        "トクサツ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9534,
+      "id": "wf-ja-68f84658a0874d281b08d722",
+      "form": "特番",
+      "readings": [
+        "トクバン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9535,
+      "id": "wf-ja-7156ed3787f5c2edf71d8a5e",
+      "form": "猶予",
+      "readings": [
+        "ユウヨ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9537,
+      "id": "wf-ja-9a231b40cce1978fe0d531cc",
+      "form": "王妃",
+      "readings": [
+        "オウヒ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9538,
+      "id": "wf-ja-d6738b1ae2cb4aecbcd0be0c",
+      "form": "発作",
+      "readings": [
+        "ホッサ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9540,
+      "id": "wf-ja-19ee6ac2fe23dd0246443da7",
+      "form": "相違",
+      "readings": [
+        "ソウイ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9541,
+      "id": "wf-ja-9438d47c4e35f28a4e1702f5",
+      "form": "真夜中",
+      "readings": [
+        "マヨナカ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9542,
+      "id": "wf-ja-58fd360b9b5609b498425f58",
+      "form": "短時間",
+      "readings": [
+        "タンジカン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9543,
+      "id": "wf-ja-e9f3bdb0e41057c5330b1f8a",
+      "form": "社交",
+      "readings": [
+        "シャコウ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9546,
+      "id": "wf-ja-0197490880dbc41da96453e0",
+      "form": "組み立て",
+      "readings": [
+        "クミタテ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9547,
+      "id": "wf-ja-c07538102c791e07d67a87e8",
+      "form": "給付",
+      "readings": [
+        "キュウフ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9548,
+      "id": "wf-ja-4797b6510e75709ddff565e0",
+      "form": "続か",
+      "readings": [
+        "ツヅカ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9549,
+      "id": "wf-ja-4cb8cc71250572b4838fb2d0",
+      "form": "繁栄",
+      "readings": [
+        "ハンエイ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9551,
+      "id": "wf-ja-8c36c5139ab0a0b32b06bfcf",
+      "form": "自国",
+      "readings": [
+        "ジコク"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9552,
+      "id": "wf-ja-413ad28aa7393b1889969e4a",
+      "form": "致命",
+      "readings": [
+        "チメイ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9554,
+      "id": "wf-ja-978cb66c8476ff99c4bf5724",
+      "form": "莫大",
+      "readings": [
+        "バクダイ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9555,
+      "id": "wf-ja-6f7f79b787cd88b9c32ab491",
+      "form": "藩",
+      "readings": [
+        "ハン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9556,
+      "id": "wf-ja-a3243d35f0b92a2d11d14230",
+      "form": "血圧",
+      "readings": [
+        "ケツアツ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9557,
+      "id": "wf-ja-cc94dd11f720ec4157d2dbfa",
+      "form": "解像度",
+      "readings": [
+        "カイゾウド"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9558,
+      "id": "wf-ja-18aa5543e80e891e9458d595",
+      "form": "解約",
+      "readings": [
+        "カイヤク"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9559,
+      "id": "wf-ja-5382f3f5c041bf512ce7c32f",
+      "form": "討論",
+      "readings": [
+        "トウロン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9560,
+      "id": "wf-ja-6bfdc2a26df42713efecdf23",
+      "form": "試作",
+      "readings": [
+        "シサク"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9562,
+      "id": "wf-ja-2c11cd45686ad3609ecaf728",
+      "form": "返答",
+      "readings": [
+        "ヘントウ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9563,
+      "id": "wf-ja-745d6e34585492d5b025d007",
+      "form": "追い込ま",
+      "readings": [
+        "オイコマ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9565,
+      "id": "wf-ja-7f4d6fd0e3587320fe2f2354",
+      "form": "過ごせ",
+      "readings": [
+        "スゴセ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9566,
+      "id": "wf-ja-df481e3f4f939166c1466601",
+      "form": "達する",
+      "readings": [
+        "タッスル"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9567,
+      "id": "wf-ja-f56c3cb49a6080ca4f116b25",
+      "form": "長距離",
+      "readings": [
+        "チョウキョリ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9568,
+      "id": "wf-ja-c9d0576ad5334314f76de001",
+      "form": "降臨",
+      "readings": [
+        "コウリン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9569,
+      "id": "wf-ja-e42abcace42ece1714210d7e",
+      "form": "隠蔽",
+      "readings": [
+        "インペイ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9570,
+      "id": "wf-ja-c965c1784df167c9fc3544a5",
+      "form": "頂点",
+      "readings": [
+        "チョウテン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9572,
+      "id": "wf-ja-5d5b2d2bf7ea9f92f53e2e95",
+      "form": "あれこれ",
+      "readings": [
+        "アレコレ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9573,
+      "id": "wf-ja-10d35da4b70df38a528471da",
+      "form": "おねがい",
+      "readings": [
+        "オネガイ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9574,
+      "id": "wf-ja-a8f841a7671afcf44ecdf496",
+      "form": "くい",
+      "readings": [
+        "クイ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9575,
+      "id": "wf-ja-9b44a9fb411237e4cb5a8093",
+      "form": "こだわる",
+      "readings": [
+        "コダワル"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9576,
+      "id": "wf-ja-9c8019dbf367edd6bf02d8a1",
+      "form": "こもり",
+      "readings": [
+        "コモリ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9577,
+      "id": "wf-ja-58bbf4f350181b61f448248a",
+      "form": "こよ",
+      "readings": [
+        "コヨ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9578,
+      "id": "wf-ja-c68d40f2fb82c9304ec9f744",
+      "form": "ごとく",
+      "readings": [
+        "ゴトク"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9579,
+      "id": "wf-ja-4b8f05a20e73fdc4dab71efb",
+      "form": "さやか",
+      "readings": [
+        "サヤカ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9580,
+      "id": "wf-ja-f226c6de9c02bdf9857748bf",
+      "form": "さんま",
+      "readings": [
+        "サンマ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9581,
+      "id": "wf-ja-b45c1a71a210c0604e057c51",
+      "form": "すっごい",
+      "readings": [
+        "スッゴイ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9582,
+      "id": "wf-ja-6b3c80e6166e12acada3b0ff",
+      "form": "たいへん",
+      "readings": [
+        "タイヘン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9583,
+      "id": "wf-ja-b8a5cc3c9f856e1ae6be5b0e",
+      "form": "ちゃお",
+      "readings": [
+        "チャオ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9584,
+      "id": "wf-ja-308924f34a859170ef983471",
+      "form": "っしょ",
+      "readings": [
+        "ッショ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9585,
+      "id": "wf-ja-feee15194adc03ab59220886",
+      "form": "どり",
+      "readings": [
+        "ドリ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9586,
+      "id": "wf-ja-0b426f3ae4706e0f40954016",
+      "form": "はな",
+      "readings": [
+        "ハナ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9587,
+      "id": "wf-ja-5617d340b895b3c8110a83c3",
+      "form": "ひまわり",
+      "readings": [
+        "ヒマワリ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9588,
+      "id": "wf-ja-5e706c4ae354884213e4046a",
+      "form": "ぷ",
+      "readings": [
+        "プ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9589,
+      "id": "wf-ja-5ed7765dadb497c50a869bdd",
+      "form": "よっぽど",
+      "readings": [
+        "ヨッポド"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9590,
+      "id": "wf-ja-fb2ae1bba1814d28ca39832d",
+      "form": "アイ",
+      "readings": [
+        "アイ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9591,
+      "id": "wf-ja-583f78963430ba7fd04a91e7",
+      "form": "アラブ",
+      "readings": [
+        "アラブ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9592,
+      "id": "wf-ja-27782e6793504f3c886a18e5",
+      "form": "イタズラ",
+      "readings": [
+        "イタズラ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9593,
+      "id": "wf-ja-b250fd14cb03a1effcea6b7e",
+      "form": "エヴァ",
+      "readings": [
+        "エヴァ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9594,
+      "id": "wf-ja-285916270d7421b0df86d5e8",
+      "form": "オタ",
+      "readings": [
+        "オタ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9595,
+      "id": "wf-ja-b9f9b2a49c7ad471c0e097c5",
+      "form": "カスタマイズ",
+      "readings": [
+        "カスタマイズ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9596,
+      "id": "wf-ja-f593a5d2498585fcad0467de",
+      "form": "カリスマ",
+      "readings": [
+        "カリスマ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9597,
+      "id": "wf-ja-abe00a2faea643919a325af0",
+      "form": "キラー",
+      "readings": [
+        "キラー"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9598,
+      "id": "wf-ja-a065810cf3ff8edec6eb200c",
+      "form": "キープ",
+      "readings": [
+        "キープ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9599,
+      "id": "wf-ja-bdb910979e26e82d8a79db36",
+      "form": "クリエイティブ",
+      "readings": [
+        "クリエイティブ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9600,
+      "id": "wf-ja-5643157db8af30048c54ec01",
+      "form": "クリニック",
+      "readings": [
+        "クリニック"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9601,
+      "id": "wf-ja-cb2b71ea245d1ff18d6fa614",
+      "form": "クレア",
+      "readings": [
+        "クレア"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9602,
+      "id": "wf-ja-e9f17860992009967066f1cd",
+      "form": "ゲリラ",
+      "readings": [
+        "ゲリラ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9603,
+      "id": "wf-ja-a9aa1d5c3f4397992ec4159c",
+      "form": "コンテナ",
+      "readings": [
+        "コンテナ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9604,
+      "id": "wf-ja-3bc9c5dde7f3d5a1e5c73bed",
+      "form": "シリアル",
+      "readings": [
+        "シリアル"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9605,
+      "id": "wf-ja-f1eb3ecd7b85d3670eec1f7e",
+      "form": "シロ",
+      "readings": [
+        "シロ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9606,
+      "id": "wf-ja-90d70a36854b512b4d595eeb",
+      "form": "ジャングル",
+      "readings": [
+        "ジャングル"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9607,
+      "id": "wf-ja-aa5934b431bc1822a3110659",
+      "form": "スタンス",
+      "readings": [
+        "スタンス"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9608,
+      "id": "wf-ja-e8fbf5adbda55dc22fc12ac1",
+      "form": "スマイル",
+      "readings": [
+        "スマイル"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9609,
+      "id": "wf-ja-aa9d5c4bf46fe6eeb24df6fb",
+      "form": "タイツ",
+      "readings": [
+        "タイツ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9610,
+      "id": "wf-ja-074554f6d76fe3a9abdac41e",
+      "form": "デリヘル",
+      "readings": [
+        "デリヘル"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9611,
+      "id": "wf-ja-c826fca5e6e7fb33bd01e878",
+      "form": "ニック",
+      "readings": [
+        "ニック"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9612,
+      "id": "wf-ja-8786696400bf6584fc8b8fcb",
+      "form": "ハンバーガー",
+      "readings": [
+        "ハンバーガー"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9613,
+      "id": "wf-ja-360d2b4c7715c879aa69bc27",
+      "form": "ハードウェア",
+      "readings": [
+        "ハードウェア"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9614,
+      "id": "wf-ja-5c806ecd2f889b1a897815ad",
+      "form": "ヒマ",
+      "readings": [
+        "ヒマ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9615,
+      "id": "wf-ja-c580c724cfe8398b5e8df14e",
+      "form": "ビザ",
+      "readings": [
+        "ビザ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9616,
+      "id": "wf-ja-d566ba4bc5aaeb1fa6b833e0",
+      "form": "ピラミッド",
+      "readings": [
+        "ピラミッド"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9617,
+      "id": "wf-ja-8d564f6041d31be185eb2eca",
+      "form": "フォーマット",
+      "readings": [
+        "フォーマット"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9618,
+      "id": "wf-ja-deaf808805659a09d1d4b794",
+      "form": "ヘン",
+      "readings": [
+        "ヘン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9619,
+      "id": "wf-ja-5171fd8a027c15c878c10c46",
+      "form": "ポルトガル",
+      "readings": [
+        "ポルトガル"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9620,
+      "id": "wf-ja-b3307d7db4c39a879f31be8e",
+      "form": "マグロ",
+      "readings": [
+        "マグロ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9621,
+      "id": "wf-ja-5e6bd4aae869a58453befe47",
+      "form": "ヤマ",
+      "readings": [
+        "ヤマ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9622,
+      "id": "wf-ja-36483e3000172f56ca822359",
+      "form": "ユーモア",
+      "readings": [
+        "ユーモア"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9623,
+      "id": "wf-ja-11dd9a9556519ce91875e541",
+      "form": "ライス",
+      "readings": [
+        "ライス"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9624,
+      "id": "wf-ja-5cc4fdafab1ab25b2043c49d",
+      "form": "ラジ",
+      "readings": [
+        "ラジ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9625,
+      "id": "wf-ja-5b8b823a84378ba0428df2ad",
+      "form": "レインボー",
+      "readings": [
+        "レインボー"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9626,
+      "id": "wf-ja-6c2a676ef5f7cbcaf2066b61",
+      "form": "下痢",
+      "readings": [
+        "ゲリ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9627,
+      "id": "wf-ja-dd08fc427834977a1ddf941c",
+      "form": "不可欠",
+      "readings": [
+        "フカケツ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9628,
+      "id": "wf-ja-320662700eb1428a3d036b06",
+      "form": "主力",
+      "readings": [
+        "シュリョク"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9629,
+      "id": "wf-ja-762068979a0d13d7e49d9c45",
+      "form": "井戸",
+      "readings": [
+        "イド"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9630,
+      "id": "wf-ja-45aa5fcdf7d35e76ff68e3c3",
+      "form": "付録",
+      "readings": [
+        "フロク"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9631,
+      "id": "wf-ja-275ec277379e09bf783697ca",
+      "form": "仲良し",
+      "readings": [
+        "ナカヨシ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9632,
+      "id": "wf-ja-5a4702947c9717794d4abd2d",
+      "form": "休ま",
+      "readings": [
+        "ヤスマ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9634,
+      "id": "wf-ja-8ab646b984d57d648a99e081",
+      "form": "便乗",
+      "readings": [
+        "ビンジョウ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9635,
+      "id": "wf-ja-fd8bd25819fa1034f02fdb4a",
+      "form": "信託",
+      "readings": [
+        "シンタク"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9636,
+      "id": "wf-ja-88098e2dbce65246f4150cf3",
+      "form": "値下げ",
+      "readings": [
+        "ネサゲ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9638,
+      "id": "wf-ja-673a7fbadd660e6376c471d9",
+      "form": "傭兵",
+      "readings": [
+        "ヨウヘイ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9639,
+      "id": "wf-ja-f531eb0d2a1718a47a54055b",
+      "form": "処方",
+      "readings": [
+        "ショホウ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9640,
+      "id": "wf-ja-2cf4c76fc17df8c43c565782",
+      "form": "劇的",
+      "readings": [
+        "ゲキテキ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9641,
+      "id": "wf-ja-8b71f379ae08b0e4b4098785",
+      "form": "募金",
+      "readings": [
+        "ボキン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9642,
+      "id": "wf-ja-0e3717b8e5ae5146b999041b",
+      "form": "勧告",
+      "readings": [
+        "カンコク"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9643,
+      "id": "wf-ja-1e424cfee7586d385bf5bc6d",
+      "form": "区間",
+      "readings": [
+        "クカン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9644,
+      "id": "wf-ja-bdfe2904ee8022ce231fb09e",
+      "form": "原始",
+      "readings": [
+        "ゲンシ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9645,
+      "id": "wf-ja-76ce521f54182facb1ab1f3e",
+      "form": "参議院",
+      "readings": [
+        "サンギイン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9646,
+      "id": "wf-ja-25610d9aa884c74038c03554",
+      "form": "反響",
+      "readings": [
+        "ハンキョウ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9648,
+      "id": "wf-ja-cc4ef5a37c2cc06f63a094af",
+      "form": "台所",
+      "readings": [
+        "ダイドコロ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9650,
+      "id": "wf-ja-ba57a1a58c8e051a0a9d62bc",
+      "form": "土下座",
+      "readings": [
+        "ドゲザ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9651,
+      "id": "wf-ja-ce5c15c5624446b2b61767de",
+      "form": "基調",
+      "readings": [
+        "キチョウ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9652,
+      "id": "wf-ja-9a94c9293d14f06711640478",
+      "form": "増強",
+      "readings": [
+        "ゾウキョウ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9654,
+      "id": "wf-ja-2f60d7579aadd65466669fa3",
+      "form": "大橋",
+      "readings": [
+        "オオハシ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9657,
+      "id": "wf-ja-429bfe9a8f889c256f314854",
+      "form": "安打",
+      "readings": [
+        "アンダ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9658,
+      "id": "wf-ja-c9de80f8894fa8c4b0f5d7be",
+      "form": "宏",
+      "readings": [
+        "ヒロシ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9659,
+      "id": "wf-ja-db4bc5e1fe2393e7c03727c4",
+      "form": "家出",
+      "readings": [
+        "イエデ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9661,
+      "id": "wf-ja-e89f5268165d7dde05e8c972",
+      "form": "帰れる",
+      "readings": [
+        "カエレル"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9662,
+      "id": "wf-ja-f3ce354c7d0af3c3d242319e",
+      "form": "廊下",
+      "readings": [
+        "ロウカ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9663,
+      "id": "wf-ja-4fb69283d3f518d3b5ac07c5",
+      "form": "弾丸",
+      "readings": [
+        "ダンガン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9665,
+      "id": "wf-ja-0256299c09c6aa53a48b8b1d",
+      "form": "愛好",
+      "readings": [
+        "アイコウ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9666,
+      "id": "wf-ja-bd124b4e72417ebfe12ffb5a",
+      "form": "感性",
+      "readings": [
+        "カンセイ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9667,
+      "id": "wf-ja-c25817f687d7b516a24337ba",
+      "form": "戦記",
+      "readings": [
+        "センキ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9668,
+      "id": "wf-ja-abf0a3f68f1d9a2be75bfa62",
+      "form": "承諾",
+      "readings": [
+        "ショウダク"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9669,
+      "id": "wf-ja-8a70f19622b30b7e6e290a9b",
+      "form": "持ち帰り",
+      "readings": [
+        "モチカエリ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9670,
+      "id": "wf-ja-cecc1973c3249713c646641b",
+      "form": "挙句",
+      "readings": [
+        "アゲク"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9671,
+      "id": "wf-ja-0ebf79b39360ce8dc2ecb5aa",
+      "form": "接客",
+      "readings": [
+        "セッキャク"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9672,
+      "id": "wf-ja-310bd6252b2cdb2059658046",
+      "form": "握り",
+      "readings": [
+        "ニギリ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9673,
+      "id": "wf-ja-9658410166ba9a52eddac7fa",
+      "form": "支出",
+      "readings": [
+        "シシュツ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9674,
+      "id": "wf-ja-fb21f94a0660f94b4556d3fa",
+      "form": "改定",
+      "readings": [
+        "カイテイ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9677,
+      "id": "wf-ja-b681abd1c2a66936d1fcaba4",
+      "form": "断ら",
+      "readings": [
+        "コトワラ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9678,
+      "id": "wf-ja-8b4b9362489809cfa6ebd97f",
+      "form": "新井",
+      "readings": [
+        "アライ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9679,
+      "id": "wf-ja-bfbd2d93baf831a92c6084b8",
+      "form": "晃",
+      "readings": [
+        "アキラ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9681,
+      "id": "wf-ja-d7eb2161e1ba8d32bb41e0f1",
+      "form": "村田",
+      "readings": [
+        "ムラタ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9682,
+      "id": "wf-ja-0bc22030601896d3481f9e35",
+      "form": "梱",
+      "readings": [
+        "コリ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9683,
+      "id": "wf-ja-ed140b13c4b6f6b0100b7178",
+      "form": "模",
+      "readings": [
+        "カタギ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9684,
+      "id": "wf-ja-1de07aa212d77706670a6389",
+      "form": "模索",
+      "readings": [
+        "モサク"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9685,
+      "id": "wf-ja-5b700587bfed69ab78ec31b7",
+      "form": "殺意",
+      "readings": [
+        "サツイ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9686,
+      "id": "wf-ja-b5d17ae31a8559b55a0373fb",
+      "form": "母さん",
+      "readings": [
+        "カアサン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9687,
+      "id": "wf-ja-99cf6cb1c8bc7ebd09f690f2",
+      "form": "母乳",
+      "readings": [
+        "ボニュウ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9688,
+      "id": "wf-ja-d2424623f2a3fd704aa2064f",
+      "form": "無理矢理",
+      "readings": [
+        "ムリヤリ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9690,
+      "id": "wf-ja-ce23b6cd700c425bb5b13821",
+      "form": "特技",
+      "readings": [
+        "トクギ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9691,
+      "id": "wf-ja-74207bf071d83f6477c8facf",
+      "form": "狭く",
+      "readings": [
+        "セマク"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9692,
+      "id": "wf-ja-e8087b65f2ed68423533c4ac",
+      "form": "生む",
+      "readings": [
+        "ウム"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9693,
+      "id": "wf-ja-72e3abda131e4f7ed0982404",
+      "form": "産経新聞",
+      "readings": [
+        "サンケイシンブン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9694,
+      "id": "wf-ja-4f9aa0ac9be40c48d99e44ce",
+      "form": "用紙",
+      "readings": [
+        "ヨウシ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9695,
+      "id": "wf-ja-6b54e0dcf17edb1475e381c1",
+      "form": "痩せる",
+      "readings": [
+        "ヤセル"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9696,
+      "id": "wf-ja-c322cac51e58e9b2bc16863c",
+      "form": "痴女",
+      "readings": [
+        "チジョ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9697,
+      "id": "wf-ja-4568b1c837642990ce5ffa3d",
+      "form": "直接的",
+      "readings": [
+        "チョクセツテキ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9699,
+      "id": "wf-ja-3327c26ca824c42ca5786965",
+      "form": "眠く",
+      "readings": [
+        "ネムク"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9700,
+      "id": "wf-ja-1cc3a70a56f70e0356779779",
+      "form": "矯正",
+      "readings": [
+        "キョウセイ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9701,
+      "id": "wf-ja-3812318418e5acccd20e3f36",
+      "form": "砦",
+      "readings": [
+        "トリデ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9702,
+      "id": "wf-ja-6fd728122bf03c4ffa96c6e5",
+      "form": "神道",
+      "readings": [
+        "シントウ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9703,
+      "id": "wf-ja-0d2ae87ad79987ff65adc875",
+      "form": "秘め",
+      "readings": [
+        "ヒメ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9704,
+      "id": "wf-ja-70cf791357cb2ded2cbba21b",
+      "form": "窃盗",
+      "readings": [
+        "セットウ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9706,
+      "id": "wf-ja-de7454ac29fc151c42cb4d62",
+      "form": "結衣",
+      "readings": [
+        "ユイ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9708,
+      "id": "wf-ja-c813b02b6c7cb6995b810ca8",
+      "form": "給",
+      "readings": [
+        "キュウ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9709,
+      "id": "wf-ja-287e584024b6472c8d8c9b2c",
+      "form": "絶妙",
+      "readings": [
+        "ゼツミョウ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9710,
+      "id": "wf-ja-513b217f8b9830b0b2ecdd9e",
+      "form": "綾瀬",
+      "readings": [
+        "アヤセ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9711,
+      "id": "wf-ja-bff73118272beb8bb4708dbb",
+      "form": "繰り返さ",
+      "readings": [
+        "クリカエサ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9714,
+      "id": "wf-ja-26707b80b00ea64bf33637b1",
+      "form": "脱走",
+      "readings": [
+        "ダッソウ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9715,
+      "id": "wf-ja-c98140c382b3e224c497a7e3",
+      "form": "色気",
+      "readings": [
+        "イロケ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9716,
+      "id": "wf-ja-31bc6a50a6cb947052e34797",
+      "form": "花見",
+      "readings": [
+        "ハナミ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9718,
+      "id": "wf-ja-ec1c85a6ef69aa552f5a0e6b",
+      "form": "荒らし",
+      "readings": [
+        "アラシ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9719,
+      "id": "wf-ja-56b4cb9f85e6176b3aabf2d0",
+      "form": "藤沢",
+      "readings": [
+        "フジサワ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9720,
+      "id": "wf-ja-e689ab2f222b05af448e0323",
+      "form": "補強",
+      "readings": [
+        "ホキョウ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9721,
+      "id": "wf-ja-30e27eb55d876561be6fefef",
+      "form": "西側",
+      "readings": [
+        "ニシガワ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9722,
+      "id": "wf-ja-105835d39cfc44266d71be63",
+      "form": "西野",
+      "readings": [
+        "ニシノ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9723,
+      "id": "wf-ja-f2b959c5ee2baca978b6407f",
+      "form": "謝る",
+      "readings": [
+        "アヤマル"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9724,
+      "id": "wf-ja-58cc55a50282772f1ce0acff",
+      "form": "遊べ",
+      "readings": [
+        "アソベ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9727,
+      "id": "wf-ja-e6092f25d7098dfc2b32a7fd",
+      "form": "降りる",
+      "readings": [
+        "オリル"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9728,
+      "id": "wf-ja-6c917c9ca38d8ba0eb8a3543",
+      "form": "限る",
+      "readings": [
+        "カギル"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9729,
+      "id": "wf-ja-e54738be140a894e90f6aa9b",
+      "form": "集落",
+      "readings": [
+        "シュウラク"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9730,
+      "id": "wf-ja-d763c84c52ac1feb20ba5b36",
+      "form": "青色",
+      "readings": [
+        "アオイロ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9731,
+      "id": "wf-ja-a6fdb73981c00a4c25a46508",
+      "form": "面会",
+      "readings": [
+        "メンカイ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9732,
+      "id": "wf-ja-5682c66fc6244b1d76398663",
+      "form": "頂戴",
+      "readings": [
+        "チョウダイ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9733,
+      "id": "wf-ja-c414175643021cdfe7303470",
+      "form": "頭脳",
+      "readings": [
+        "ズノウ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9734,
+      "id": "wf-ja-4f7804ad64f21983401dc006",
+      "form": "鬼畜",
+      "readings": [
+        "キチク"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9735,
+      "id": "wf-ja-0bfa7f9a97df2f31ba41973c",
+      "form": "魔物",
+      "readings": [
+        "マモノ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9736,
+      "id": "wf-ja-d000ec8f49130a68e8e1f7fd",
+      "form": "魚雷",
+      "readings": [
+        "ギョライ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9740,
+      "id": "wf-ja-21a138de64a66bbb94d7aaeb",
+      "form": "くち",
+      "readings": [
+        "クチ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9741,
+      "id": "wf-ja-ca9551017a922ba258bc4b5c",
+      "form": "くっつい",
+      "readings": [
+        "クッツイ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9742,
+      "id": "wf-ja-0d327e6a084e0a6715b67174",
+      "form": "さらなる",
+      "readings": [
+        "サラナル"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9744,
+      "id": "wf-ja-92796485f7645fb07efb3b8b",
+      "form": "ただただ",
+      "readings": [
+        "タダタダ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9745,
+      "id": "wf-ja-a72bb3c5ae7ee644a944501a",
+      "form": "つま",
+      "readings": [
+        "ツマ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9746,
+      "id": "wf-ja-4934cd6b646ded28780f4988",
+      "form": "なかろ",
+      "readings": [
+        "ナカロ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9748,
+      "id": "wf-ja-0e138d0702218b33b39d5372",
+      "form": "ふわふわ",
+      "readings": [
+        "フワフワ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9749,
+      "id": "wf-ja-9d9e71d8d3604503c4406b22",
+      "form": "ぼう",
+      "readings": [
+        "ボウ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9750,
+      "id": "wf-ja-ad791b3e11df60caba1568ba",
+      "form": "わくわく",
+      "readings": [
+        "ワクワク"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9751,
+      "id": "wf-ja-6e2c759bb48feafab1f52154",
+      "form": "アメリカ合衆国",
+      "readings": [
+        "アメリカガッシュウコク"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9752,
+      "id": "wf-ja-ec4896056a36430ba296f6d0",
+      "form": "ウォーキング",
+      "readings": [
+        "ウォーキング"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9753,
+      "id": "wf-ja-d315cb254893f7e64ea0ef4f",
+      "form": "オヤジ",
+      "readings": [
+        "オヤジ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9754,
+      "id": "wf-ja-8b1511ce07d333dd8a2f65f3",
+      "form": "カナ",
+      "readings": [
+        "カナ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9755,
+      "id": "wf-ja-fc2df7eb10c64cbfb77a19b8",
+      "form": "カビ",
+      "readings": [
+        "カビ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9756,
+      "id": "wf-ja-0d80994fcec8ec7c5c86b3f7",
+      "form": "カリ",
+      "readings": [
+        "カリ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9757,
+      "id": "wf-ja-794a0581a064c2460da9745c",
+      "form": "ガイドライン",
+      "readings": [
+        "ガイドライン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9758,
+      "id": "wf-ja-ccdccd8d328fc024e6be3271",
+      "form": "クリップ",
+      "readings": [
+        "クリップ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9759,
+      "id": "wf-ja-22ca24a3a18e742b6021b7ce",
+      "form": "クローン",
+      "readings": [
+        "クローン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9760,
+      "id": "wf-ja-5646ce9a7fd23fccc5577ee8",
+      "form": "ゲル",
+      "readings": [
+        "ゲル"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9761,
+      "id": "wf-ja-6da5835c4b429a6423284bed",
+      "form": "コミケ",
+      "readings": [
+        "コミケ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9762,
+      "id": "wf-ja-aaed93fa594783cde4b54e3b",
+      "form": "サンドイッチ",
+      "readings": [
+        "サンドイッチ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9763,
+      "id": "wf-ja-ba98ce4be22b8f6f6c94e23a",
+      "form": "シャッター",
+      "readings": [
+        "シャッター"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9764,
+      "id": "wf-ja-56b47e127c7d3a1f3c31f2d1",
+      "form": "ジャンク",
+      "readings": [
+        "ジャンク"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9765,
+      "id": "wf-ja-ad6bb9712b3e74ae492cfd3a",
+      "form": "ジョンソン",
+      "readings": [
+        "ジョンソン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9766,
+      "id": "wf-ja-7ddc22d08648f7b3586755fb",
+      "form": "スキャン",
+      "readings": [
+        "スキャン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9767,
+      "id": "wf-ja-2c745deff7d1a030c72373d7",
+      "form": "ステッカー",
+      "readings": [
+        "ステッカー"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9768,
+      "id": "wf-ja-9128c0976fb8dd08cfececb0",
+      "form": "スロー",
+      "readings": [
+        "スロー"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9769,
+      "id": "wf-ja-a48a5e5a398045f573d55904",
+      "form": "ダル",
+      "readings": [
+        "ダル"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9770,
+      "id": "wf-ja-dba920a23aec3908395ab8c4",
+      "form": "テレビ朝日",
+      "readings": [
+        "テレビアサヒ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9771,
+      "id": "wf-ja-30221a2632305b441bef9458",
+      "form": "ニュージーランド",
+      "readings": [
+        "ニュージーランド"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9772,
+      "id": "wf-ja-99e7aa0225662fb84850e502",
+      "form": "ネル",
+      "readings": [
+        "ネル"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9773,
+      "id": "wf-ja-e0235fe43168a9f27d4a9960",
+      "form": "バーン",
+      "readings": [
+        "バーン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9774,
+      "id": "wf-ja-416398e88e7d8b75bbe9c619",
+      "form": "ブレ",
+      "readings": [
+        "ブレ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9775,
+      "id": "wf-ja-1b2af0addaee761e9eef7c94",
+      "form": "プラチナ",
+      "readings": [
+        "プラチナ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9776,
+      "id": "wf-ja-8106b2868d85a2949ce2df40",
+      "form": "ヘル",
+      "readings": [
+        "ヘル"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9777,
+      "id": "wf-ja-265998ee2d2b02052849a3e7",
+      "form": "ミッキー",
+      "readings": [
+        "ミッキー"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9778,
+      "id": "wf-ja-0c674f63893424cd5b7bfe8b",
+      "form": "メモリー",
+      "readings": [
+        "メモリー"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9779,
+      "id": "wf-ja-76c4d850706549384bb4610e",
+      "form": "モス",
+      "readings": [
+        "モス"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9780,
+      "id": "wf-ja-60850a6cc666799c261256a2",
+      "form": "モチベーション",
+      "readings": [
+        "モチベーション"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9781,
+      "id": "wf-ja-d546bfd6a537e576d0e8ad5f",
+      "form": "ユキ",
+      "readings": [
+        "ユキ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9783,
+      "id": "wf-ja-7b0cd306709672b72e9fb4a1",
+      "form": "ロッテ",
+      "readings": [
+        "ロッテ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9784,
+      "id": "wf-ja-f1ec62b7003156fde2091f85",
+      "form": "ワゴン",
+      "readings": [
+        "ワゴン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9788,
+      "id": "wf-ja-65a5c7af099dd6404c7c4832",
+      "form": "不適切",
+      "readings": [
+        "フテキセツ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9789,
+      "id": "wf-ja-f086bb671d559183f91f7354",
+      "form": "主観",
+      "readings": [
+        "シュカン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9790,
+      "id": "wf-ja-aa277424f02e88fd19536188",
+      "form": "乾い",
+      "readings": [
+        "カワイ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9791,
+      "id": "wf-ja-71c6f31c4d99219b5ae32146",
+      "form": "云々",
+      "readings": [
+        "ウンヌン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9792,
+      "id": "wf-ja-825c038886a5698e9a0c4232",
+      "form": "交",
+      "readings": [
+        "コウ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9793,
+      "id": "wf-ja-16ebe0d4ed61e48b580b8fa4",
+      "form": "他国",
+      "readings": [
+        "タコク"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9794,
+      "id": "wf-ja-6406b0913f1c4afa7e649224",
+      "form": "使い勝手",
+      "readings": [
+        "ツカイガッテ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9795,
+      "id": "wf-ja-1b41bd2e060e9f062450ac72",
+      "form": "便器",
+      "readings": [
+        "ベンキ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9796,
+      "id": "wf-ja-874a24b2ffb629b0348fd729",
+      "form": "促す",
+      "readings": [
+        "ウナガス"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9797,
+      "id": "wf-ja-703b700895c0626d6044f819",
+      "form": "円盤",
+      "readings": [
+        "エンバン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9798,
+      "id": "wf-ja-9d8659aee020ee548636de04",
+      "form": "動脈",
+      "readings": [
+        "ドウミャク"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9799,
+      "id": "wf-ja-b95b7ffbb33b774da3a31718",
+      "form": "即座",
+      "readings": [
+        "ソクザ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9800,
+      "id": "wf-ja-3eca9962d01bfb95dc199f5e",
+      "form": "原型",
+      "readings": [
+        "ゲンケイ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9801,
+      "id": "wf-ja-ff7ddfef26349d7bc13edc50",
+      "form": "合衆国",
+      "readings": [
+        "ガッシュウコク"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9802,
+      "id": "wf-ja-d3765ae2e8bb020657321960",
+      "form": "吉本",
+      "readings": [
+        "ヨシモト"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9803,
+      "id": "wf-ja-9eea103ee3e31d9259629852",
+      "form": "同年",
+      "readings": [
+        "ドウネン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9804,
+      "id": "wf-ja-0c363bd7477fb7d747f82337",
+      "form": "同性",
+      "readings": [
+        "ドウセイ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9805,
+      "id": "wf-ja-a69be859b33284b56c6898e0",
+      "form": "同然",
+      "readings": [
+        "ドウゼン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9806,
+      "id": "wf-ja-5ece8dd61da5275bd40bf89f",
+      "form": "吸わ",
+      "readings": [
+        "スワ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9808,
+      "id": "wf-ja-02a4313f5224f6353d231c1d",
+      "form": "味噌汁",
+      "readings": [
+        "ミソシル"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9809,
+      "id": "wf-ja-f8ca84f9b63a8e3b7ca52c6d",
+      "form": "唐突",
+      "readings": [
+        "トウトツ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9810,
+      "id": "wf-ja-e2f718400edc376a42607e75",
+      "form": "噛み",
+      "readings": [
+        "カミ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9812,
+      "id": "wf-ja-a02357c0fc7474274bea2926",
+      "form": "圧倒",
+      "readings": [
+        "アットウ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9813,
+      "id": "wf-ja-e60aceaf3a7d4d329cbd620e",
+      "form": "増税",
+      "readings": [
+        "ゾウゼイ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9814,
+      "id": "wf-ja-9915ba91dc407cd220f4f089",
+      "form": "壊さ",
+      "readings": [
+        "コワサ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9815,
+      "id": "wf-ja-2b76da516e03f8a20e333691",
+      "form": "売り切れ",
+      "readings": [
+        "ウリキレ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9816,
+      "id": "wf-ja-71ddd2b30479b89dd108414d",
+      "form": "外務省",
+      "readings": [
+        "ガイムショウ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9818,
+      "id": "wf-ja-860290e254aca54ab1917c6f",
+      "form": "寄与",
+      "readings": [
+        "キヨ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9819,
+      "id": "wf-ja-602c0e62b027c397918952ab",
+      "form": "専属",
+      "readings": [
+        "センゾク"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9821,
+      "id": "wf-ja-167fecf900415b767913c6be",
+      "form": "戦わ",
+      "readings": [
+        "タタカワ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9824,
+      "id": "wf-ja-e10fb6d8d5d2655334be44a0",
+      "form": "持ち上げ",
+      "readings": [
+        "モチアゲ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9825,
+      "id": "wf-ja-f69311b84668f2bdc15a03b0",
+      "form": "捕まる",
+      "readings": [
+        "ツカマル"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9826,
+      "id": "wf-ja-4dc273698a1b7a2f948c4131",
+      "form": "換算",
+      "readings": [
+        "カンサン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9828,
+      "id": "wf-ja-606ba45916ebee8b1b3f08a7",
+      "form": "断る",
+      "readings": [
+        "コトワル"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9829,
+      "id": "wf-ja-b137291acc1bc38d409dd386",
+      "form": "日本テレビ",
+      "readings": [
+        "ニホンテレビ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9830,
+      "id": "wf-ja-2f7a51370739edf1e5194747",
+      "form": "明白",
+      "readings": [
+        "メイハク"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9831,
+      "id": "wf-ja-6aeafba1090c20cbe66bea69",
+      "form": "暴力団",
+      "readings": [
+        "ボウリョクダン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9832,
+      "id": "wf-ja-d4c385480732b7dade34848e",
+      "form": "最多",
+      "readings": [
+        "サイタ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9834,
+      "id": "wf-ja-de781a595dcef4d62de4709b",
+      "form": "椿",
+      "readings": [
+        "ツバキ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9835,
+      "id": "wf-ja-052fd6f0c8415f2f6f21285c",
+      "form": "模倣",
+      "readings": [
+        "モホウ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9836,
+      "id": "wf-ja-60a89192def2ecfa5250ef47",
+      "form": "歌舞伎",
+      "readings": [
+        "カブキ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9838,
+      "id": "wf-ja-bbe183055879611ffc5b5c15",
+      "form": "水槽",
+      "readings": [
+        "スイソウ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9840,
+      "id": "wf-ja-7c6ba3b832178fe616906bf1",
+      "form": "無印",
+      "readings": [
+        "ムジルシ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9842,
+      "id": "wf-ja-acebc6661cc54fa5a4f3c641",
+      "form": "無知",
+      "readings": [
+        "ムチ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9843,
+      "id": "wf-ja-3288aa179e859eb51d4fd62a",
+      "form": "燃やし",
+      "readings": [
+        "モヤシ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9845,
+      "id": "wf-ja-3b22683b7be11b7605aedc7d",
+      "form": "理屈",
+      "readings": [
+        "リクツ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9846,
+      "id": "wf-ja-8f511a3efc07fdd291dacefb",
+      "form": "生誕",
+      "readings": [
+        "セイタン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9849,
+      "id": "wf-ja-acc5b50758748f89f0b0dadf",
+      "form": "百貨店",
+      "readings": [
+        "ヒャッカテン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9850,
+      "id": "wf-ja-52e5a8b6c629ce9f36b46f73",
+      "form": "直結",
+      "readings": [
+        "チョッケツ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9851,
+      "id": "wf-ja-9a7d808e000de6e2630612fc",
+      "form": "空腹",
+      "readings": [
+        "クウフク"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9854,
+      "id": "wf-ja-3b1743276eb4f46f0740a346",
+      "form": "絡む",
+      "readings": [
+        "カラム"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9855,
+      "id": "wf-ja-dc82171371c698fda30686a8",
+      "form": "罪悪",
+      "readings": [
+        "ザイアク"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9856,
+      "id": "wf-ja-14c1b21102f864d3d6264894",
+      "form": "聴取",
+      "readings": [
+        "チョウシュ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9858,
+      "id": "wf-ja-11657815d04b2b1f4f9ca9f0",
+      "form": "脆弱",
+      "readings": [
+        "ゼイジャク"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9861,
+      "id": "wf-ja-73465ba12015124828280f79",
+      "form": "製薬",
+      "readings": [
+        "セイヤク"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9862,
+      "id": "wf-ja-b652f762aa5dc66d02ae2207",
+      "form": "見当たら",
+      "readings": [
+        "ミアタラ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9863,
+      "id": "wf-ja-df3686cb8d37b3453214b267",
+      "form": "解任",
+      "readings": [
+        "カイニン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9864,
+      "id": "wf-ja-eeb7293350e4c86c3747a7de",
+      "form": "解剖",
+      "readings": [
+        "カイボウ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9865,
+      "id": "wf-ja-d7adae2e21520e71d8f6941c",
+      "form": "診察",
+      "readings": [
+        "シンサツ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9866,
+      "id": "wf-ja-30d2b0e5d2a435835e233920",
+      "form": "調和",
+      "readings": [
+        "チョウワ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9867,
+      "id": "wf-ja-20d223ae0d4d9513513c0777",
+      "form": "諸君",
+      "readings": [
+        "ショクン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9868,
+      "id": "wf-ja-1d72966d7c5a8e91c11fcc76",
+      "form": "警部",
+      "readings": [
+        "ケイブ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9869,
+      "id": "wf-ja-f66791541d53c52642fe7aa4",
+      "form": "賃貸",
+      "readings": [
+        "チンタイ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9870,
+      "id": "wf-ja-7fd08ea5cac0e6b3b3320d70",
+      "form": "贈る",
+      "readings": [
+        "オクル"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9872,
+      "id": "wf-ja-722921d8c93e25f83424b8fb",
+      "form": "転ん",
+      "readings": [
+        "コロン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9873,
+      "id": "wf-ja-c45de820fc2c8713e1b94408",
+      "form": "追悼",
+      "readings": [
+        "ツイトウ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9874,
+      "id": "wf-ja-cb6d335af052888037ba9ea5",
+      "form": "退学",
+      "readings": [
+        "タイガク"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9875,
+      "id": "wf-ja-7643816d9e66db26b84efaba",
+      "form": "配送",
+      "readings": [
+        "ハイソウ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9876,
+      "id": "wf-ja-38fde1d73bd26413fea51c89",
+      "form": "錬金術",
+      "readings": [
+        "レンキンジュツ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9877,
+      "id": "wf-ja-a8dcf26a856f4ab052da10d9",
+      "form": "阪急",
+      "readings": [
+        "ハンキュウ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9878,
+      "id": "wf-ja-a22d7806c134549bb891fea1",
+      "form": "集約",
+      "readings": [
+        "シュウヤク"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9879,
+      "id": "wf-ja-68b6335f60a9f6fcd4d89834",
+      "form": "領",
+      "readings": [
+        "リョウ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9880,
+      "id": "wf-ja-e85d74937bf1427f8f33c90f",
+      "form": "騎手",
+      "readings": [
+        "キシュ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9881,
+      "id": "wf-ja-483a4bbd9cddc9a0b548bec1",
+      "form": "騒が",
+      "readings": [
+        "サワガ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9882,
+      "id": "wf-ja-c4b41c562a7b5afadd2001e2",
+      "form": "高値",
+      "readings": [
+        "タカネ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9883,
+      "id": "wf-ja-7558c506258667a5ae997176",
+      "form": "鬱",
+      "readings": [
+        "ウツ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9884,
+      "id": "wf-ja-414091902d7e0e96f60a6f1d",
+      "form": "あおい",
+      "readings": [
+        "アオイ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9885,
+      "id": "wf-ja-97a143184da7d252792a1c8f",
+      "form": "あがる",
+      "readings": [
+        "アガル"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9886,
+      "id": "wf-ja-bb281548fde1db348850e150",
+      "form": "あちら",
+      "readings": [
+        "アチラ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9887,
+      "id": "wf-ja-5c6ac05333ce1307c9ddb6e2",
+      "form": "おせ",
+      "readings": [
+        "オセ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9888,
+      "id": "wf-ja-489fee22b2ce0036c6a577c6",
+      "form": "きか",
+      "readings": [
+        "キカ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9889,
+      "id": "wf-ja-a72ae8d9e61dfb5235d0b84c",
+      "form": "きく",
+      "readings": [
+        "キク"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9891,
+      "id": "wf-ja-13557d19ccb50dbc267f8c9e",
+      "form": "さる",
+      "readings": [
+        "サル"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9892,
+      "id": "wf-ja-0d2d786abe6a877160c7c2ff",
+      "form": "すず",
+      "readings": [
+        "スズ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9893,
+      "id": "wf-ja-88e9858b579dd2fd3e40a13e",
+      "form": "すっごく",
+      "readings": [
+        "スッゴク"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9894,
+      "id": "wf-ja-5cc32ca265d1a07858ff3ed0",
+      "form": "ずーっと",
+      "readings": [
+        "ズーット"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9895,
+      "id": "wf-ja-877039b68ceb860d1012745d",
+      "form": "たかし",
+      "readings": [
+        "タカシ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9896,
+      "id": "wf-ja-fb1795ddaa9f2732b99e5034",
+      "form": "ちと",
+      "readings": [
+        "チト"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9897,
+      "id": "wf-ja-fcc98601b2dfbc12237986b2",
+      "form": "ちょうだい",
+      "readings": [
+        "チョウダイ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9898,
+      "id": "wf-ja-8fbf06277c8a1daa05ded294",
+      "form": "ちり",
+      "readings": [
+        "チリ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9899,
+      "id": "wf-ja-94926b9932512de66a45793f",
+      "form": "ついつい",
+      "readings": [
+        "ツイツイ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9900,
+      "id": "wf-ja-ffb40c47d5d50dabd977f92a",
+      "form": "とことん",
+      "readings": [
+        "トコトン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9901,
+      "id": "wf-ja-edcdc0f61261c713c598327b",
+      "form": "なおし",
+      "readings": [
+        "ナオシ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9903,
+      "id": "wf-ja-84426effe30c58b4984adad3",
+      "form": "みの",
+      "readings": [
+        "ミノ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9904,
+      "id": "wf-ja-378bcda709d10e7e8b4f4234",
+      "form": "めんどく",
+      "readings": [
+        "メンドク"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9905,
+      "id": "wf-ja-c318ac92ac38d9e1261b7288",
+      "form": "やま",
+      "readings": [
+        "ヤマ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9906,
+      "id": "wf-ja-b788d04f03a2b11966b54a07",
+      "form": "よっしゃ",
+      "readings": [
+        "ヨッシャ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9907,
+      "id": "wf-ja-ac96f182956ac5e8c3982760",
+      "form": "らっしゃい",
+      "readings": [
+        "ラッシャイ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9908,
+      "id": "wf-ja-af4911d1308847c687d8cccf",
+      "form": "われわれ",
+      "readings": [
+        "ワレワレ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9909,
+      "id": "wf-ja-89e6774b3b011e5ca333b162",
+      "form": "アフガニスタン",
+      "readings": [
+        "アフガニスタン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9910,
+      "id": "wf-ja-5cfad46b1039e8f79a304477",
+      "form": "イチゴ",
+      "readings": [
+        "イチゴ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9911,
+      "id": "wf-ja-7ad50838b9c81004e2597f54",
+      "form": "ウイスキー",
+      "readings": [
+        "ウイスキー"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9913,
+      "id": "wf-ja-ee39d278a59c903f91f96528",
+      "form": "カテゴリー",
+      "readings": [
+        "カテゴリー"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9914,
+      "id": "wf-ja-ad6b1fe233da573fb6fc397a",
+      "form": "カメ",
+      "readings": [
+        "カメ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9915,
+      "id": "wf-ja-5af392c8d9449531521a9398",
+      "form": "ケチ",
+      "readings": [
+        "ケチ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9916,
+      "id": "wf-ja-fffdf1fb01e992705657a71d",
+      "form": "ゴ",
+      "readings": [
+        "ゴ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9917,
+      "id": "wf-ja-0ed66ff33b5d54ad431bcea5",
+      "form": "サンキュー",
+      "readings": [
+        "サンキュー"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9918,
+      "id": "wf-ja-99022a816e28614bb1b1fbf5",
+      "form": "シドニー",
+      "readings": [
+        "シドニー"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9919,
+      "id": "wf-ja-620d144fd8052769005b865b",
+      "form": "ジョジョ",
+      "readings": [
+        "ジョジョ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9920,
+      "id": "wf-ja-995956967687aada7a0c0698",
+      "form": "スゴ",
+      "readings": [
+        "スゴ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9921,
+      "id": "wf-ja-c5898293438a0fdca2d269c2",
+      "form": "セントラル",
+      "readings": [
+        "セントラル"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9922,
+      "id": "wf-ja-e8269e60d2b428f3cc965ff9",
+      "form": "ゼミ",
+      "readings": [
+        "ゼミ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9923,
+      "id": "wf-ja-98a07cc9f6c416699b5783a1",
+      "form": "ソーセージ",
+      "readings": [
+        "ソーセージ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9924,
+      "id": "wf-ja-ef2213931475f46bd7a8432c",
+      "form": "ディス",
+      "readings": [
+        "ディス"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9925,
+      "id": "wf-ja-2ba7493233167634a6518e5f",
+      "form": "トリプル",
+      "readings": [
+        "トリプル"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9926,
+      "id": "wf-ja-8cd3d00ea07a2ae34dc47514",
+      "form": "トータル",
+      "readings": [
+        "トータル"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9927,
+      "id": "wf-ja-ea22f3b68a67d1355a66132c",
+      "form": "ニセ",
+      "readings": [
+        "ニセ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9928,
+      "id": "wf-ja-ea9c8d83a71c92377b2b5134",
+      "form": "ハナ",
+      "readings": [
+        "ハナ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9929,
+      "id": "wf-ja-9be994dd0f7f242b5ba19304",
+      "form": "バスケ",
+      "readings": [
+        "バスケ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9930,
+      "id": "wf-ja-29081bcf82a708f9c5f38234",
+      "form": "パーフェクト",
+      "readings": [
+        "パーフェクト"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9931,
+      "id": "wf-ja-daf9cbfed8b52bb35b8cfdb2",
+      "form": "ピエール",
+      "readings": [
+        "ピエール"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9932,
+      "id": "wf-ja-22fae53e783451b7b46517f2",
+      "form": "ピカ",
+      "readings": [
+        "ピカ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9933,
+      "id": "wf-ja-15df0b40c3ad8eb314216969",
+      "form": "フィリップ",
+      "readings": [
+        "フィリップ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9934,
+      "id": "wf-ja-af14f0b3783143a864a5a5b3",
+      "form": "ブッシュ",
+      "readings": [
+        "ブッシュ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9935,
+      "id": "wf-ja-9350e0981066f5eceec7c246",
+      "form": "ミステリー",
+      "readings": [
+        "ミステリー"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9936,
+      "id": "wf-ja-f5201b79e92438f0df5b0cdb",
+      "form": "ライブラリ",
+      "readings": [
+        "ライブラリ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9937,
+      "id": "wf-ja-b3ef24d04ee06172da8d0c9f",
+      "form": "ルカ",
+      "readings": [
+        "ルカ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9938,
+      "id": "wf-ja-93ee6d3f579010ee35ccb3d1",
+      "form": "レム",
+      "readings": [
+        "レム"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9939,
+      "id": "wf-ja-b73e438dde51d4941244385d",
+      "form": "上半身",
+      "readings": [
+        "ジョウハンシン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9940,
+      "id": "wf-ja-bf0265805585a8598e2dbe86",
+      "form": "上流",
+      "readings": [
+        "ジョウリュウ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9941,
+      "id": "wf-ja-ade95f16cb3ab32918230f21",
+      "form": "中傷",
+      "readings": [
+        "チュウショウ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9943,
+      "id": "wf-ja-ffa112114264176c17bbeacc",
+      "form": "事案",
+      "readings": [
+        "ジアン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9945,
+      "id": "wf-ja-a6ec6449ac4f8e455f810090",
+      "form": "保全",
+      "readings": [
+        "ホゼン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9946,
+      "id": "wf-ja-b31a933d0d38955cd2710e5d",
+      "form": "倒せ",
+      "readings": [
+        "タオセ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9947,
+      "id": "wf-ja-4f9ed5c2373f20c817bf80ed",
+      "form": "倒れる",
+      "readings": [
+        "タオレル"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9948,
+      "id": "wf-ja-0067786e7bdcf2b53e97b2e1",
+      "form": "偽造",
+      "readings": [
+        "ギゾウ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9950,
+      "id": "wf-ja-6c182641e0d8e93adc7c0faa",
+      "form": "全域",
+      "readings": [
+        "ゼンイキ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9951,
+      "id": "wf-ja-c7ef7cf46d18a354f4850565",
+      "form": "出展",
+      "readings": [
+        "シュッテン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9952,
+      "id": "wf-ja-11b4ac018f6f60c11a862ab4",
+      "form": "勝者",
+      "readings": [
+        "ショウシャ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9953,
+      "id": "wf-ja-75e4c52dcd163d3b072a1f0d",
+      "form": "化石",
+      "readings": [
+        "カセキ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9954,
+      "id": "wf-ja-6b186707871f8dffd1f2f25b",
+      "form": "厳格",
+      "readings": [
+        "ゲンカク"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9955,
+      "id": "wf-ja-8afcb5098aaf13ecaa8cdf07",
+      "form": "吹く",
+      "readings": [
+        "フク"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9956,
+      "id": "wf-ja-03b6fbbf6c6d0c92826f6834",
+      "form": "哀れ",
+      "readings": [
+        "アワレ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9957,
+      "id": "wf-ja-1ae4f518ac8ce2bc27f35588",
+      "form": "団地",
+      "readings": [
+        "ダンチ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9958,
+      "id": "wf-ja-78388874db84662144397d14",
+      "form": "堕ち",
+      "readings": [
+        "オチ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9959,
+      "id": "wf-ja-3aec978a283e6bc9915ed528",
+      "form": "士官",
+      "readings": [
+        "シカン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9961,
+      "id": "wf-ja-aa85276521f616e0cf002638",
+      "form": "学力",
+      "readings": [
+        "ガクリョク"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9962,
+      "id": "wf-ja-bcd22a45e08671b14534d698",
+      "form": "工芸",
+      "readings": [
+        "コウゲイ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9963,
+      "id": "wf-ja-15c00c2a4cc36933c92c5604",
+      "form": "希少",
+      "readings": [
+        "キショウ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9964,
+      "id": "wf-ja-ad6c8dd869b3cfab4bb10a5c",
+      "form": "広範囲",
+      "readings": [
+        "コウハンイ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9965,
+      "id": "wf-ja-6e542a74929e24aae27ffbaf",
+      "form": "引換",
+      "readings": [
+        "ヒキカエ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9966,
+      "id": "wf-ja-ea51c8b1583e68d38bc53888",
+      "form": "彰",
+      "readings": [
+        "アキラ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9967,
+      "id": "wf-ja-0f18eed28486ff6416841825",
+      "form": "忠誠",
+      "readings": [
+        "チュウセイ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9968,
+      "id": "wf-ja-882f69abba1cebd8eaa79f11",
+      "form": "性交",
+      "readings": [
+        "セイコウ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9969,
+      "id": "wf-ja-c174aea86e3d1d0b10fb2f5e",
+      "form": "恋し",
+      "readings": [
+        "コイシ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9970,
+      "id": "wf-ja-7687dc5064dec40a15ef05c4",
+      "form": "恩恵",
+      "readings": [
+        "オンケイ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9971,
+      "id": "wf-ja-2ab68ab2d3ee164a91e6d418",
+      "form": "悪影響",
+      "readings": [
+        "アクエイキョウ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9972,
+      "id": "wf-ja-8630d85ed1607e4cc4c02e28",
+      "form": "惜しい",
+      "readings": [
+        "オシイ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9973,
+      "id": "wf-ja-5639823b0a5282f2f1bc3712",
+      "form": "所在",
+      "readings": [
+        "ショザイ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9974,
+      "id": "wf-ja-be844fd08a2d8d50118f852a",
+      "form": "所在地",
+      "readings": [
+        "ショザイチ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9975,
+      "id": "wf-ja-4e3fa71c1e072a9ded9179b6",
+      "form": "拓",
+      "readings": [
+        "タク"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9976,
+      "id": "wf-ja-fffd6c49df68bc1df01de349",
+      "form": "振り返る",
+      "readings": [
+        "フリカエル"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9979,
+      "id": "wf-ja-273978572710bce7bf93c870",
+      "form": "搬送",
+      "readings": [
+        "ハンソウ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9980,
+      "id": "wf-ja-fc98051cf4713d273954a18f",
+      "form": "操る",
+      "readings": [
+        "アヤツル"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9981,
+      "id": "wf-ja-09447853f1c7a0fd07c7eef2",
+      "form": "改装",
+      "readings": [
+        "カイソウ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9982,
+      "id": "wf-ja-7156de74a31a7d99409d3f7e",
+      "form": "教訓",
+      "readings": [
+        "キョウクン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9983,
+      "id": "wf-ja-2e2c2c8bb77d38682429281d",
+      "form": "施さ",
+      "readings": [
+        "ホドコサ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9984,
+      "id": "wf-ja-3a605fdd5c26f574e284b927",
+      "form": "明石",
+      "readings": [
+        "アカシ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9985,
+      "id": "wf-ja-74184c59f37f616c4fb2c830",
+      "form": "書き方",
+      "readings": [
+        "カキカタ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9986,
+      "id": "wf-ja-4dcf0bd549d779ec7a98f5ef",
+      "form": "最先端",
+      "readings": [
+        "サイセンタン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9987,
+      "id": "wf-ja-fb159aba70342bd761d6c1ac",
+      "form": "最大限",
+      "readings": [
+        "サイダイゲン"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9988,
+      "id": "wf-ja-aef86b3d288ccdc526ae1c90",
+      "form": "有益",
+      "readings": [
+        "ユウエキ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9989,
+      "id": "wf-ja-c7c736ce03b302fa6d4e3ee5",
+      "form": "椎名",
+      "readings": [
+        "シイナ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9990,
+      "id": "wf-ja-9d8ba1c9bb65202d104e1c45",
+      "form": "横須賀",
+      "readings": [
+        "ヨコスカ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9991,
+      "id": "wf-ja-be687903c65cb8f1e4f063be",
+      "form": "武力",
+      "readings": [
+        "ブリョク"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9992,
+      "id": "wf-ja-eaf835f62e1a7470846ec361",
+      "form": "毛布",
+      "readings": [
+        "モウフ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9993,
+      "id": "wf-ja-73f4d805e07f7aa8f7b99096",
+      "form": "気合",
+      "readings": [
+        "キアイ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9995,
+      "id": "wf-ja-cd71d5f86c9ac323edf7847b",
+      "form": "決議",
+      "readings": [
+        "ケツギ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9996,
+      "id": "wf-ja-a6211270d2c30b10778432ab",
+      "form": "治す",
+      "readings": [
+        "ナオス"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9997,
+      "id": "wf-ja-c06995aaa11d9cfe38199375",
+      "form": "泣か",
+      "readings": [
+        "ナカ"
+      ],
+      "reason": "not-generated"
+    },
+    {
+      "rank": 9998,
+      "id": "wf-ja-d1d76005ba16766beb42ee8e",
+      "form": "涼しい",
+      "readings": [
+        "スズシイ"
+      ],
+      "reason": "not-generated"
+    }
   ]
 }
