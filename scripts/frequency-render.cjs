@@ -1,5 +1,6 @@
 // Local staging only. A recorded request is never retried automatically.
 const fs=require('node:fs'),path=require('node:path');
+const published=require('../data/ja-frequency/v4-generated.json');
 const {inventory}=require('./frequency-plan.cjs');
 const {requestAudio,hash}=require('./audio-batch.cjs');
 const {loadEnvironment}=require('./audio-pipeline.cjs');
@@ -19,16 +20,18 @@ async function run(){
    attempted.set(r.clip,r);
   }
   let total=[...attempted.values()].reduce((n,r)=>n+r.characters,0);
+  const reserveLimit=Math.min(+maxCharacters,35000);
     const {jobs:allJobs}=inventory();
   const jobs=process.argv.includes('--sample')
    ? [2,3,4,5].map(length=>allJobs.find(job=>[...job.kana].length===length&&!attempted.has(job.clip)))
    : allJobs;
   for(const job of jobs){
+   if(!attempted.has(job.clip)&&published[job.id]){if(published[job.id].id!==job.clip||!fs.existsSync(published[job.id].path))throw Error('Existing v4 mismatch '+job.id);continue}
    const file=path.join(dir,job.clip+'.mp3');
    if(attempted.has(job.clip)){if(!fs.existsSync(file))throw Error('Uncertain prior request '+job.clip+' requires reconciliation');continue}
    if(fs.existsSync(file))throw Error('Untracked MP3 '+job.clip);
    const characters=[...job.kana].length;
-   if(attempted.size>=+maxJobs||total+characters>+maxCharacters)break;
+   if(attempted.size>=+maxJobs||total+characters>reserveLimit)break;
    await new Promise(resolve=>setTimeout(resolve,1000));
    const ref={id:job.clip,kind:'word',displayText:job.form,pronunciation:{readingId:'default',audioTextKana:job.kana}};
    let charge=null;

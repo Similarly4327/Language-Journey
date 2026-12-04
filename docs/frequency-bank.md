@@ -13,3 +13,9 @@ node --test tests/frequency-bank.test.cjs
 ```
 
 Het renderproces gebruikt de bestaande goedgekeurde stem A en schrijft vooraf een checkpoint per API-aanroep. Een onzekere poging vereist handmatige controle. Gebruik dezelfde stagingmap om te hervatten. De rendergrens telt alle verstuurde tekens en accepteert uitsluitend gerapporteerde kosten tot het aantal invoertekens per aanvraag. De bindstap kopieert uitsluitend daadwerkelijk aangemaakte en geregistreerde opnamen en schrijft een afzonderlijke index.
+
+## Uitbreiding naar rang 1–10.000
+
+De eerste 1.000 records behouden hun stabiele IDs. De 647 eerder gemaakte v4-bestanden blijven beschikbaar voor controle. De app houdt 32 eerder uitgesproken contextafhankelijke vormen buiten de losse uitspraakkoppeling. Het rapport `data/ja-frequency/open.json` bevat de kandidaatlezingen en reden per open vorm. Kijk bij meerduidigheid naar de betekenis en uitspraakcontext voordat je een opname toevoegt.
+
+Het resterende runplan telt 7.019 nieuwe opnamen en 24.661 invoertekens. De runner reserveert per aanvraag maximaal één credit per invoerteken, stopt bij ontbrekende kostenmetadata of een onverwacht tarief en herhaalt onzekere aanvragen niet automatisch. Op Windows staan de status, checkpoints, audit en browserlog onder `Documents\Codex\Language-Journey-v4-10000`. `Status.ps1` leest de stand zonder aanroepen naar ElevenLabs. Controleer na een onderbreking eerst `status.json`, `attempts.jsonl`, `costs.jsonl` en de MP3-bestanden.

@@ -3,7 +3,7 @@ const {inventory}=require('./frequency-plan.cjs');
 const folder=process.argv[2];
 if(!folder)throw Error('Specify the local staging folder');
 const costs=new Map(fs.readFileSync(path.join(folder,'costs.jsonl'),'utf8').trim().split('\n').map(line=>{const row=JSON.parse(line);return [row.clip,row.charge]}));
-const output={};
+const output=JSON.parse(fs.readFileSync('data/ja-frequency/v4-generated.json','utf8'));
 const dir='assets/audio/ja/frequency';
 fs.mkdirSync(dir,{recursive:true});
 for(const job of inventory().jobs){
@@ -17,4 +17,4 @@ for(const job of inventory().jobs){
 }
 const target='data/ja-frequency/v4-generated.json';
 fs.writeFileSync(target+'.tmp',JSON.stringify(output)+'\n');fs.renameSync(target+'.tmp',target);
-console.log(JSON.stringify({generated:Object.keys(output).length,credits:[...costs.values()].reduce((a,b)=>a+b,0)}));
+console.log(JSON.stringify({generated:costs.size,totalLocalFiles:Object.keys(output).length,credits:[...costs.values()].reduce((a,b)=>a+b,0)}));
