@@ -4,7 +4,7 @@ const plain=value=>JSON.parse(JSON.stringify(value));
 const protectedProgress=app=>plain({level7:app.rankState['l7-exam'],oldRank:app.rankState['l4-1'],oldSteps:app.state.advancedStepProgress,oldLesson:app.state.advancedLesson,srs:app.state.flashcardProgress,errors:app.state.errorBank,kanji:app.state.kanjiExposureIds,profile:[app.state.avatarName,app.state.selectedAvatarSkin,app.state.avatarMode]});
 
 test('intro has a stable route while old routes and lesson/rank identities remain available',()=>{
-  assert.equal(content.levels.length,15);assert.equal(content.advancedCourses[6].lessons.length,5);
+  assert.equal(content.levels.length,20);assert.equal(content.advancedCourses[6].lessons.length,5);
   assert.deepEqual(content.advancedCourses[6].lessons.map(l=>l.id),['l7-1','l7-2','l7-3','l7-4','l7-5']);
   assert.equal(content.manifest.socialIntro.placementBeforeLevel,7);assert.equal(content.introLessons.length,4);
   const sandbox={window:{}};vm.runInNewContext(fs.readFileSync('navigation.js','utf8'),sandbox);const nav=sandbox.window.LanguageJourneyNavigation;

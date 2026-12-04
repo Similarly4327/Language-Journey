@@ -13743,11 +13743,13 @@
     '12-3':{text:'くうこう の けんさ で まちます。\nくつ を だします。\nもちこみ の にもつ を かくにん します。',translation:'Ik wacht bij de luchthavencontrole. Ik doe mijn schoenen uit. De handbagage wordt gecontroleerd.',question:'Wat wordt gecontroleerd?',answer:'de handbagage',choices:['de handbagage','de kassabon','de appel']},
     '12-5':{text:'チケット を みせます。\nゲート 4 で ひこうき に のります。\nまど の ちかく の せき に すわります。',translation:'Ik laat het ticket zien. Ik stap bij gate 4 in. Ik zit op een stoel bij het raam.',question:'Waar zit de verteller?',answer:'bij het raam',choices:['bij het raam','bij de kassa','bij de balie']}
   };
+  const travel = typeof module!=='undefined'&&module.exports?require('./travel.js'):root.LanguageJourneyTravel;
+  thematicPlans.push(...travel.plans(manifest,thematicPlans));
   for(const plan of thematicPlans){
     const lessonPrefix=plan.lessonPrefix||`l${plan.number}`,lessonIdFor=order=>`${lessonPrefix}-${order}`,patternId=`pattern-${lessonPrefix}-1`;
     manifest.levels.push({number:plan.number,title:`Level ${plan.number}`,theme:plan.theme,subtitle:plan.subtitle,lessonIds:plan.lessons.map((_,i)=>lessonIdFor(i+1)),status:'playable',competency:plan.competency,nextDestinationVocabularyId:plan.nextDestinationVocabularyId||null});
-    manifest.grammar.push({id:plan.grammar.id,title:plan.grammar.title,shortExplanation:plan.grammar.explanation,fullExplanation:plan.grammar.explanation,introducedAt:`${plan.number}-1-A`,availableFrom:`${plan.number}-1-A`,examples:[plan.lessons[0].A.example],dependencies:[],tags:[`level-${plan.number}`],symbol:plan.grammar.title});
-    manifest.patterns.push({id:patternId,title:plan.grammar.title,template:plan.grammar.title,introducedAt:`${plan.number}-1-A`,availableFrom:`${plan.number}-1-A`,dependencies:[plan.grammar.id],examples:[plan.lessons[0].A.example]});
+    if(plan.grammar)manifest.grammar.push({id:plan.grammar.id,title:plan.grammar.title,shortExplanation:plan.grammar.explanation,fullExplanation:plan.grammar.explanation,introducedAt:`${plan.number}-1-A`,availableFrom:`${plan.number}-1-A`,examples:[plan.lessons[0].A.example],dependencies:[],tags:[`level-${plan.number}`],symbol:plan.grammar.title});
+    if(plan.grammar)manifest.patterns.push({id:patternId,title:plan.grammar.title,template:plan.grammar.title,introducedAt:`${plan.number}-1-A`,availableFrom:`${plan.number}-1-A`,dependencies:[plan.grammar.id],examples:[plan.lessons[0].A.example]});
     for(const [index,entry] of plan.lessons.entries()){
       const order=index+1,id=lessonIdFor(order);
       const applications=['A','B'].map(part=>{
@@ -13764,14 +13766,14 @@
         }
         const readingId=`reading-${id}-${part.toLowerCase()}`;
         manifest.readings.push({id:readingId,introducedAt:point,lessonId:id,type:part==='A'?'micro-story':app.type,text:app.text,translation:app.translation,question:app.questions[0][0],answer:app.questions[0][1],choices:app.questions[0].slice(1),requiredVocabIds:wordIds,contextVocabIds:[],coreOrContext:'core',audioId:null});
-        return{id:`${id}-${part}`,part,kind:part==='A'?'story':'real-world',label:app.label||'Kort verhaal',wordIds,example:app.example,readingId,instructionId:app.instructionId||null,questions:app.questions.map(([prompt,answer,...distractors])=>({prompt,answer,choices:[answer,...distractors]})),grammarHint:plan.grammar.explanation,audioId:null};
+        return{id:`${id}-${part}`,part,kind:part==='A'?'story':'real-world',label:app.label||'Kort verhaal',wordIds,example:app.example,readingId,instructionId:app.instructionId||null,questions:app.questions.map(([prompt,answer,...distractors])=>({prompt,answer,choices:[answer,...distractors]})),grammarHint:plan.grammar?.explanation||entry.hint,audioId:null};
       });
-      const [titleJa,titleWords]=thematicTitleWords[id];
-      manifest.lessons.push({id,title:entry.title,titleJa,titleVocabIds:titleWords.map(form=>`vocab-${form}`),goal:entry.goal,level:plan.number,order,kind:'thematic',module:'A+B',wordIds:applications.flatMap(app=>app.wordIds),grammarIds:order===1?[plan.grammar.id]:[],patternIds:order===1?[patternId]:[],applications,readingId:applications[0].readingId,bonusIds:[]});
-      for(const app of applications)for(const [questionIndex,question] of app.questions.entries())manifest.exercises.push({id:`exercise-${id}-${app.part}-${questionIndex+1}`,lessonId:id,type:'comprehension',payload:['mc',question.prompt,question.answer,question.choices],requiredVocabIds:app.wordIds,requiredGrammarIds:order===1?[plan.grammar.id]:[],contextVocabIds:[]});
+      const [titleJa,titleWords]=thematicTitleWords[id]||[null,[]];
+      manifest.lessons.push({id,title:entry.title,titleJa,titleVocabIds:titleWords.map(form=>`vocab-${form}`),goal:entry.goal,level:plan.number,order,kind:'thematic',module:'A+B',wordIds:applications.flatMap(app=>app.wordIds),grammarIds:order===1&&plan.grammar?[plan.grammar.id]:[],patternIds:order===1&&plan.grammar?[patternId]:[],applications,readingId:applications[0].readingId,bonusIds:[]});
+      for(const app of applications)for(const [questionIndex,question] of app.questions.entries())manifest.exercises.push({id:`exercise-${id}-${app.part}-${questionIndex+1}`,lessonId:id,type:'comprehension',payload:['mc',question.prompt,question.answer,question.choices],requiredVocabIds:app.wordIds,requiredGrammarIds:order===1&&plan.grammar?[plan.grammar.id]:[],contextVocabIds:[]});
     }
     for(const part of ['A','B'])manifest.modules.push({id:`l${plan.number}-module-${part.toLowerCase()}`,level:plan.number,name:part,lessonIds:plan.lessons.map((_,i)=>lessonIdFor(i+1)),readingIds:plan.lessons.map((_,i)=>`reading-${lessonIdFor(i+1)}-${part.toLowerCase()}`)});
-    for(const order of [1,3,5]){
+    for(const order of plan.number>=16?[5]:[1,3,5]){
       const lessonId=lessonIdFor(order),id=`bonus-${lessonId}`,reading=manifest.readings.find(item=>item.id===`reading-${lessonId}-a`),bonusPrefix=plan.lessonPrefix==='l11'?'11':plan.lessonPrefix==='l11-home'?'11-home':String(plan.number),bonus=thematicBonuses[`${bonusPrefix}-${order}`];
       const optionalBonus=bonus||{text:reading.text,translation:reading.translation,question:reading.question,answer:reading.answer,choices:reading.choices};
       // Older bonus IDs stay in the catalog for existing audio and saved history.
@@ -13901,6 +13903,7 @@
   const grammarReference=typeof module!=='undefined'&&module.exports?require('./grammar-reference.js'):root.LanguageJourneyGrammarReference;
   grammarReference.apply(manifest);
   level11Integration.applyMicroblocks(manifest);
+  travel.apply(manifest);
   const socialIntro=typeof module!=='undefined'&&module.exports?require('./social-intro.js'):root.LanguageJourneySocialIntro;
   socialIntro.apply(manifest);
   const music=typeof module!=='undefined'&&module.exports?require('./music.js'):root.LanguageJourneyMusic;

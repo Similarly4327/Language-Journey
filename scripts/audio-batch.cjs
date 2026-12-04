@@ -8,7 +8,7 @@ const quality=require('../audio/quality-set.json');
 const manifestFile=path.join(root,'assets/audio/ja/manifest.js');
 const hash=value=>crypto.createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const voiceFingerprint=voice=>hash(voice);
-function settingsFor(ref,settings=config){const {entry_overrides,audio_profiles,...base}=settings,profile=audio_profiles?.[ref.audioProfile],override=entry_overrides?.[ref.id];return{...base,...profile,...override,voice_settings:{...base.voice_settings,...profile?.voice_settings,...override?.voice_settings}}}
+function settingsFor(ref,settings=config){const {entry_overrides,audio_profiles,...base}=settings,profile=audio_profiles?.[ref.audioProfile],override=entry_overrides?.[ref.id];return{...base,...profile,...(ref.entry?.audioNextText?{next_text:ref.entry.audioNextText}:{}),...override,voice_settings:{...base.voice_settings,...profile?.voice_settings,...override?.voice_settings}}}
 function generationHash(ref,role,voice,settings=config){return hash({entryId:ref.id,displayText:ref.displayText,readingId:ref.pronunciation.readingId,audioTextKana:ref.pronunciation.audioTextKana,voiceRole:role,voiceFingerprint:voiceFingerprint(voice),settings:settingsFor(ref,settings)})}
 function currentHash(ref,asset,settings=config){return hash({entryId:ref.id,displayText:ref.displayText,readingId:ref.pronunciation.readingId,audioTextKana:ref.pronunciation.audioTextKana,voiceRole:asset.voiceRole,voiceFingerprint:asset.voiceFingerprint,settings:settingsFor(ref,settings)})}
 function jobsFor(ref,role='A'){

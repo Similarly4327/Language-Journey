@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const structuredClone = global.structuredClone;
 const content = require('../language-journey-content/content.js');
 const manifest = require('../assets/audio/ja/manifest.js');
-const pipeline = require('../scripts/audio-pipeline.cjs');
+const voices = {A:'fixture-A',B:'fixture-B'};
 const batch = require('../scripts/audio-batch.cjs');
 const audit = require('../scripts/audio-audit.cjs').audit;
 const {exactRebindPlan, applyExactRebinds} = require('../scripts/audio-rebind-exact.cjs');
@@ -26,13 +26,13 @@ function legacyFixture(voices) {
     const ref = {id: oldId, displayText: asset.displayText,
       pronunciation: {readingId: asset.readingId, audioTextKana: asset.audioTextKana}};
     asset.entryId = oldId;
+    asset.voiceFingerprint = batch.hash(voices[asset.voiceRole]);
     asset.generationHash = batch.generationHash(ref, asset.voiceRole, voices[asset.voiceRole]);
   }
   return copy;
 }
 
 test('orphaned recordings rebind only with exact text, current provenance, voice, settings and file', () => {
-  const env = pipeline.loadEnvironment(), voices = {A: env.VOICE_A_ID, B: env.VOICE_B_ID};
   const copy = legacyFixture(voices), plan = exactRebindPlan(content, copy, voices);
   assert.deepEqual(plan.map(item => item.asset.entryId).sort(), mappings.map(item => item[0]).sort());
   const paths = plan.map(item => item.asset.path);
@@ -46,7 +46,6 @@ test('orphaned recordings rebind only with exact text, current provenance, voice
 });
 
 test('exact rebind fails closed when current voice provenance does not match', () => {
-  const env = pipeline.loadEnvironment(), voices = {A: env.VOICE_A_ID, B: env.VOICE_B_ID};
   const copy = legacyFixture(voices);
   assert.equal(exactRebindPlan(content, copy, {A: 'intentionally-different-voice', B: voices.B}).length, 0);
 });

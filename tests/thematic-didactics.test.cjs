@@ -7,8 +7,8 @@ test('the detailed audit finds no future or unprepared forms in stories or answe
   const audit=require('../scripts/thematic-didactic-audit.cjs').audit();
   for(const l of audit)for(const p of l.parts){assert.deepEqual(p.missingSentencePreparation,[]);assert.deepEqual(p.instruction?.tooEarly||[],[]);for(const token of [...p.classifiedText,...p.classifiedQuestions])assert.ok(!['toekomstig','onvoorbereid of nader beoordelen'].includes(token.status),`${l.id}: ${token.token}`)}
 });
-test('all twenty lessons prepare every new word in a short sentence before either source',()=>{
-  assert.equal(lessons.length,20);
+test('all microblock lessons prepare every new word in a short sentence before either source',()=>{
+  assert.equal(lessons.length,45);
   for(const l of lessons){
     assert.ok(l.didactics.newWordIds.length<=10,l.id);
     if(l.order===5)assert.ok(l.didactics.newWordIds.length<=3,l.id);

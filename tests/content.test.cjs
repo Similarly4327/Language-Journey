@@ -11,11 +11,11 @@ const codes=result=>result.diagnostics.map(d=>d.code);
 
 test('current curriculum validates with no errors',()=>assert.equal(validate().counts.ERROR,0));
 test('foundation and thematic levels have renderable adapter data',()=>{
-  assert.equal(content.levels.length,15);
+  assert.equal(content.levels.length,20);
   assert.equal(content.langLessons.length,10);
   assert.equal(content.smallLessons.length,5);
   for(let n=6;n<=10;n++)assert.ok(content.advancedCourses[n-1].lessons.length>=5);
-  for(let n=11;n<=15;n++)assert.equal(content.thematicCourses[n-1].lessons.length,5);
+  for(let n=11;n<=20;n++)assert.equal(content.thematicCourses[n-1].lessons.length,5);
   assert.equal(content.hira.flat().length,46);
   assert.equal(content.kata.flat().length,46);
   assert.ok(content.numberLessons.length>0);
@@ -107,8 +107,8 @@ test('audio references and missing files have distinct severities',()=>{
 });
 test('Level 11–15 travel route is chronological and preserves supermarket lesson IDs',()=>{
   const levels=content.manifest.levels;
-  assert.deepEqual(levels.slice(10).map(level=>level.number),[11,12,13,14,15]);
-  assert.deepEqual(levels.slice(10).map(level=>level.theme),['Vakantiecursus thuis','くうこう','Vervoer naar het hotel','Inchecken in het hotel','Boodschappen doen']);
+  assert.deepEqual(levels.slice(10,15).map(level=>level.number),[11,12,13,14,15]);
+  assert.deepEqual(levels.slice(10,15).map(level=>level.theme),['Vakantiecursus thuis','くうこう','Vervoer naar het hotel','Inchecken in het hotel','Boodschappen doen']);
   assert.deepEqual(levels.find(level=>level.number===15).lessonIds,['l11-1','l11-2','l11-3','l11-4','l11-5']);
   assert.equal(content.manifest.vocabulary.filter(word=>word.themes.includes('home-preparation')&&word.introducedAt?.startsWith('11-')).length,40);
   assert.deepEqual(content.manifest.phases.find(phase=>phase.id==='foundation').levels.map(level=>level.number),[1,2,3,4,5,6,7,8,9,10]);
@@ -123,7 +123,7 @@ test('instruction resolver data and destination bridges are centrally registered
 });
 test('report has human-readable summary',()=>{
   const output=format(validate());
-  assert.match(output,/SUMMARY 15 levels/);
+  assert.match(output,/SUMMARY 20 levels/);
   assert.match(output,/0 errors/);
 });
 test('Levels 11–15 have five two-part lessons with staged words and optional bonus',()=>{
