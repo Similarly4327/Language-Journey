@@ -1,8 +1,37 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
 const csv=require('../passport-csv.js');
 const word={id:'vocab-sweet',lemma:'甘い',reading:'あまい',meaning:'zoet',level:12,lessonId:'l12'};
 const file=items=>csv.exportCSV({profile:{native_language:'nl',jlpt:{N5:12}},items});
+test('default Passport export extends its original instruction once and old exports still import',()=>{
+  const oldExport=fs.readFileSync(path.join(__dirname,'../docs/language-passport-v1.example.csv'),'utf8');
+  const oldInstructions=csv.parseCSV(oldExport).rows.filter(row=>row.record_type==='INSTRUCTION');
+  assert.equal(oldInstructions.length,1);
+  const oldImport=csv.planImport(oldExport);
+  assert.equal(oldImport.valid,true);
+  assert.equal(oldImport.rows[0].item.lemma,'こわい');
+
+  const result=csv.parseCSV(file([word]));
+  assert.equal(result.valid,true);
+  const instructions=result.rows.filter(row=>row.record_type==='INSTRUCTION');
+  assert.equal(instructions.length,1);
+  assert.equal(instructions[0].key,'practice_1');
+  const heading='Language acquisition — Comprehensible Input (i+1)';
+  assert.equal(instructions[0].value.split(heading).length,2);
+  assert.ok(instructions[0].value.startsWith(oldInstructions[0].value+'\n\n'+heading+'\n'));
+  assert.ok(instructions[0].value.includes("Apply Stephen Krashen's Comprehensible Input and i+1 principles"));
+  assert.ok(instructions[0].value.includes('approximately 95–98% familiar vocabulary'));
+  assert.ok(instructions[0].value.endsWith('through meaningful and understandable exposure.'));
+  assert.deepEqual(result.rows.slice(3).map(row=>row.word),['甘い']);
+
+  const override='Custom instruction, with "quotes"\nand a new line.';
+  const custom=csv.parseCSV(csv.exportCSV({instructions:[override]}));
+  assert.equal(custom.valid,true);
+  assert.equal(custom.rows.length,1);
+  assert.equal(custom.rows[0].value,override);
+});
 test('Passport CSV round-trips Unicode, formulas, apostrophes and multiline quoted fields',()=>{
   const special=['=SUM(1,2)',"'=literal",'  @command','-1','日本語, "hoi"\r\nregel',''];
   for(const value of special){const out=csv.exportCSV({profile:{note:value}});assert.ok(out.startsWith('\uFEFF'));const p=csv.parseCSV(out);assert.equal(p.valid,true);assert.equal(p.rows[0].value,value);assert.equal(p.rows[1].record_type,'INSTRUCTION');assert.ok(p.rows.every(r=>csv.HEADER.every(k=>typeof r[k]==='string')))}
