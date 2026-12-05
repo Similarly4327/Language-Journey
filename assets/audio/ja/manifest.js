@@ -52685,6 +52685,40 @@
       "reviewBasis": "user-approved-model-comparison",
       "individuallyListened": false,
       "generatedAt": "2026-12-04T10:19:23.428Z"
+    },
+    {
+      "entryId": "utterance-form-shimasu",
+      "displayText": "します",
+      "readingId": "default",
+      "audioTextKana": "します",
+      "voiceRole": "A",
+      "voiceFingerprint": "926d7b381645d69d94d67138c8491497f65d1c17c75dfa75a598a94a7c009b8a",
+      "path": "assets/audio/ja/sentences/8e2d462a693f8721-A-27f222afe66a05ee.mp3",
+      "generationHash": "27f222afe66a05ee0f403c15fa84a8d91e7ad93ed99fce0ac56c515d35542348",
+      "pipelineVersion": "audio-v3.1",
+      "modelId": "eleven_v4",
+      "languageCode": "ja",
+      "reviewed": true,
+      "reviewBasis": "user-approved-model-comparison",
+      "individuallyListened": false,
+      "generatedAt": "2026-12-05T12:16:53.210Z"
+    },
+    {
+      "entryId": "utterance-form-shimasu",
+      "displayText": "します",
+      "readingId": "default",
+      "audioTextKana": "します",
+      "voiceRole": "B",
+      "voiceFingerprint": "3ccee7a03263b9a5b8e3b71aed4521ac33e27c1bc112feba172a1c0e726ff8a2",
+      "path": "assets/audio/ja/sentences/8e2d462a693f8721-B-bb8b1f42b4d9f068.mp3",
+      "generationHash": "bb8b1f42b4d9f06815ff3045412ce9d583d626ff3484ce660857129022a58141",
+      "pipelineVersion": "audio-v3.1",
+      "modelId": "eleven_v4",
+      "languageCode": "ja",
+      "reviewed": true,
+      "reviewBasis": "user-approved-model-comparison",
+      "individuallyListened": false,
+      "generatedAt": "2026-12-05T12:16:53.928Z"
     }
   ],
   "modelTransitionApproval": {

@@ -573,7 +573,10 @@
     ["わたし は みず も のみます","わたし わ みず も のみます",4,"l4-10","sentence-course-de8e63f30463d910"],
     ["ろくがつ に ほん を よみます","ろくがつ に ほん お よみます",8,"l8-4","sentence-course-704c26c607f99eee"],
     ["じゅうにがつ に えき に いきます","じゅうにがつ に えき に いきます",8,"l8-4","sentence-course-ec2137372223ea30"],
-    ["なんじ です か","なんじ です か",8,"l8-minutes","sentence-course-c296c5dca595ce78"]
+    ["なんじ です か","なんじ です か",8,"l8-minutes","sentence-course-c296c5dca595ce78"],
+    // Exact polite form used in Recall imports and existing course sentences.
+    // It is not the dictionary form する and does not add a vocabulary/SRS item.
+    ["します","します",null,null,"utterance-form-shimasu"]
   ];
   if(typeof module!=='undefined'&&module.exports)module.exports=readings;else root.LanguageJourneyCourseReadings=readings;
 })(typeof globalThis!=='undefined'?globalThis:this);
