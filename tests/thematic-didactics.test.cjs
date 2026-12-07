@@ -48,6 +48,9 @@ test('two avatars use selected lead A/B consistently, including Phase 1; missing
   assert.equal(playback.dialogueVoiceRole('A','A'),'A');assert.equal(playback.dialogueVoiceRole('B','A'),'B');assert.equal(playback.dialogueVoiceRole('A','B'),'B');assert.equal(playback.dialogueVoiceRole('B','B'),'A');
   const app=createCrashCourseProbe(),id='dialogue-l14-1-B';app.state.avatarGender='male';app.state.avatarName='Kai';assert.match(app.dialogueHtml(id),/Kai/);assert.match(app.dialogueHtml(id),/Miku/);
   app.state.avatarGender='female';app.state.avatarName='Yui';assert.match(app.dialogueHtml(id),/Yui/);assert.match(app.dialogueHtml(id),/Ren/);
+  const restored=createCrashCourseProbe({savedState:{avatarGender:'male'}}),dialogue=restored.dialogueHtml('dialogue-l13-5-B');
+  assert.match(dialogue,/data-audio-key="dialogue-l13-5-B"/);
+  assert.match(dialogue,/Ren[\s\S]*Miku/);
   for(const l of ['l9-1','l9-5','l10-5'])assert.ok(content.manifest.lessons.find(x=>x.id===l).models[0].dialogueId);
   assert.equal(playback.resolve(content,{assets:[]},id,null,'B'),null);
   const block=content.audioEntryById[id].entry,assets=block.lines.flatMap(line=>['A','B'].map(role=>{const ref=content.audioEntryById[line.sentenceId];return{entryId:ref.id,displayText:ref.displayText,readingId:'default',audioTextKana:ref.pronunciation.audioTextKana,voiceRole:role,reviewed:true,pipelineVersion:'test',path:`assets/audio/ja/sentences/test-${role}.mp3`}}));

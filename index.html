@@ -3562,6 +3562,8 @@ function loadProgress(){
     if(Number.isFinite(Number(s.audioVolume)))state.audioVolume=Math.max(0,Math.min(1,Number(s.audioVolume)));
     state.audioSpeed=Number(s.audioSpeed)===.75?.75:1;
     if(['male','female'].includes(s.avatarGender))state.avatarGender=s.avatarGender;
+    if(typeof s.avatarName!=='string')state.avatarName=avatarDefaults().name;
+    if(typeof s.avatarNameJapanese!=='string')state.avatarNameJapanese='';
     if(['auto','manual'].includes(s.avatarMode))state.avatarMode=s.avatarMode;
     if(typeof s.selectedAvatarSkin==='string')state.selectedAvatarSkin=s.selectedAvatarSkin;
     if(Array.isArray(s.unlockedAvatarSkins))state.unlockedAvatarSkins=s.unlockedAvatarSkins;
@@ -4781,11 +4783,11 @@ function scheduleQuestionAdvance(callback,valid=()=>true){
   questionAdvanceTask={callback,valid};quizFeedbackTimer=setTimeout(()=>{quizFeedbackTimer=null;questionAdvanceTask=null;if(token===quizAnswerToken&&valid())callback()},AUDIO_FEEDBACK_MS);
 }
 function dialogueHtml(id){
-  const content=window.LanguageJourneyContent,block=content.audioEntryById[id]?.entry;if(!block?.lines)return'';
+  const content=window.LanguageJourneyContent,dialogue=content.audioEntryById[id],block=dialogue?.entry;if(!block?.lines)return'';
   const lesson=content.manifest.lessons.find(item=>item.id===block.lessonId),point=lesson?`${lesson.level}-${lesson.order}-${block.part==='A'?'A':'B'}`:null;
   const names={A:resolveProfileText('{{avatarName}}'),B:avatarDefaults(state.avatarGender==='male'?'female':'male').name};
   for(const role of ['A','B'])if(block.roleLabels?.[role])names[role]+=` · ${block.roleLabels[role]}`;
-  const audio=speakerButtonHtml('',id,'Luister naar het gesprek');
+  const audio=speakerButtonHtml(dialogue.displayText,id,'Luister naar het gesprek');
   return`<section class="panel dialogue-block"><div class="between"><strong>Kort gesprek</strong>${audio||'<span class="small">Audio wordt voorbereid</span>'}</div>${block.lines.map(line=>{const sentence=content.audioEntryById[line.sentenceId]?.entry,gender=line.speakerRole==='A'?state.avatarGender:state.avatarGender==='male'?'female':'male',portrait=avatarAssetFor(activeAvatarOutfit(),'neutral',gender,state.avatarHairstyle);return`<div class="dialogue-turn" data-dialogue-role="${line.speakerRole}"><div class="dialogue-identity">${portrait?`<img src="assets/${escapeHtml(portrait)}" alt="" loading="lazy">`:''}<strong class="small">${escapeHtml(names[line.speakerRole])}</strong></div><div lang="ja" class="jp-question-copy">${kanjiTextHtml(sentence.displayText,point)}</div><div class="small">${escapeHtml(sentence.meaning)}</div></div>`}).join('')}</section>`;
 }
 function courseHintHtml(lesson,part){return lesson.level>=16?'<p class="small">'+escapeHtml(part.grammarHint)+'</p>':''}
@@ -7789,7 +7791,7 @@ document.addEventListener('click',event=>{
   if(button.closest('#thematicBody')&&thematic.step==='questions'&&thematic.answered&&thematic.selected===thematicQuestion?.answer){const index=thematic.questionIndex;cancelQuestionAdvance();completion=()=>{if(state.thematic===thematic&&thematic.questionIndex===index&&state.screen==='module')thematicNextQuestion(thematicPart().questions.length,'done')}}
   const course=activeWordCrashCourse,question=course?.queue[course.index];if(button.closest('.word-crash-course')&&question?.answered&&question.feedback?.correct){cancelWordCrashCourseTimer();completion=()=>{if(activeWordCrashCourse===course&&course.queue[course.index]===question)advanceWordCrashCourse()}};
   let musicAudioTask=null;if(state.screen==='music'&&button.closest('#mainView')&&questionAdvanceTask){musicAudioTask=questionAdvanceTask;cancelQuestionAdvance();completion=()=>{if(musicAudioTask.valid())musicAudioTask.callback()}}
-  const audio=playAvatarAudio(button.dataset.audioKey,button.dataset.audioText,button);audioCoachCompletion=audio?completion:null;
+  const audio=playAvatarAudio(button.dataset.audioKey,button.dataset.audioText,button,'',!button.closest('.dialogue-block'));audioCoachCompletion=audio?completion:null;
   if(!audio&&musicAudioTask?.valid())scheduleQuestionAdvance(musicAudioTask.callback,musicAudioTask.valid);
 },true);
 document.addEventListener('click',event=>{const button=event.target.closest('[data-dictionary-open]');if(!button)return;event.preventDefault();event.stopPropagation();openDictionaryModal(button.dataset.dictionaryOpen,button.dataset.dictionaryLesson,button.dataset.dictionarySentence,button.dataset.dictionaryMeaning)},true);
