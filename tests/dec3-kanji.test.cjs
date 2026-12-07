@@ -2,6 +2,19 @@ const test=require('node:test'),assert=require('node:assert/strict');
 const content=require('../language-journey-content/content.js');
 const {createCrashCourseProbe}=require('./app-probe.cjs');
 const plain=value=>JSON.parse(JSON.stringify(value));
+test('Level 13 reuses Level 8 time building blocks without resetting saved review history',()=>{
+ const ids=['vocab-じ','vocab-ふん'],lesson=content.thematicCourses[12].lessons[3];
+ assert.deepEqual(ids.map(id=>content.vocabById[id].lessonId),['l8-5','l8-minutes']);
+ for(const id of ids){assert.equal(content.vocabCatalog.filter(w=>w.id===id).length,1);assert.ok(!lesson.didactics.newWordIds.includes(id));assert.ok(lesson.didactics.microblocks.every(block=>!block.wordIds.includes(id)))}
+ assert.ok(lesson.didactics.newWordIds.includes('vocab-じかん'));
+ const cards={'vocab-じ::jp-nl':{dueAt:9000,repetitions:3,intervalDays:7},'vocab-ふん::nl-jp':{dueAt:12000,repetitions:2,intervalDays:3}};
+ const ranks={'l13-4':{rank:'Silver',attempts:2,last:.9}},app=createCrashCourseProbe({savedState:{introducedVocabIds:ids,flashcardProgress:{cards}},savedRanks:ranks});
+ for(const [id,card] of Object.entries(cards))for(const [field,value] of Object.entries(card))assert.equal(app.state.flashcardProgress.cards[id][field],value);
+ assert.equal(app.rankState['l13-4'].rank,'Silver');
+ assert.ok(ids.every(id=>app.flashcardEligibleCards().some(card=>card.id===id)));
+ const rankOnly=createCrashCourseProbe({savedState:{thematicRevision:1},savedRanks:ranks});
+ assert.ok(ids.every(id=>rankOnly.flashcardEligibleCards().some(card=>card.id===id)));
+});
 test('locative lesson text translates the place while preserving Japanese and audio source',()=>{
  const lesson=content.thematicCourses[12].lessons[2],model=lesson.models.find(m=>m.sentence==='おりば は ホテルまえ です。');
  assert.ok(model);assert.equal(model.meaning,'De uitstapplaats is voor het hotel.');assert.equal(model.audioTextKana,'おりば わ ホテルまえ です。');

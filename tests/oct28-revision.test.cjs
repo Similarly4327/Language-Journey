@@ -88,3 +88,17 @@ test('Grammatica uses the actual advanced course index and exam history, shares 
   const to=p.dictionaryGrammar.filter(e=>e.jp==='と');assert.equal(to.length,2);assert.notEqual(to[0].meaning,to[1].meaning);
   assert.ok(!p.dictionaryGrammar.some(e=>e.jp==='て'||e.jp==='ません'),'unintroduced general inflections are not fabricated');
 });
+test('Kennis lists only explicitly introduced kanji and does not change progress',()=>{
+  const p=createCrashCourseProbe({savedState:{introducedVocabIds:['vocab-でんしゃ','vocab-えき'],kanjiExposureIds:['vocab-でんしゃ']},savedRanks:{'l10-4':{rank:'Copper',attempts:1,last:1}}});
+  const before=JSON.stringify(p.saved());p.renderKnowledgeDashboard(p.element('knowledge-host'));
+  assert.match(p.element('knowledge-host').innerHTML,/<option value="kanji">Kanji<\/option>/);
+  p.element('knowledgeCategory').value='kanji';p.element('knowledgeCategory').onchange();
+  assert.equal(p.element('knowledgeCount').textContent,'2 kanji.');
+  p.element('knowledgeSearch').value='駅';p.element('knowledgeSearch').oninput();assert.equal(p.element('knowledgeCount').textContent,'0 kanji.');
+  assert.equal(JSON.stringify(p.saved()),before);
+  p.state.jlptMilestones.lexemes['vocab-でんしゃ']={scoreUnits:60};p.state.jlptMilestones.kanji['電']={scoreUnits:60};p.state.jlptMilestones.kanji['車']={scoreUnits:57};
+  p.element('knowledgeSearch').value='';p.element('knowledgeCategory').value='mastered';p.element('knowledgeCategory').onchange();assert.equal(p.element('knowledgeCount').textContent,'2 beheerste items.');
+  const saved=JSON.stringify(p.saved()),detail=p.element('kanji-detail');p.showKanjiArticle(detail,'電');
+  assert.match(detail.innerHTML,/電[\s\S]*でん[\s\S]*elektriciteit|電[\s\S]*elektriciteit[\s\S]*でん/);assert.match(detail.innerHTML,/data-kanji-word="vocab-でんしゃ"/);assert.match(detail.innerHTML,/Beheerst/);
+  assert.match(p.dictionaryArticleHtml(p.dictionaryById['vocab-でんしゃ']),/data-kanji-detail="電"/);assert.equal(JSON.stringify(p.saved()),saved);
+});

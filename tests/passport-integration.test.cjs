@@ -58,7 +58,7 @@ test('additional senses have separate cards, one word in the export, and a round
   assert.equal(apply(app,preview.rows),true);
   const items=app.passportItems();
   assert.equal(app.passportWordCount(items),1);
-  assert.match(app.jlptProgressHtml(),/0,2 \/ 1000/);
+  assert.match(app.jlptProgressHtml(),/0 \/ 1000/);
   assert.equal(items.filter(item=>['SENSE','VOCABULARY'].includes(item.record_type)).length,2);
   assert.equal(app.passportImportPlan(csv.exportCSV({items})).valid,true);
   const fresh=createCrashCourseProbe(),roundTrip=plan(fresh,items);
@@ -80,7 +80,7 @@ test('supplementary context on a seen word preserves its existing Recall eligibi
   assert.match(app.dictionaryArticleHtml(seen),/Een tas die je draagt/);
 });
 
-test('eleven confirmed lexemes move 292 to 303 and contribute 2.2 word equivalents without reviews',()=>{
+test('eleven confirmed lexemes move 292 to 303 and award no credit without reviews',()=>{
   const introducedVocabIds=content.vocabCatalog.filter(word=>!word.legacy).slice(0,292).map(word=>word.id);
   const sharedStorage=new Map();
   const at='2026-12-03T11:05:00.000Z',now=Date.parse('2026-12-03T12:15:00.000Z');
@@ -97,7 +97,7 @@ test('eleven confirmed lexemes move 292 to 303 and contribute 2.2 word equivalen
   assert.equal(app.totalStudySeconds(),300);
   assert.deepEqual(Array.from(app.progressSummaryPoints('kanji'),point=>point.value),[2]);
   assert.equal(app.passportWordCount(app.passportItems()),303);
-  assert.match(app.jlptProgressHtml(),/2,2 \/ 1000/);
+  assert.match(app.jlptProgressHtml(),/0 \/ 1000/);
   assert.deepEqual(Object.keys(app.state.jlptMilestones.attempts),[]);
   assert.deepEqual(Object.keys(app.state.jlptMilestones.kanji),[]);
   assert.deepEqual(Object.keys(app.state.flashcardProgress.cards),[]);
@@ -106,7 +106,7 @@ test('eleven confirmed lexemes move 292 to 303 and contribute 2.2 word equivalen
   assert.equal(reload.knowledgeSnapshot().vocab,303);
   assert.deepEqual(Array.from(reload.progressSummaryPoints('words'),point=>point.value),[292,303]);
   assert.equal(reload.totalStudySeconds(),300);
-  assert.match(reload.jlptProgressHtml(),/2,2 \/ 1000/);
+  assert.match(reload.jlptProgressHtml(),/0 \/ 1000/);
   assert.equal(reload.dictionarySearch(entries[0].lemma)[0].id,'passport-1');
   assert.ok(reload.recallCards('jp-nl').some(card=>card.id==='passport-1'));
 });
@@ -133,14 +133,11 @@ test('failed Passport persistence does not publish an import measurement',()=>{
 
 test('an earlier personal import and its later course identity keep a single introduction and strongest existing evidence',()=>{
   const {createCrashCourseProbe}=require('./app-probe.cjs');
-  const milestones=require('../language-journey-content/jlpt-milestones.js');
-  const profile=milestones.empty();
-  profile.lexemes['passport-1']={streak:3,creditUnits:3};
-  profile.lexemes['vocab-かばん']={streak:2,creditUnits:2};
+  const profile={version:2,scale:'LJ-JLPT-v2',lexemes:{'passport-1':{streak:3,creditUnits:3},'vocab-かばん':{streak:2,creditUnits:2}}};
   const app=createCrashCourseProbe({savedState:{introducedVocabIds:['vocab-かばん'],jlptMilestones:profile,passportKnowledge:{version:1,entries:[{...future,id:'passport-1'}]}}});
   assert.equal(app.knowledgeSnapshot().vocab,1);
   assert.equal(app.passportWordCount(app.passportItems()),1);
   assert.match(app.jlptProgressHtml(),/0,6 \/ 1000/);
-  assert.equal(app.state.jlptMilestones.lexemes['passport-1'].creditUnits,3);
-  assert.equal(app.state.jlptMilestones.lexemes['vocab-かばん'].creditUnits,2);
+  assert.equal(app.state.jlptMilestones.lexemes['passport-1'],undefined);
+  assert.equal(app.state.jlptMilestones.lexemes['vocab-かばん'].scoreUnits,36);
 });

@@ -29,7 +29,7 @@ test('Recall keeps vocabulary cards in kana and offers separately introduced kan
   const before=plain({progress:app.state.flashcardProgress,queue:app.state.flashcardSession.queue,position:app.state.flashcardSession.position});
   assert.match(app.element('flashcardView').innerHTML,/でんしゃ/);assert.doesNotMatch(app.element('flashcardView').innerHTML,/電車|fcKanjiEnabled|Bekende woorden ook in kanji tonen/);assert.doesNotMatch(app.element('flashcardView').innerHTML,/reading-support/,'the active target has no reading clue');
   assert.deepEqual(plain({progress:app.state.flashcardProgress,queue:app.state.flashcardSession.queue,position:app.state.flashcardSession.position}),before);
-  const saved=app.saved(),reload=createCrashCourseProbe({savedState:saved.state,savedRanks:saved.ranks});assert.equal(reload.state.recallKanjiEnabled,false);assert.match(reload.jlptProgressHtml(),/vijf afzonderlijke geslaagde Recall-herhalingen/);
+  const saved=app.saved(),reload=createCrashCourseProbe({savedState:saved.state,savedRanks:saved.ranks});assert.equal(reload.state.recallKanjiEnabled,false);assert.match(reload.jlptProgressHtml(),/geldige geplande Recall-beoordelingen/);
 });
 
 test('only Japanese-time reading questions lose digital labels in every generated agenda source',()=>{

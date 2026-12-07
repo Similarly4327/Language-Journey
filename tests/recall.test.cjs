@@ -419,6 +419,7 @@ test('Recall keeps unique introduced-word counts separate from repeated SRS revi
   state.introducedVocabIds=[card.id];
   const uniqueBefore=new Set(state.introducedVocabIds).size;
   for(let n=0;n<2;n++){
+    if(n)app.setNow(state.flashcardProgress.cards[`${card.id}::jp-nl`].dueAt);
     state.flashcardSession={mode:'scheduled',queue:[{cardId:card.id,direction:'jp-nl'}],position:0,status:'active',revealed:true,knew:0,again:0,requeued:[],feedback:null};
     app.flashcardRate('knew',card.meaning);
   }
@@ -596,15 +597,16 @@ test('periodic Recall refresh does not replace a focused manual or info control'
   app.focusSelector(false);app.fireInterval();assert.notEqual(app.viewMarkup(),before);assert.match(app.viewMarkup(),/<strong>1<\/strong><span>Aan de beurt/);
 });
 
-test('Recall keeps a revealed card revealed after reload and exposes a labeled reveal control',()=>{
+test('Recall keeps a revealed card revealed after reload and exposes both routes',()=>{
   const app=createSrsFixture({savedState:{introducedVocabIds:['vocab-ねこ'],flashcardSession:{
     queue:[{cardId:'vocab-ねこ',direction:'jp-nl'}],position:0,status:'paused',optionsRevealed:true
   }}});
   assert.equal(app.state.flashcardSession.optionsRevealed,true);
   const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
   assert.match(html,/\.flashcard-answer-options\.is-hidden \.flashcard-answer-choice\{filter:blur\(7px\)/);
-  assert.match(html,/reveal\.textContent='Tik om te tonen'/);
-  assert.match(html,/reveal\.setAttribute\('aria-label','Tik om antwoordopties te tonen'\)/);
+  assert.match(html,/id="fcIndependent"[^>]+>Ik weet het/);
+  assert.match(html,/id="fcAssisted"[^>]+>Toon antwoorden/);
+  assert.equal(app.state.flashcardSession.answerRoute,'assisted');
   assert.match(html,/querySelector\('\.flashcard-avatar'\)\?\.remove\(\)/,'the prompt is not preceded by an extra avatar message');
   assert.match(html,/querySelector\('\.flashcard-face-sub'\)\?\.remove\(\)/,'Recall removes the redundant direction hint from the rendered card');
 });
@@ -616,7 +618,7 @@ test('reloading mixed Recall retains a ranked kanji card and an already graded a
  const app=createRecallApp({savedVersion:9,savedRanks,savedState:{
   screen:'flashcards',thematicRevision:1,introducedVocabIds:[wordId],kanjiExposureIds:[wordId],
   music:{componentEvidence:{[wordId]:['電','車']}},
-  flashcardSession:{queue,position:0,status:'paused',optionsRevealed:true}
+  flashcardSession:{queue,position:0,status:'paused',optionsRevealed:true,answerRoute:'independent'}
  }});
  app.enableRender();app.resumeFlashcardSession();
  assert.equal(app.state.flashcardSession.queue[0].cardId,cardId);

@@ -92,6 +92,15 @@
   function apply(m){
     prepareLegacy(m);
     const lesson=(level,order)=>m.lessons.find(l=>l.level===level&&l.order===order),word=id=>m.vocabulary.find(w=>w.id===id),ids=text=>text.split(' ').map(w=>`vocab-${w}`);
+    // Level 8 already teaches these time-building forms. Keep their stable
+    // vocabulary IDs and existing reviews, but treat their Level 13 use as reuse.
+    for(const [id,point,lessonId] of [['vocab-じ','8-5','l8-5'],['vocab-ふん','8-6','l8-minutes']]){
+      const item=word(id),source=m.lessons.find(l=>l.id===lessonId);
+      if(item&&source){
+        Object.assign(item,{introducedAt:point,availableFrom:point,lessonId,taughtInContext:true});
+        if(!source.wordIds.includes(id))source.wordIds.push(id);
+      }
+    }
     const moved={りょこう:'11-4-B',じゅんび:'11-4-B',ひこうき:'11-4-B',ぜんぶ:'12-5-A',あと:'12-2-B',すすめます:'12-3-A'};
     m.level11IntegrationMigration={revision:2,movedWordIds:ids('りょこう じゅんび ひこうき'),wordSources:Object.fromEntries(Object.keys(moved).map(form=>[`vocab-${form}`,{level:11,lessonId:['りょこう','じゅんび','ひこうき'].includes(form)?'l11-home-5':'l11-home-4',revision1LessonId:['りょこう','じゅんび','ひこうき'].includes(form)?'l12-1':'l11-home-4'}]))};
     for(const [form,point] of Object.entries(moved)){const w=word(`vocab-${form}`);Object.assign(w,{introducedAt:point,availableFrom:point,lessonId:lesson(+point.split('-')[0],+point.split('-')[1]).id})}

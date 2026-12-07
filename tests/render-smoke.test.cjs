@@ -164,7 +164,7 @@ test('all level screens render through the imported content adapter',()=>{
   const wordLessons=[...probe.langLessons,...Object.values(probe.advancedCourses).flatMap(course=>course.lessons)];
   for(const lesson of wordLessons){
     const point=`${lesson.level}-${lesson.order}`,metadata=probe.manifest.vocabulary;
-    let expected=metadata.filter(word=>word.introducedAt===point&&(word.routeId||null)===(lesson.routeId||null));
+    let expected=metadata.filter(word=>!word.taughtInContext&&word.introducedAt===point&&(word.routeId||null)===(lesson.routeId||null));
     if(!expected.length&&(lesson.level<3||lesson.level>10))expected=metadata.filter(word=>word.coreOrContext==='legacy'&&word.legacyLessonId===lesson.id);
     assert.equal(JSON.stringify(lessonNewWords(lesson).map(word=>word.id)),JSON.stringify([...new Set(expected.map(word=>word.id))]),`${lesson.id} follows canonical first-introduction metadata`);
     const words=lessonNewWords(lesson),deck=wordCrashCourseDeck(words);

@@ -3,6 +3,16 @@ const {createCrashCourseProbe}=require('./app-probe.cjs'),content=require('../la
 const plain=value=>JSON.parse(JSON.stringify(value));
 const protectedProgress=app=>plain({level7:app.rankState['l7-exam'],oldRank:app.rankState['l4-1'],oldSteps:app.state.advancedStepProgress,oldLesson:app.state.advancedLesson,srs:app.state.flashcardProgress,errors:app.state.errorBank,kanji:app.state.kanjiExposureIds,profile:[app.state.avatarName,app.state.selectedAvatarSkin,app.state.avatarMode]});
 
+test('Level 7 lesson cards start collapsed and retain their lesson and quick-check actions',()=>{
+  const app=createCrashCourseProbe({savedRanks:{'intro-greetings':{rank:'Copper',attempts:1,last:1}}});
+  app.openSocialIntro();
+  const html=app.element('introBody').innerHTML;
+  assert.equal((html.match(/<details class="card">/g)||[]).length,content.introLessons.length);
+  assert.doesNotMatch(html,/<details class="card" open/);
+  for(const lesson of content.introLessons){assert.ok(html.includes(`data-intro-lesson="${lesson.id}"`));assert.ok(html.includes(`data-intro-quick="${lesson.id}"`))}
+  assert.match(html,/Opnieuw leren/);
+});
+
 test('intro has a stable route while old routes and lesson/rank identities remain available',()=>{
   assert.equal(content.levels.length,20);assert.equal(content.advancedCourses[6].lessons.length,5);
   assert.deepEqual(content.advancedCourses[6].lessons.map(l=>l.id),['l7-1','l7-2','l7-3','l7-4','l7-5']);
