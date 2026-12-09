@@ -81,7 +81,8 @@ test('supplementary context on a seen word preserves its existing Recall eligibi
 });
 
 test('eleven confirmed lexemes move 292 to 303 and award no credit without reviews',()=>{
-  const introducedVocabIds=content.vocabCatalog.filter(word=>!word.legacy).slice(0,292).map(word=>word.id);
+  const {canonicalId}=require('../language-journey-content/lexemes.js');
+  const introducedVocabIds=content.vocabCatalog.filter(word=>!word.legacy&&canonicalId(word.id)===word.id).slice(0,292).map(word=>word.id);
   const sharedStorage=new Map();
   const at='2026-12-03T11:05:00.000Z',now=Date.parse('2026-12-03T12:15:00.000Z');
   const lesson={id:'lesson-session',title:'Les',startedAt:'2026-12-03T11:00:00.000Z',endedAt:at,effectiveSeconds:300,snapshotEnd:{at,vocab:292,kanjiEncountered:2}};
@@ -139,5 +140,5 @@ test('an earlier personal import and its later course identity keep a single int
   assert.equal(app.passportWordCount(app.passportItems()),1);
   assert.match(app.jlptProgressHtml(),/0,6 \/ 1000/);
   assert.equal(app.state.jlptMilestones.lexemes['passport-1'],undefined);
-  assert.equal(app.state.jlptMilestones.lexemes['vocab-かばん'].scoreUnits,36);
+  assert.equal(app.state.jlptMilestones.lexemes['vocab-かばん'].scoreUnits,180);
 });

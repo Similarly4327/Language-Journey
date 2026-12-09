@@ -11,10 +11,10 @@ test('assessed 私 requires exposure, recognition and the Level 11 lesson rank; 
   proven.createFlashcardSession([{cardId:id,direction:'jp-nl'}],'scheduled');proven.renderFlashcardsScreen();assert.match(proven.element('flashcardView').innerHTML,/わたし/);assert.doesNotMatch(proven.element('flashcardView').innerHTML,/私/);
 });
 test('known kanji appear in block B and keep the existing Recall word card',()=>{
-  const savedState={introducedVocabIds:['vocab-わたし'],thematicCompleted:{'l11-home-1':{A:true,B:true}},flashcardProgress:{version:1,cards:{'vocab-わたし::jp-nl':{dueAt:9000,intervalDays:4,repetitions:3,lapses:0,lastReviewedAt:100,lastGrade:'knew'}}}};
+  const savedState={introducedVocabIds:['vocab-わたし'],flashcardProgress:{version:1,cards:{'vocab-わたし::jp-nl':{dueAt:9000,intervalDays:4,repetitions:3,lapses:0,lastReviewedAt:100,lastGrade:'knew'}}}};
   const app=createCrashCourseProbe({savedState,savedRanks:{'l4-3':{rank:'Copper',attempts:1,last:1}}});assert.deepEqual(plain(app.state.kanjiExposureIds),[]);
   const before=plain(app.state.flashcardProgress);app.state.level=10;app.state.screen='module';app.openThematicLesson(0);app.startThematicPart('A');
-  assert.doesNotMatch(app.element('thematicBody').innerHTML,/私/);app.state.thematic.microblockIndex=1;app.renderMain();assert.match(app.element('thematicBody').innerHTML,/私[\s\S]*わたし/);assert.deepEqual(plain(app.state.kanjiExposureIds),['vocab-わたし']);
+  assert.doesNotMatch(app.element('thematicBody').innerHTML,/私/);app.state.thematic.microblockIndex=1;app.state.thematic.step='words';app.renderMain();assert.match(app.element('thematicBody').innerHTML,/私[\s\S]*わたし/);assert.deepEqual(plain(app.state.kanjiExposureIds),['vocab-わたし']);
   app.element('thematicWordsNext').onclick();assert.deepEqual(plain(app.state.kanjiExposureIds),['vocab-わたし']);
   const saved=app.saved(),reload=createCrashCourseProbe({savedState:saved.state,savedRanks:saved.ranks});assert.deepEqual(plain(reload.state.kanjiExposureIds),['vocab-わたし']);assert.deepEqual(plain(reload.state.flashcardProgress),before);
   assert.match(reload.dictionaryArticleHtml(reload.dictionaryById['vocab-わたし']),/Kanji: 私/);
@@ -22,7 +22,7 @@ test('known kanji appear in block B and keep the existing Recall word card',()=>
 });
 test('seen, completed exercise and passed lesson have distinct kanji status and first Recall review',()=>{
   const id='vocab-わたし',sourceId='exercise-l11-home-1-watashi-kanji',now=Date.parse('2026-11-10T10:00:00Z');
-  const initial={thematicRevision:1,introducedVocabIds:[id],kanjiExposureIds:[id],thematicCompleted:{'l11-home-1':{A:true,B:true}},kanjiRecognitionEvidence:{[id]:{sourceId,at:now-1000}}};
+  const initial={thematicRevision:1,introducedVocabIds:[id],kanjiExposureIds:[id],thematicCompleted:{'l11-home-1':{A:true,B:false}},kanjiRecognitionEvidence:{[id]:{sourceId,at:now-1000}}};
   const app=createCrashCourseProbe({savedState:initial,savedRanks:{},now});
   assert.deepEqual(plain(app.kanjiInventory()),{encountered:1,unlocked:0});assert.match(app.kanjiLearningStatus(id),/behaal de lestoets/);
   assert.equal(app.knowledgeSnapshot().kanji,0);assert.equal(app.state.jlptMilestones.kanji['私'],undefined);
@@ -32,8 +32,8 @@ test('seen, completed exercise and passed lesson have distinct kanji status and 
   const pool=app.flashcardEligibleCards(),card=pool.find(item=>item.id==='kanji-card:私');assert.equal(card.lessonId,'l11-home-1');assert.equal(pool.filter(item=>item.id===id).length,0,'the kanji check does not award word mastery');
   app.rankState[content.vocabById[id].lessonId].rank='Copper';app.state.flashcardProgress.cards[`${id}::jp-nl`]={repetitions:3,intervalDays:7,lastGrade:'knew',lastReviewedAt:100,dueAt:9000};assert.ok(app.getRecallSession().queue.some(item=>item.cardId===card.id&&item.direction==='jp-nl'));assert.equal(app.state.flashcardProgress.cards['kanji-card:私::jp-nl'],undefined);
   const before=plain(app.state.jlptMilestones.lexemes);app.createFlashcardSession([{cardId:card.id,direction:'jp-nl',answerChoices:['ik（わたし）']}],'scheduled');app.element('fcIndependent').onclick();app.element('fcSelfCorrect').onclick();
-  assert.equal(app.state.jlptMilestones.kanji['私'].scoreUnits,12);assert.deepEqual(plain(app.state.jlptMilestones.lexemes),before);assert.ok(!app.getRecallSession().queue.some(item=>item.cardId===card.id&&item.direction==='jp-nl'));assert.ok(app.state.flashcardProgress.cards['kanji-card:私::jp-nl'].dueAt>now);
-  const saved=app.saved(),reloaded=createCrashCourseProbe({savedState:saved.state,savedRanks:saved.ranks,now});assert.deepEqual(plain(reloaded.kanjiInventory()),{encountered:1,unlocked:1});assert.equal(reloaded.knowledgeSnapshot().kanji,1);assert.equal(reloaded.state.jlptMilestones.kanji['私'].scoreUnits,12);assert.equal(reloaded.state.flashcardProgress.cards['kanji-card:私::jp-nl'].repetitions,1);
+  assert.equal(app.state.jlptMilestones.kanji['私'].scoreUnits,60);assert.deepEqual(plain(app.state.jlptMilestones.lexemes),before);assert.ok(!app.getRecallSession().queue.some(item=>item.cardId===card.id&&item.direction==='jp-nl'));assert.ok(app.state.flashcardProgress.cards['kanji-card:私::jp-nl'].dueAt>now);
+  const saved=app.saved(),reloaded=createCrashCourseProbe({savedState:saved.state,savedRanks:saved.ranks,now});assert.deepEqual(plain(reloaded.kanjiInventory()),{encountered:1,unlocked:1});assert.equal(reloaded.knowledgeSnapshot().kanji,1);assert.equal(reloaded.state.jlptMilestones.kanji['私'].scoreUnits,60);assert.equal(reloaded.state.flashcardProgress.cards['kanji-card:私::jp-nl'].repetitions,1);
 });
 test('later lesson kanji use their own recognition evidence, source and rank after reload',()=>{
   for(const [id,character,lesson,sourceId,level] of [
@@ -97,8 +97,8 @@ test('separately taught kanji joins the normal Recall planner as one character c
   app.state.flashcardProgress.cards[`${word}::jp-nl`]={repetitions:3,intervalDays:7,lastGrade:'knew',lastReviewedAt:100,dueAt:9000};const scheduled=app.getRecallSession().queue;assert.ok(scheduled.some(item=>item.cardId===word));assert.ok(scheduled.some(item=>item.cardId===cardId));
   app.createFlashcardSession([{cardId,direction:'jp-nl',answerChoices:['elektriciteit（でん）','voertuig / auto（しゃ）']}],'scheduled');app.element('fcIndependent').onclick();app.state.flashcardSession.revealed=true;app.renderFlashcardsScreen();
   assert.match(app.element('flashcardView').innerHTML,/電[\s\S]*\(in 電車\)[\s\S]*Welke betekenis draagt dit teken bij/);assert.doesNotMatch(app.element('flashcardView').innerHTML,/<mark>/);assert.doesNotMatch(app.element('flashcardView').innerHTML,/reading-support|data-audio-text="でんしゃ"/);
-  app.flashcardRate('knew','elektriciteit（でん）');assert.equal(app.state.flashcardProgress.cards[`${cardId}::jp-nl`].repetitions,1);assert.equal(app.state.jlptMilestones.kanji[character].scoreUnits,12);assert.equal(app.state.jlptMilestones.lexemes[word],undefined);
-  const saved=app.saved(),reload=createCrashCourseProbe({savedState:saved.state,savedRanks:saved.ranks});assert.equal(reload.state.flashcardProgress.cards[`${cardId}::jp-nl`].repetitions,1);assert.equal(reload.state.jlptMilestones.kanji[character].scoreUnits,12);
+  app.flashcardRate('knew','elektriciteit（でん）');assert.equal(app.state.flashcardProgress.cards[`${cardId}::jp-nl`].repetitions,1);assert.equal(app.state.jlptMilestones.kanji[character].scoreUnits,60);assert.equal(app.state.jlptMilestones.lexemes[word],undefined);
+  const saved=app.saved(),reload=createCrashCourseProbe({savedState:saved.state,savedRanks:saved.ranks});assert.equal(reload.state.flashcardProgress.cards[`${cardId}::jp-nl`].repetitions,1);assert.equal(reload.state.jlptMilestones.kanji[character].scoreUnits,60);
 });
 test('compound spelling uses the same canonical word credit and separate scheduled cards',()=>{
   const word='vocab-でんしゃ',cardId=`kanji-word:${word}`,ranks={'l10-4':{rank:'Copper',attempts:1,last:1}},initial={introducedVocabIds:[word],kanjiExposureIds:[word]},app=createCrashCourseProbe({savedState:initial,savedRanks:ranks});
@@ -107,7 +107,7 @@ test('compound spelling uses the same canonical word credit and separate schedul
   for(const [direction,answer] of [['jp-nl','でんしゃ'],['nl-jp','電車']]){
     app.createFlashcardSession([{cardId,direction,answerChoices:[answer]}],'scheduled');app.element('fcIndependent').onclick();assert.match(app.element('flashcardView').innerHTML,/電車/);assert.ok(app.element('flashcardView').innerHTML.includes(answer));app.element('fcSelfCorrect').onclick();assert.equal(app.state.flashcardProgress.cards[`${cardId}::${direction}`].repetitions,1);
   }
-  assert.equal(app.state.jlptMilestones.lexemes[word].scoreUnits,12);assert.equal(app.state.jlptMilestones.kanji['電'],undefined);
+  assert.equal(app.state.jlptMilestones.lexemes[word].scoreUnits,60);assert.equal(app.state.jlptMilestones.kanji['電'],undefined);
   const saved=app.saved(),again=createCrashCourseProbe({savedState:saved.state,savedRanks:saved.ranks});assert.equal(again.state.flashcardProgress.cards[`${cardId}::jp-nl`].repetitions,1);assert.equal(again.state.flashcardProgress.cards[`${cardId}::nl-jp`].repetitions,1);assert.ok(again.flashcardEligibleCards().some(card=>card.id===cardId));
   const locked=createCrashCourseProbe({savedState:{introducedVocabIds:[word],kanjiExposureIds:[word]}});assert.ok(!locked.flashcardEligibleCards().some(card=>card.id===cardId),'orthography needs Copper as well as exposure');
   const single=createCrashCourseProbe({savedState:{introducedVocabIds:['vocab-わたし'],kanjiExposureIds:['vocab-わたし'],music:{introduced:['vocab-わたし']}}});assert.ok(!single.flashcardEligibleCards().some(card=>card.id==='kanji-word:vocab-わたし'));

@@ -5,12 +5,13 @@ const {createCrashCourseProbe}=require('./app-probe.cjs');
 const storageKey='taal-japanse-leerapp-v1';
 const reviewKey='vocab-ねこ::jp-nl';
 const read=storage=>JSON.parse(storage.get(storageKey));
+function completedLesson(app,id){app.state.thematicCompleted[id]={A:true,B:true};app.applyRank(id,1)}
 
 test('an older tab cannot overwrite a saved medal and Recall review when it closes',()=>{
   const sharedStorage=new Map();
   const current=createCrashCourseProbe({sharedStorage});
   const older=createCrashCourseProbe({sharedStorage});
-  current.applyRank('l11-home-1',1);
+  completedLesson(current,'l11-home-1');
   current.state.flashcardProgress.cards[reviewKey]={dueAt:2000,repetitions:2};
   assert.equal(current.saveProgress(),true);
   const saved=sharedStorage.get(storageKey);
@@ -36,8 +37,8 @@ test('simultaneous saves recheck the current version inside the shared lock',asy
   }};
   const first=createCrashCourseProbe({sharedStorage,locks});
   const second=createCrashCourseProbe({sharedStorage,locks});
-  first.applyRank('l11-home-1',1);
-  second.applyRank('l11-home-2',1);
+  completedLesson(first,'l11-home-1');
+  completedLesson(second,'l11-home-2');
   assert.deepEqual(await Promise.all([first.saveProgress(),second.saveProgress()]),[true,false]);
   assert.equal(read(sharedStorage).ranks['l11-home-1'].rank,'Copper');
   assert.equal(read(sharedStorage).ranks['l11-home-2'].rank,null);
@@ -57,12 +58,12 @@ test('reload recovers a pending save only if its starting version is still curre
     // Simulate reloading before the pending lock request can run.
     const locks={request(){return new Promise(()=>{})}};
     const closing=createCrashCourseProbe({sharedStorage,tabStorage,locks});
-    closing.applyRank('l11-home-1',1);
+    completedLesson(closing,'l11-home-1');
     closing.fireWindowEvent('pagehide');
     assert.equal(tabStorage.size,1);
     if(newerSave){
       const other=createCrashCourseProbe({sharedStorage});
-      other.applyRank('l11-home-2',1);
+      completedLesson(other,'l11-home-2');
       other.saveProgress();
     }
     const reopened=createCrashCourseProbe({sharedStorage,tabStorage});

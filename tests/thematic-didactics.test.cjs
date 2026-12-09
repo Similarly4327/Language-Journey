@@ -30,10 +30,10 @@ test('correct uses the common 1500ms clock once; wrong stays red/green until man
   const timer=app.crashTimers.findIndex(t=>t.delay===1500&&!t.cancelled);assert.ok(timer>=0);assert.equal(app.state.thematic.questionIndex,0);app.fireCrashTimer(timer);assert.equal(app.state.thematic.questionIndex,1);assert.equal(app.state.thematic.optionsRevealed,false);app.fireCrashTimer(timer);assert.equal(app.state.thematic.questionIndex,1);
   app.state.thematic.optionsRevealed=true;const next=lessons.find(l=>l.id==='l11-home-1').applications[0].questions[1];app.thematicAnswer(next.choices[1],next.answer);
   assert.match(app.element('thematicBody').innerHTML,/is-correct/);assert.match(app.element('thematicBody').innerHTML,/is-incorrect/);assert.equal(app.crashTimers.filter(t=>t.delay===1500&&!t.cancelled&&!t.fired).length,0);
-  app.thematicNextQuestion(2,'done');assert.equal(app.state.thematic.step,'done');assert.equal(app.state.thematicCompleted['l11-home-1'].A,true);assert.equal(JSON.stringify(app.state.flashcardProgress),srs);assert.equal(app.rankState['l11-home-1'].rank,null);
+  app.thematicNextQuestion(2,'done');assert.equal(app.state.thematic.step,'lesson');assert.equal(app.state.thematicCompleted['l11-home-1'].A,true);assert.equal(JSON.stringify(app.state.flashcardProgress),srs);assert.equal(app.rankState['l11-home-1'].rank,null);
 });
 test('last correct auto-completes; navigation invalidates a queued old answer',()=>{
-  const app=questionsApp(1),q=lessons.find(l=>l.id==='l11-home-1').applications[0].questions[1];app.thematicAnswer(q.answer,q.answer);let timer=app.crashTimers.findIndex(t=>t.delay===1500&&!t.cancelled);app.fireCrashTimer(timer);assert.equal(app.state.thematic.step,'done');
+  const app=questionsApp(1),q=lessons.find(l=>l.id==='l11-home-1').applications[0].questions[1];app.thematicAnswer(q.answer,q.answer);let timer=app.crashTimers.findIndex(t=>t.delay===1500&&!t.cancelled);app.fireCrashTimer(timer);assert.equal(app.state.thematic.step,'lesson');
   const other=questionsApp();other.thematicAnswer('yes','yes');timer=other.crashTimers.findIndex(t=>t.delay===1500&&!t.cancelled);other.thematicAdvance('lesson');other.fireCrashTimer(timer);assert.equal(other.state.thematic.step,'lesson');assert.equal(other.state.thematic.questionIndex,0);
 });
 test('old ranked words, SRS, scores and timestamps survive the additive migration and reload',()=>{

@@ -1231,7 +1231,11 @@ body[data-scene="classroom"]::after{
 .flashcard-face-sub{font-size:14px;color:var(--muted);margin-top:8px}
 .flashcard-answer-options{display:grid;gap:7px;margin-top:12px}
 .flashcard-answer-options.is-hidden{position:relative}
-#flashcardView .recall-answer-routes>.btn{min-height:44px}
+#flashcardView .recall-answer-routes>.btn{min-height:44px;padding:8px 10px}
+#flashcardView .flashcard-front{min-height:0;padding-block:6px 10px}
+#flashcardView .flashcard-answer-options:empty{display:none}
+#flashcardView .recall-skip{min-height:44px;background:transparent;border:0;box-shadow:none;padding-inline:0;color:var(--muted)}
+#flashcardView .recall-card-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .flashcard-answer-options.is-hidden .flashcard-answer-choice{filter:blur(7px);user-select:none;pointer-events:none}
 .flashcard-options-reveal{position:absolute;inset:0;z-index:1;width:100%;min-height:100%;border:1px solid color-mix(in srgb,var(--border) 75%,transparent);border-radius:13px;background:color-mix(in srgb,var(--panel) 76%,transparent);backdrop-filter:blur(2px);color:var(--muted);font-size:12px;font-weight:700;cursor:pointer}
 .flashcard-options-reveal:hover{color:var(--text);background:color-mix(in srgb,var(--panel) 86%,transparent)}
@@ -1748,17 +1752,19 @@ body[data-scene="journey"][data-view="main"] #mainView{
 .audio-speaker[data-audio-state="error"]{border-color:var(--accent)}
 .question{position:relative}
 .question-stem{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;min-width:0}
-.question-stem:not(:has(#qPromptAudio .audio-speaker)){grid-template-columns:minmax(0,1fr)}
 .question-stem>#qHint,.question-stem>#qContext,.question-stem>#qPrompt{grid-column:1;min-width:0}
-.question-stem>#qPromptAudio:has(.audio-speaker){grid-column:2;grid-row:1 / span 3;align-self:start;margin:0}
+.question-stem>#qQuestionActions{grid-column:2;grid-row:1 / span 3;align-self:start;margin:0}
+.question-actions{display:inline-flex;align-items:center;gap:4px;max-width:100%}
+.thematic-question-stem>.question-actions,.word-crash-course .flashcard-front>.question-actions,.card>.question-actions{float:inline-end;margin-inline-start:8px}
+.word-crash-course .flashcard-front:has(>.question-actions){display:block}
+.bookmark-toggle.btn{width:44px;min-width:44px;min-height:44px;display:inline-grid;place-items:center;padding:0;border-radius:12px}
+.bookmark-toggle[aria-pressed=true]{color:var(--accent)}
+.bookmark-list summary{cursor:pointer;min-height:40px;padding-block:9px}
+.bookmark-list .bookmark-row-label{overflow-wrap:anywhere;min-width:0}
 .question-stem>#qPromptAudio .audio-speaker{margin:0}
 .question .choices:not(.choices-text){grid-template-columns:repeat(2,minmax(0,1fr))!important}
 .question-answer-feedback:has(#qCorrectAudio .audio-speaker){display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:12px;padding-right:0}
 .question-answer-feedback>#qCorrectAudio:has(.audio-speaker){position:static;align-self:start;margin:8px 0 0}
-@media(max-width:520px){
-  .question-stem{grid-template-columns:minmax(0,1fr)}
-  .question-stem>#qPromptAudio:has(.audio-speaker){grid-column:1;grid-row:1;justify-self:end;margin-bottom:4px}
-}
 .flashcard-feedback-status:has(.audio-speaker){position:relative;padding-right:54px;min-height:44px}
 .flashcard-feedback-status>.audio-feedback,.flashcard-feedback-status>.audio-speaker{position:absolute;right:0;top:0;margin:0}
 .flashcard-face-main:has(.audio-speaker){position:relative;padding-right:52px;min-height:44px}
@@ -1782,7 +1788,7 @@ body[data-scene="journey"][data-view="main"] #mainView{
 .reading-support{display:inline-block;position:relative;vertical-align:baseline}.reading-support>summary{cursor:pointer;list-style:none;border-bottom:1px dotted currentColor}.reading-support>summary::-webkit-details-marker{display:none}.reading-support>span{display:block;font-size:.72em;line-height:1.25;text-align:center;color:var(--muted)}
 .answer-option-row:has(>.reading-support){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}.answer-option-row:has(>.reading-support):has(>.audio-speaker){grid-template-columns:minmax(0,1fr) auto 44px}.answer-option-row>.reading-support>summary{min-width:44px;min-height:44px;padding:10px 6px;box-sizing:border-box;text-align:center}
 </style>
-<link rel="stylesheet" href="./scenes.css?v=recall-recovery-c5765e4f530a8f56">
+<link rel="stylesheet" href="./scenes.css?v=recall-recovery-62d52c2f65e55141">
 </head>
 <body data-scene="journey" data-view="main">
 <div id="app" class="app stack">
@@ -1812,7 +1818,7 @@ body[data-scene="journey"][data-view="main"] #mainView{
 </section>
 <main id="mainView" class="stack"></main>
 <section id="flashcardView" class="stack hidden"></section>
-<section id="quizView" class="stack hidden"><div class="card"><div class="between"><div><div id="quizTitle" class="h2"></div><div id="quizMeta" class="small"></div></div><div><span id="qNow">1</span>/<span id="qTotal">10</span></div></div><div class="progress" style="margin-top:9px"><div id="qBar"></div></div></div><div class="card question"><div class="question-stem"><div id="qHint" class="muted"></div><div id="qContext" class="question-context hidden"></div><div id="qPrompt" class="prompt"></div><div id="qPromptAudio" class="audio-feedback"></div></div><div id="qChoices" class="choices"></div><div class="question-answer-feedback audio-content-block"><div id="qFeedback" class="feedback"></div><div id="qCorrectAudio" class="audio-feedback"></div></div><div id="quizAvatarAssist" class="quiz-avatar-assist"></div><div class="between" style="align-items:center;margin-top:8px"><span id="qScore" class="small">Goed: 0</span></div></div></section>
+<section id="quizView" class="stack hidden"><div class="card"><div class="between"><div><div id="quizTitle" class="h2"></div><div id="quizMeta" class="small"></div></div><div><span id="qNow">1</span>/<span id="qTotal">10</span></div></div><div class="progress" style="margin-top:9px"><div id="qBar"></div></div></div><div class="card question"><div class="question-stem"><div id="qHint" class="muted"></div><div id="qContext" class="question-context hidden"></div><div id="qPrompt" class="prompt"></div><div id="qQuestionActions" class="question-actions"><div id="qPromptAudio"></div></div></div><div id="qChoices" class="choices"></div><div class="question-answer-feedback audio-content-block"><div id="qFeedback" class="feedback"></div><div id="qCorrectAudio" class="audio-feedback"></div></div><div id="quizAvatarAssist" class="quiz-avatar-assist"></div><div class="between" style="align-items:center;margin-top:8px"><span id="qScore" class="small">Goed: 0</span></div></div></section>
 <section id="resultView" class="stack hidden"><div class="card question"><div id="resultTitle" class="h2"></div><div id="resultScore" style="font-size:40px;font-weight:800;margin-top:8px"></div><div id="resultStats" class="muted"></div><div id="resultRank" class="panel hidden" style="margin-top:10px"></div><div id="resultAvatarAssist"></div></div><div class="card"><div class="h2">Fouten</div><div id="errorIntro" class="small"></div><div id="errorList" class="stack" style="margin-top:9px"></div></div><div class="grid2"><button id="practiceErrors" class="btn">Oefen mijn fouten</button><button id="retryBtn" class="btn">Opnieuw</button><button id="nextBtn" class="btn primary hidden">Volgende →</button><button id="backBtn" class="btn">Terug naar overzicht</button></div></section>
 <section id="sessionView" class="stack hidden"><div class="card"><div class="h1">Mijn Japanse leerreis</div><div class="muted">Je profiel, groei en bekende bouwstenen.</div></div><div id="sessionContent" class="stack"></div></section>
 </div>
@@ -1853,38 +1859,39 @@ body[data-scene="journey"][data-view="main"] #mainView{
     <g class="flight-plane" fill="#bf4949"><path d="m0 0 33-7-12 11 3 11-8 2-8-11-14 4-5-5 17-9Z"/></g>
   </svg><strong>Op weg naar Japan</strong></div>
 </div>
-<script src="./locales/nl.js?v=recall-recovery-c5765e4f530a8f56"></script>
-<script src="./locales/en.js?v=recall-recovery-c5765e4f530a8f56"></script>
-<script src="./locales/de.js?v=recall-recovery-c5765e4f530a8f56"></script>
-<script src="./locales/legacy-translations.js?v=recall-recovery-c5765e4f530a8f56"></script>
-<script src="./locales/i18n.js?v=recall-recovery-c5765e4f530a8f56"></script>
-<script src="./locales/legacy-ui.js?v=recall-recovery-c5765e4f530a8f56"></script>
-<script src="./platform.js?v=recall-recovery-c5765e4f530a8f56"></script>
-<script src="./navigation.js?v=recall-recovery-c5765e4f530a8f56"></script>
-<script src="./scenes.js?v=recall-recovery-c5765e4f530a8f56"></script>
-<script src="./language-journey-content/audio-course-readings.js?v=recall-recovery-c5765e4f530a8f56"></script>
-<script src="./language-journey-content/audio-foundation.js?v=recall-recovery-c5765e4f530a8f56"></script>
-<script src="./assets/audio/ja/manifest.js?v=recall-recovery-c5765e4f530a8f56"></script>
-<script src="./audio/frequency-bank.js?v=recall-recovery-c5765e4f530a8f56"></script>
-<script src="./audio/playback.js?v=recall-recovery-c5765e4f530a8f56"></script>
-<script src="./language-journey-content/thematic-didactics.js?v=recall-recovery-c5765e4f530a8f56"></script>
-<script src="./language-journey-content/level11-integration.js?v=recall-recovery-c5765e4f530a8f56"></script>
-<script src="./language-journey-content/level9-exam.js?v=recall-recovery-c5765e4f530a8f56"></script>
-<script src="./language-journey-content/grammar-reference.js?v=recall-recovery-c5765e4f530a8f56"></script>
-<script src="./language-journey-content/storytime.js?v=recall-recovery-c5765e4f530a8f56"></script>
-<script src="./language-journey-content/music.js?v=recall-recovery-c5765e4f530a8f56"></script>
-<script src="./language-journey-content/social-intro.js?v=recall-recovery-c5765e4f530a8f56"></script>
-<script src="./language-journey-content/travel.js?v=recall-recovery-c5765e4f530a8f56"></script>
-<script src="./language-journey-content/content.js?v=recall-recovery-c5765e4f530a8f56"></script>
-<script src="./language-journey-content/level-contract.js?v=recall-recovery-c5765e4f530a8f56"></script>
-<script src="./language-journey-content/jlpt-benchmark.js?v=recall-recovery-c5765e4f530a8f56"></script>
-<script src="./language-journey-content/jlpt-guideline.js?v=recall-recovery-c5765e4f530a8f56"></script>
-<script src="./language-journey-content/internal-guideline.js?v=recall-recovery-c5765e4f530a8f56"></script>
-<script src="./language-journey-content/jlpt-milestones.js?v=recall-recovery-c5765e4f530a8f56"></script>
-<script src="./passport-backup.js?v=recall-recovery-c5765e4f530a8f56"></script>
-<script src="./lesson-info.js?v=recall-recovery-c5765e4f530a8f56"></script>
-<script src="./assets/vendor/papaparse.min.js?v=recall-recovery-c5765e4f530a8f56"></script>
-<script src="./passport-csv.js?v=recall-recovery-c5765e4f530a8f56"></script>
+<script src="./locales/nl.js?v=recall-recovery-62d52c2f65e55141"></script>
+<script src="./locales/en.js?v=recall-recovery-62d52c2f65e55141"></script>
+<script src="./locales/de.js?v=recall-recovery-62d52c2f65e55141"></script>
+<script src="./locales/legacy-translations.js?v=recall-recovery-62d52c2f65e55141"></script>
+<script src="./locales/i18n.js?v=recall-recovery-62d52c2f65e55141"></script>
+<script src="./locales/legacy-ui.js?v=recall-recovery-62d52c2f65e55141"></script>
+<script src="./platform.js?v=recall-recovery-62d52c2f65e55141"></script>
+<script src="./navigation.js?v=recall-recovery-62d52c2f65e55141"></script>
+<script src="./scenes.js?v=recall-recovery-62d52c2f65e55141"></script>
+<script src="./language-journey-content/audio-course-readings.js?v=recall-recovery-62d52c2f65e55141"></script>
+<script src="./language-journey-content/audio-foundation.js?v=recall-recovery-62d52c2f65e55141"></script>
+<script src="./assets/audio/ja/manifest.js?v=recall-recovery-62d52c2f65e55141"></script>
+<script src="./audio/frequency-bank.js?v=recall-recovery-62d52c2f65e55141"></script>
+<script src="./audio/playback.js?v=recall-recovery-62d52c2f65e55141"></script>
+<script src="./language-journey-content/thematic-didactics.js?v=recall-recovery-62d52c2f65e55141"></script>
+<script src="./language-journey-content/level11-integration.js?v=recall-recovery-62d52c2f65e55141"></script>
+<script src="./language-journey-content/level9-exam.js?v=recall-recovery-62d52c2f65e55141"></script>
+<script src="./language-journey-content/grammar-reference.js?v=recall-recovery-62d52c2f65e55141"></script>
+<script src="./language-journey-content/storytime.js?v=recall-recovery-62d52c2f65e55141"></script>
+<script src="./language-journey-content/music.js?v=recall-recovery-62d52c2f65e55141"></script>
+<script src="./language-journey-content/social-intro.js?v=recall-recovery-62d52c2f65e55141"></script>
+<script src="./language-journey-content/travel.js?v=recall-recovery-62d52c2f65e55141"></script>
+<script src="./language-journey-content/content.js?v=recall-recovery-62d52c2f65e55141"></script>
+<script src="./language-journey-content/lexemes.js?v=recall-recovery-62d52c2f65e55141"></script>
+<script src="./language-journey-content/level-contract.js?v=recall-recovery-62d52c2f65e55141"></script>
+<script src="./language-journey-content/jlpt-benchmark.js?v=recall-recovery-62d52c2f65e55141"></script>
+<script src="./language-journey-content/jlpt-guideline.js?v=recall-recovery-62d52c2f65e55141"></script>
+<script src="./language-journey-content/internal-guideline.js?v=recall-recovery-62d52c2f65e55141"></script>
+<script src="./language-journey-content/jlpt-milestones.js?v=recall-recovery-62d52c2f65e55141"></script>
+<script src="./passport-backup.js?v=recall-recovery-62d52c2f65e55141"></script>
+<script src="./lesson-info.js?v=recall-recovery-62d52c2f65e55141"></script>
+<script src="./assets/vendor/papaparse.min.js?v=recall-recovery-62d52c2f65e55141"></script>
+<script src="./passport-csv.js?v=recall-recovery-62d52c2f65e55141"></script>
 <script>
 (() => {
 const platform=window.LanguageJourneyPlatform,preferences=platform.preferences(),i18n=window.LanguageJourneyI18n,scenes=window.LanguageJourneyScenes,navigation=window.LanguageJourneyNavigation;
@@ -2236,7 +2243,15 @@ function curriculumRevision(id){return id==='l8-exam'?2:window.LanguageJourneyCo
 function currentLessonRank(id){const record=rankState[id];return record?.rank&&(!curriculumRevision(id)||record.curriculumRevision===curriculumRevision(id))?record.rank:null}
 function rankIntroducedWord(word){return!state.deferredVocabIntroductions?.includes(word.id)&&!!currentLessonRank(word.lessonId)}
 function lessonRevisionNotice(id){return rankState[id]?.rank&&!currentLessonRank(id)?`<div class="notice" style="margin-top:10px">Je eerdere rank en historie blijven bewaard. ${id==='l8-exam'?'Dit level heeft aanvullende leerdoelen; maak het nieuwe level-examen':'Deze les heeft aanvullende leerdoelen; maak de nieuwe Lestoets'} om de uitgebreide stof te bevestigen.</div>`:''}
-function knowledgeWordIsKnown(entry){return entry?.kind==='woord'&&(passportKnown(entry.id)||(!state.deferredVocabIntroductions?.includes(entry.id)&&(state.introducedVocabIds.includes(entry.id)||!!state.vocabFirstSeen[entry.id]||rankIntroducedWord(entry))))}
+function knowledgeWordDirectlyKnown(entry){return entry?.kind==='woord'&&(passportKnown(entry.id)||(!state.deferredVocabIntroductions?.includes(entry.id)&&(state.introducedVocabIds.includes(entry.id)||!!state.vocabFirstSeen[entry.id]||rankIntroducedWord(entry))))}
+function lexemeCanonicalId(id){return window.LanguageJourneyLexemes?.canonicalId(id)||id}
+function knowledgeWordIsKnown(entry){return entry?.kind==='woord'&&(window.LanguageJourneyLexemes?.members(entry.id)||[entry.id]).some(id=>knowledgeWordDirectlyKnown(dictionaryById[id]))}
+function dictionaryUniqueLexemes(entries){return [...new Map(entries.map(entry=>[lexemeCanonicalId(entry.id),dictionaryById[lexemeCanonicalId(entry.id)]||entry])).values()]}
+function dictionaryLearnedForms(entry){return (window.LanguageJourneyLexemes?.forms||[]).filter(form=>form.parentLexemeId===lexemeCanonicalId(entry.id)&&knowledgeWordDirectlyKnown(dictionaryById[form.sourceWordId]))}
+function dictionaryFormsHtml(entry){
+  const forms=entry.kind==='woord'?dictionaryLearnedForms(entry):[];if(!forms.length)return'';
+  return`<section style="margin-top:12px"><strong>Vormen en vervoegingen</strong><div class="small">Eén woord · ${forms.length} behandelde ${forms.length===1?'vorm':'vormen'}</div><div class="stack" style="margin-top:6px">${forms.map(form=>{const word=dictionaryById[form.sourceWordId],rules=form.grammarFeatureIds.map(id=>dictionaryGrammar.find(rule=>rule.sourceGrammarId===id)).filter(rule=>rule&&knowledgeGrammarIsKnown(rule));return`<div class="panel" data-lexeme-form="${escapeHtml(form.id)}"><strong>${escapeHtml(form.label)}</strong><div lang="ja">${escapeHtml(word.jp)} · ${escapeHtml(word.kana)}</div><div class="small">${escapeHtml(form.meaning)}</div><div class="small">Behandeld · ${escapeHtml(dictionaryLessonLabel(word))}</div>${rules.map(rule=>dictionaryButton(rule.id)).join(' ')}</div>`}).join('')}</div></section>`
+}
 function knowledgeGrammarIsKnown(entry){
   if(entry.kind!=='grammatica'||!entry.lessonId)return false;
   const aliases=window.LanguageJourneyContent.manifest.grammar.filter(g=>g.referenceAliasOf===entry.sourceGrammarId).map(g=>g.id);
@@ -2262,11 +2277,12 @@ function dictionaryRomajiVariants(value){
 function dictionarySearch(query){
   const q=dictionaryNormalize(query);if(!q)return[];
   const qVariants=/[a-zāīūēō]/i.test(query)&&!/[\u3040-\u30ff\u3400-\u9fff]/.test(query)?dictionaryRomajiVariants(query):[q];
-  return Object.values(dictionaryById).filter(entry=>entry.kind!=='grammatica'||knowledgeGrammarIsKnown(entry)||dictionaryGrammarIsKnown(entry)).map(entry=>{
+  return dictionaryUniqueLexemes(Object.values(dictionaryById).filter(entry=>entry.kind!=='grammatica'||knowledgeGrammarIsKnown(entry)||dictionaryGrammarIsKnown(entry)).map(entry=>{
     const fields=[entry.jp,entry.kana,entry.meaning,...passportRelatedRecords(entry).flatMap(record=>[record.meaning,record.note,record.explanation]),lessonWordMeaning(entry),...Object.values(typeof entry.lessonMeaning==='object'&&entry.lessonMeaning||{}),...(entry.dictionaryUsage?.also||[]).map(s=>s.meaning),entry.synonyms?.join(' '),entry.label,entry.kanji,entry.kanjiReading].filter(Boolean).map(dictionaryNormalize);fields.push(...dictionaryRomajiVariants(entry.romaji||''));
+    fields.push(...dictionaryLearnedForms(entry).flatMap(form=>{const word=dictionaryById[form.sourceWordId];return[word.jp,word.kana,word.kanji,word.meaning,form.meaning].filter(Boolean).map(dictionaryNormalize)}));
     const rank=fields.some(x=>qVariants.includes(x))?0:fields.some(x=>qVariants.some(qv=>x.startsWith(qv)))?1:fields.some(x=>qVariants.some(qv=>x.includes(qv)))?2:99;
     return{entry,rank}
-  }).filter(x=>x.rank<99).sort((a,b)=>a.rank-b.rank||a.entry.level-b.entry.level||a.entry.jp.localeCompare(b.entry.jp,'ja')).map(x=>x.entry)
+  }).filter(x=>x.rank<99).sort((a,b)=>a.rank-b.rank||a.entry.level-b.entry.level||a.entry.jp.localeCompare(b.entry.jp,'ja')).map(x=>x.entry))
 }
 function dictionaryEntryForToken(token,lessonId){
   const candidates=Object.values(dictionaryById);
@@ -2362,6 +2378,7 @@ function grammarExampleHtml(entry,text){
   return text.split(/(\s+|[。、])/u).map(token=>forms.has(token)||(entry.jp.startsWith('〜')&&[...forms].some(form=>token.endsWith(form)))?`<mark>${escapeHtml(token)}</mark>`:escapeHtml(token)).join('');
 }
 function dictionaryArticleHtml(entry,context={}){
+  entry=dictionaryById[lexemeCanonicalId(entry.id)]||entry;
   const taught=entry.kind==='woord'&&knowledgeWordIsKnown(entry);
   const available=entry.kind==='woord'&&rankIntroducedWord(entry);
   const future=entry.kind==='woord'&&!taught&&!available;
@@ -2427,7 +2444,16 @@ function renderDictionaryPractice(container,entry,context={}){
   };
   showStep(0,0,0);
 }
-function showDictionaryArticle(container,entry,context={}){container.innerHTML=dictionaryArticleHtml(entry,context);enhanceDictionaryArticle(container,entry,context)}
+function showDictionaryArticle(container,entry,context={}){
+  entry=dictionaryById[lexemeCanonicalId(entry.id)]||entry;container.innerHTML=dictionaryArticleHtml(entry,context);container.querySelector('article')?.insertAdjacentHTML('beforeend',dictionaryFormsHtml(entry));
+  for(const form of dictionaryLearnedForms(entry)){
+    const row=container.querySelector(`[data-lexeme-form="${form.id}"]`);
+    for(const example of form.examples||[])if(example.wordIds.every(id=>knowledgeWordIsKnown(dictionaryById[id])))row?.insertAdjacentHTML('beforeend',`<div class="small" style="margin-top:6px"><span lang="ja">${escapeHtml(example.japanese)}</span><br>${escapeHtml(example.translation)}</div>`);
+    const word=dictionaryById[form.sourceWordId],query=dictionaryNormalize(state.dictionaryQuery||'');
+    if(query&&[word.jp,word.kana,word.meaning].some(text=>dictionaryNormalize(text).includes(query)))row?.classList.add('notice');
+  }
+  enhanceDictionaryArticle(container,entry,context)
+}
 function enhanceDictionaryArticle(container,entry,context={}){
   const heading=container.querySelector('.dictionary-entry-title');
   if(!heading)return;
@@ -2468,7 +2494,7 @@ function enhanceDictionaryArticle(container,entry,context={}){
   }
 }
 function renderDictionaryTab(box){
-  const known=vocabCatalog.filter(word=>knowledgeWordIsKnown(dictionaryById[word.id]));
+  const known=dictionaryUniqueLexemes(vocabCatalog.filter(word=>knowledgeWordIsKnown(dictionaryById[word.id])).map(word=>dictionaryById[word.id]));
   box.innerHTML=`<section class="card"><div class="h2">Dictionary · woorden en grammatica</div><div class="muted">Zoek in cursuswoorden, kana en grammaticale tekens. Opzoeken verandert je leer- of herhaalvoortgang niet.</div><label for="dictionarySearch" class="small" style="display:block;margin-top:11px">Zoeken op Japans, kana, romaji of Nederlands</label><input id="dictionarySearch" class="dictionary-search" type="search" autocomplete="off" enterkeyhint="search" aria-controls="dictionaryResults" aria-describedby="dictionarySearchHint" placeholder="Bijv. か · ka · ook · water"><div id="dictionarySearchHint" class="small" style="margin-top:6px">Ook niet-aangeleerde cursuswoorden zijn vindbaar; die herken je aan het label ‘Vooruitblik’.</div></section><section class="card"><div id="dictionaryArticle"></div></section><section class="card"><div class="between"><div><div class="h2">Resultaten</div><div id="dictionaryResultCount" class="small" aria-live="polite"></div></div></div><div id="dictionaryResults" class="dictionary-results" role="region" aria-label="Dictionary-resultaten" style="margin-top:9px"></div></section>`;
   const input=$('dictionarySearch'),results=$('dictionaryResults'),article=$('dictionaryArticle');
   const showArticle=id=>{const entry=dictionaryById[id];if(entry){showDictionaryArticle(article,entry);state.dictionarySelectedId=id}};
@@ -2901,7 +2927,16 @@ function startSingleVocabPractice(id){
 
 const rankOrder=[null,'Copper','Silver','Gold','Platinum'];
 function rankIndex(r){return Math.max(0,rankOrder.indexOf(r))}function promoteOne(r){return rankOrder[Math.min(4,rankIndex(r)+1)]}
-function applyRank(id,accuracy,threshold=.9){const m=rankState[id];if(!m)return null;const prev=m.rank;m.attempts++;m.last=accuracy;if(accuracy>=threshold){m.rank=promoteOne(prev);m.curriculumRevision=curriculumRevision(id)}else{if(prev==='Platinum'&&accuracy<.90)m.rank='Gold';else if(prev==='Gold'&&accuracy<.80)m.rank='Silver';else if(prev==='Silver'&&accuracy<.70)m.rank='Copper'}if(prev!==m.rank)recordHistoricRankEvent('cursus',id,prev,m.rank);return{prev,next:m.rank}}
+function localRankDate(date=new Date()){return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`}
+function thematicRankLesson(id){return Object.values(thematicCourses).flatMap(course=>course.lessons).find(lesson=>lesson.id===id&&!lesson.integrationExam&&lesson.order<5)}
+function applyRank(id,accuracy,threshold=.9){
+  const m=rankState[id];if(!m)return null;const prev=m.rank,lesson=thematicRankLesson(id);m.attempts++;m.last=accuracy;
+  if(lesson){
+    const done=state.thematicCompleted[id]||{},today=localRankDate();
+    if(done.A&&done.B&&accuracy>=threshold&&m.lastRankUpLocalDate!==today&&progressIsCurrent()){m.rank=promoteOne(prev);m.curriculumRevision=curriculumRevision(id);if(m.rank!==prev)m.lastRankUpLocalDate=today}
+  }else if(accuracy>=threshold){m.rank=promoteOne(prev);m.curriculumRevision=curriculumRevision(id)}else{if(prev==='Platinum'&&accuracy<.90)m.rank='Gold';else if(prev==='Gold'&&accuracy<.80)m.rank='Silver';else if(prev==='Silver'&&accuracy<.70)m.rank='Copper'}
+  if(prev!==m.rank)recordHistoricRankEvent('cursus',id,prev,m.rank);return{prev,next:m.rank,dailyBlocked:!!lesson&&prev===m.rank&&m.lastRankUpLocalDate===localRankDate()};
+}
 
 const rankText=r=>r?(state.uiLanguage==='nl'?({Copper:'Koper',Bronze:'Koper',Silver:'Zilver',Gold:'Goud',Platinum:'Platina'}[r]||r):r):'Geen rank',rankClass=r=>r?`rank-${r}`:'rank-new';
 function minRankForIds(ids){
@@ -3196,14 +3231,16 @@ function passportOfficialMatch(record){
 }
 function passportWordKey(card){
   const parentId=passportRecords.get(card.id)?.parentId;
-  return card.officialId||passportCards.get(parentId)?.officialId||parentId||card.id;
+  return lexemeCanonicalId(card.officialId||passportCards.get(parentId)?.officialId||parentId||card.id);
 }
 function passportIntroducedWordIds(){
   return [...passportRecords.values()].filter(record=>!record.contextOnly&&!record.newSense).map(record=>passportWordKey(passportCards.get(record.id)||record));
 }
 function treatedVocabularyEntries(){
   const treated=new Map();
-  for(const word of vocabCatalog)if(knowledgeWordIsKnown(dictionaryById[word.id])||flashcardEligible(word))treated.set(word.id,word);
+  for(const word of vocabCatalog)if(knowledgeWordIsKnown(dictionaryById[word.id])||flashcardEligible(word)){
+    const key=lexemeCanonicalId(word.id);treated.set(key,vocabById[key]||word);
+  }
   for(const card of passportCards.values()){
     const key=passportWordKey(card);
     if(!treated.has(key)||passportAliases.get(key)===card.id)treated.set(key,card);
@@ -3344,6 +3381,7 @@ function storageStateSnapshot(){
     music:state.music,
     thematic:state.thematic,
     thematicCompleted:state.thematicCompleted,
+    lessonMedalPractice:state.lessonMedalPractice||null,
     thematicMicroblocks:state.thematicMicroblocks,
     thematicRevision:state.thematicRevision,
     historicalIntroducedVocabIds:state.historicalIntroducedVocabIds,
@@ -3382,8 +3420,8 @@ function storageStateSnapshot(){
 }
 function progressSnapshot(){
   const ranks={...loadedRankRecords};
-  for(const [id,{rank,last,attempts,curriculumRevision}] of Object.entries(rankState)){
-    ranks[id]={...ranks[id],rank,last,attempts,curriculumRevision:curriculumRevision||0};
+  for(const [id,{rank,last,attempts,curriculumRevision,lastRankUpLocalDate}] of Object.entries(rankState)){
+    ranks[id]={...ranks[id],rank,last,attempts,curriculumRevision:curriculumRevision||0,lastRankUpLocalDate};
   }
   return {version:STORAGE_VERSION,state:storageStateSnapshot(),ranks,itemMastery,vocabMastery};
 }
@@ -3616,9 +3654,9 @@ function loadProgress(){
       });
       state.flashcardProgress={version:1,cards:migrated};
     }
-    const hasLegacyMastery=s.jlptMilestones?.version<3||s.jlptPracticeScores?.version===1||(!s.jlptMilestones&&s.flashcardProgress?.cards);
+    const hasLegacyMastery=s.jlptMilestones?.version<4||s.jlptPracticeScores?.version===1||(!s.jlptMilestones&&s.flashcardProgress?.cards);
     if(raw&&hasLegacyMastery){
-      const backupKey=`${STORAGE_KEY}:before-recall-mastery-v3`;
+      const backupKey=`${STORAGE_KEY}:before-recall-mastery-v4`;
       try{if(!localStorage.getItem(backupKey))localStorage.setItem(backupKey,raw)}
       catch(error){storageOk=false;console.warn('De oude voortgang blijft bewaard. Het migratieherstelpunt kon niet worden opgeslagen:',error)}
     }
@@ -3637,6 +3675,7 @@ function loadProgress(){
       if(thematicLevel<=14&&!(thematicLevel===11&&state.thematic.lessonIndex<4?[2,3].includes(state.thematic.flowRevision):[1,3].includes(state.thematic.flowRevision))&&!['list','lesson','bonus','done'].includes(state.thematic.step))state.thematic.step='lesson';
     }
     if(s.thematicCompleted&&typeof s.thematicCompleted==='object')for(const [id,parts] of Object.entries(s.thematicCompleted))if(/^l(?:11-home|1[1-9]|20)-[1-5]$/.test(id)&&parts&&typeof parts==='object')state.thematicCompleted[id]={A:!!parts.A,B:!!parts.B};
+    if(s.lessonMedalPractice&&typeof s.lessonMedalPractice==='object'&&Array.isArray(s.lessonMedalPractice.deck)&&Array.isArray(s.lessonMedalPractice.queue))state.lessonMedalPractice=s.lessonMedalPractice;
     if(s.thematicMicroblocks&&typeof s.thematicMicroblocks==='object')for(const [id,blocks] of Object.entries(s.thematicMicroblocks))if(/^(?:l11-home-[1-4]|l(?:1[2-4]|1[6-9]|20)-[1-5])$/.test(id)&&blocks&&typeof blocks==='object')state.thematicMicroblocks[id]=Object.fromEntries('ABCD'.split('').filter(key=>blocks[key]===true).map(key=>[key,true]));
     if(s.thematicScores&&typeof s.thematicScores==='object')for(const [id,scores] of Object.entries(s.thematicScores))if(/^l(?:11-home|1[1-9]|20)-[1-5]$/.test(id)&&scores&&typeof scores==='object')state.thematicScores[id]={A:Math.max(0,Number(scores.A)||0),B:Math.max(0,Number(scores.B)||0)};
     if(['hiragana','katakana'].includes(s.dakScript))state.dakScript=s.dakScript;
@@ -3699,6 +3738,7 @@ function loadProgress(){
       if(typeof src.last==='number'||src.last===null)rankState[id].last=src.last;
       if(Number.isFinite(src.attempts)&&src.attempts>=0)rankState[id].attempts=Math.floor(src.attempts);
       rankState[id].curriculumRevision=Number(src.curriculumRevision)||0;
+      if(/^\d{4}-\d{2}-\d{2}$/.test(src.lastRankUpLocalDate||''))rankState[id].lastRankUpLocalDate=src.lastRankUpLocalDate;
     });
     state.historicalIntroducedVocabIds=Array.isArray(s.historicalIntroducedVocabIds)?s.historicalIntroducedVocabIds.filter(id=>vocabById[id]):[];
     if(parsed&&!state.curriculumHistory.level8TimeSources){
@@ -4694,6 +4734,8 @@ function migrateThematicMicroblocks(){
   for(const lesson of Object.values(thematicCourses).flatMap(course=>course.lessons).filter(item=>item.didactics?.microblocks)){
     const done=state.thematicCompleted[lesson.id]||{};
     if(rankState[lesson.id]?.rank)state.thematicCompleted[lesson.id]={...done,A:true,B:true};
+    // Historical A+B evidence predates the completion medal. Preserve it without inventing an award date.
+    if(done.A&&done.B&&!rankState[lesson.id]?.rank&&thematicRankLesson(lesson.id))rankState[lesson.id].rank='Copper';
     for(const key of 'ABCD')if(state.thematicCompleted[lesson.id]?.[lesson.didactics.preparationMicroblocks?'A':'AB'.includes(key)?'A':'B'])(state.thematicMicroblocks[lesson.id]||={})[key]=true;
   }
   const session=state.thematic;
@@ -4704,7 +4746,7 @@ function migrateThematicMicroblocks(){
 }
 function thematicExerciseLabel(number){return (dictionaryById['vocab-れんしゅう']&&knowledgeWordIsKnown(dictionaryById['vocab-れんしゅう'])?'れんしゅう':'Oefening')+' '+number}
 function thematicBlockLabel(block){return thematicExerciseLabel('AB'.includes(block.key)?1:2)+' · stap '+('AC'.includes(block.key)?1:2)+'/2'}
-function thematicMicroblockOverviewHtml(lesson,done){return `<section class="card"><div class="h2">${thematicExerciseLabel(1)}</div><p class="small">Woorden → oefenen → korte zinnen → toepassen.${lesson.didactics.preparationMicroblocks?' Je bereidt hier ook de woorden voor de volgende bron voor.':''}</p><button id="thematicStartA" class="btn primary" style="width:100%">${done.A?'Opnieuw oefenen':'Begin'} →</button><div class="small" style="margin-top:6px">${done.A?'Afgerond':'Nog te doen'}</div></section><section class="card"><div class="h2">${thematicExerciseLabel(2)}</div><p class="small">${lesson.didactics.preparationMicroblocks?'Gebruik de voorbereide woorden in een praktische bron.':'Nieuwe woorden in twee kleine stappen, daarna toepassen.'}</p><button id="thematicStartB" class="btn primary" style="width:100%" ${done.A?'':'disabled'}>${done.B?'Opnieuw oefenen':'Begin'} →</button><div class="small" style="margin-top:6px">${done.B?'Afgerond':done.A?'Nog te doen':'Open na '+thematicExerciseLabel(1)}</div></section><section class="card"><strong>Lestoets</strong><p class="small">Vier toepassingsvragen · ${rankText(rankState[lesson.id]?.rank)}.</p>${thematicCheckButtonHtml(lesson,done)}</section>`}
+function thematicMicroblockOverviewHtml(lesson,done){return `<section class="card"><div class="h2">Deel A · ${thematicExerciseLabel(1)}</div><p class="small">Woorden → oefenen → korte zinnen → toepassen.${lesson.didactics.preparationMicroblocks?' Je bereidt hier ook de woorden voor de volgende bron voor.':''}</p><button id="thematicStartA" class="btn primary" style="width:100%">${done.A?'Opnieuw oefenen':'Begin'} →</button><div class="small" style="margin-top:6px">${done.A?'Afgerond':'Nog te doen'}</div></section><section class="card"><div class="h2">Deel B · ${thematicExerciseLabel(2)}</div><p class="small">${lesson.didactics.preparationMicroblocks?'Gebruik de voorbereide woorden in een praktische bron.':'Nieuwe woorden in twee kleine stappen, daarna toepassen.'}</p><button id="thematicStartB" class="btn primary" style="width:100%" ${done.A?'':'disabled'}>${done.B?'Opnieuw oefenen':'Begin'} →</button><div class="small" style="margin-top:6px">${done.B?'Afgerond':done.A?'Nog te doen':'Open na '+thematicExerciseLabel(1)}</div></section><section class="card"><strong>Lestoets</strong><p class="small">Vier toepassingsvragen · ${rankText(rankState[lesson.id]?.rank)}.</p>${thematicCheckButtonHtml(lesson,done)}</section>`}
 function thematicWordsScreenHtml(block,words,grammarIntro,index,blocks,kanjiIntroductions=[],lessonId){return`<section class="card"><div class="eyebrow">${block?`${thematicBlockLabel(block)} · ${words.length} woorden${grammarIntro.length?' + 1 bouwsteen':''}`:`Woorden · ${index+1}/${blocks}`}</div>${kanjiIntroductions.length?`<div class="notice kanji-introduction"><strong>Bekende schrijfwijze</strong><p>Je kent deze woorden al. In Japanse tekst kun je ze ook zo tegenkomen:</p>${kanjiIntroductions.map(word=>`<div lang="ja" class="kanji-introduction-word"><strong>${escapeHtml(word.kanji)}</strong><span>（${escapeHtml(word.kana)}）</span><span class="small"> · ${escapeHtml(word.meaning)}</span>${speakerButtonHtml(word.kana,word.id,'Luister naar '+word.kana)}${kanjiExplanationHtml(word)}</div>`).join('')}</div>`:''}<div class="thematic-words">${words.map(word=>thematicWordCardHtml(word,lessonId)).join('')||'<p>Geen nieuwe woorden: je combineert de bekende bouwstenen.</p>'}</div>${grammarIntro.map(grammar=>`<div class="notice microblock-grammar"><strong>Nieuwe bouwsteen · ${escapeHtml(grammar.symbol)}</strong><p>${escapeHtml(grammar.shortExplanation)}</p><div lang="ja">${escapeHtml(grammar.id==='grammar-noun-to'?grammar.examples.at(-1):grammar.examples[0])}</div></div>`).join('')}<button id="thematicWordsNext" class="btn primary" style="width:100%;margin-top:12px">${block?'Oefen deze woorden':index+1<blocks?thematicUiLabel('つぎ','Volgende woorden'):thematicUiLabel('れんしゅう','Oefenen')} →</button></section>`}
 function thematicUiKnown(ids){return !(state.level===10&&state.thematic.lessonIndex===0&&['module','quiz','result'].includes(state.screen))&&ids.every(id=>dictionaryById[id]&&knowledgeWordIsKnown(dictionaryById[id]))}
 function thematicUiLabel(form,fallback){const label=window.LanguageJourneyContent.manifest.interfaceLabels[form];return label&&thematicUiKnown(label.requiredVocabIds)?label.textJa:fallback}
@@ -4725,6 +4767,34 @@ function startThematicLessonCheck(lesson=thematicLesson()){
 function thematicCheckButtonHtml(lesson,done){
   const available=done.A&&done.B,rank=rankState[lesson.id]?.rank;
   return `<button id="thematicCheck" class="btn ${available&&!rank?'primary':''}" style="width:100%;margin-top:10px" ${available?'':'disabled'}>${!available?'Lestoets · nog niet beschikbaar':rank?'Lestoets afgerond · opnieuw':'Start Lestoets'} →</button>`;
+}
+function lessonMedalWords(lesson){
+  const point=lessonCurriculumPoint(lesson),records=window.LanguageJourneyContent.manifest.vocabulary;
+  const ids=new Set(records.filter(word=>!word.taughtInContext&&(word.introducedAt===point||word.introducedAt?.startsWith(point+'-'))&&(word.routeId||null)===(lesson.routeId||null)).map(word=>word.id));
+  // The canonical first introduction excludes familiar words used only as context.
+  return [...ids].map(id=>vocabById[id]).filter(Boolean).map(word=>({...word,meaning:lessonWordMeaning(word,lesson.id)}));
+}
+function lessonMedalDeck(lesson){
+  const words=lessonMedalWords(lesson),deck=wordCrashCourseDeck(words),point=lessonCurriculumPoint(lesson);
+  const explicit=new Set((lesson.didactics?.microblocks||[]).flatMap(block=>block.kanjiWordIds||[]));
+  for(const word of vocabCatalog.filter(word=>word.kanji&&sessionKanjiIntroductions.has(word.id)&&(explicit.has(word.id)||word.kanjiIntroducedAt?.startsWith(point+'-')))){
+    const target={...word,id:word.id+':kanji',jp:word.kanji,meaning:word.kanjiReading||word.kana};
+    const choices=[...new Set([target.meaning,...vocabCatalog.filter(other=>other.id!==word.id&&knowledgeWordIsKnown(dictionaryById[other.id])&&other.kana!==target.meaning).map(other=>other.kanjiReading||other.kana)])].slice(0,4);
+    if(choices.length<2)continue;
+    for(let i=0;i<2;i++)deck.push({key:target.id+'|'+i,word:target,direction:'jp-nl',kanjiTarget:true,correct:target.meaning,accepted:[target.meaning],choices:shuffle(choices),selfReveal:false});
+  }
+  return mixWordCrashCourseQuestions(deck);
+}
+function bindLessonMedalPractice(host,lesson){
+  if(!thematicRankLesson(lesson.id)||!state.thematicCompleted[lesson.id]?.A||!state.thematicCompleted[lesson.id]?.B||!rankState[lesson.id]?.rank)return;
+  const deck=lessonMedalDeck(lesson);if(!deck.length)return;
+  const saved=state.lessonMedalPractice;
+  if(saved?.lessonId===lesson.id){activeWordCrashCourse={...saved,hostId:'thematicBody',lesson,words:lessonMedalWords(lesson),medal:true,refresh:true,returnToLesson:()=>thematicAdvance('lesson'),onComplete:()=>thematicAdvance('lesson')};renderWordCrashCourse();return}
+  const panel=document.createElement('section');panel.className='card';panel.innerHTML=`<button id="lessonMedalStart" class="btn" style="width:100%">Woorden &amp; kanji oefenen · ${deck.length} basisvragen</button><div class="small" style="margin-top:6px">Twee vragen per lesdoel. Onbeperkt oefenen; maximaal één rangstap per les per dag.</div>`;host.appendChild(panel);
+  $('lessonMedalStart').onclick=()=>{
+    cancelQuestionAdvance();beginWordCrashCourse({hostId:'thematicBody',lesson,words:lessonMedalWords(lesson),refresh:true,returnToLesson:()=>thematicAdvance('lesson'),onComplete:()=>thematicAdvance('lesson')});
+    const course=activeWordCrashCourse;if(!course)return;course.medal=true;course.deck=deck;course.queue=deck.map(resetWordCrashQuestion);course.retryCounts={};course.baseMissed={};renderWordCrashCourse();
+  };
 }
 function thematicQuestions(lesson){return lesson.applications.flatMap((part,partIndex)=>part.questions.map((q,index)=>({...q,kind:'order',sourceId:q.sourceId,lessonId:lesson.id,readingId:part.readingId,context:thematicReadingById[part.readingId].text,contextLanguage:'ja',instruction:thematicUiKnown(window.LanguageJourneyContent.manifest.instructions.find(item=>item.id==='choose-answer').requiredVocabIds)?window.LanguageJourneyContent.manifest.instructions.find(item=>item.id==='choose-answer').textJa:'Kies het antwoord dat bij de tekst past.',prompt:q.prompt,correct:q.answer,choices:q.choices.slice((index+partIndex+1)%q.choices.length).concat(q.choices.slice(0,(index+partIndex+1)%q.choices.length))}))) }
 function openThematicLesson(index){state.thematic={level:state.level+1,lessonIndex:index,part:'A',step:'lesson',questionIndex:0,correct:0,answered:false,selected:null};state.screen='module';scheduleSave();renderMain()}
@@ -4759,12 +4829,17 @@ function startThematicPart(part){
 function thematicAdvance(step){cancelQuestionAdvance();state.thematic.optionsRevealed=false;state.thematic.answerUnlockAt=0;state.thematic.step=step;state.thematic.questionIndex=0;state.thematic.answered=false;state.thematic.selected=null;scheduleSave();renderMain()}
 function thematicFinishPart(){
   const lesson=thematicLesson(),part=state.thematic.part;
+  if(!lesson||state.thematic.step==='lesson')return;
+  cancelQuestionAdvance();cancelWordCrashCourseTimer();hideAvatarAudioOverlay(false);
   if(!state.thematicCompleted[lesson.id])state.thematicCompleted[lesson.id]={A:false,B:false};
   state.thematicCompleted[lesson.id][part]=true;
   if(!state.thematicScores[lesson.id])state.thematicScores[lesson.id]={A:0,B:0};
   state.thematicScores[lesson.id][part]=state.thematic.correct;
   completeStudySession({status:'afgerond',result:{score:state.thematic.correct,total:(lesson.didactics?0:thematicPart().wordIds.length)+thematicPart().questions.length}});
-  thematicAdvance('done');
+  if(thematicRankLesson(lesson.id)&&state.thematicCompleted[lesson.id].A&&state.thematicCompleted[lesson.id].B&&!rankState[lesson.id]?.rank)applyRank(lesson.id,1,1);
+  // Completion is a persisted route boundary. No pending feedback action can start B.
+  state.thematic.step='lesson';state.thematic.answered=false;state.thematic.selected=null;
+  saveProgress();renderMain();
 }
 function thematicAnswer(answer,correct){
   if(state.thematic.answered||(thematicLesson()?.didactics&&(!state.thematic.optionsRevealed||Date.now()<(state.thematic.answerUnlockAt||0))))return;
@@ -4806,11 +4881,11 @@ function renderDidacticLesson(host,lesson,part,reading,done){
     if(lesson.didactics.microblocks){
       host.innerHTML=thematicMicroblockOverviewHtml(lesson,done);
       $('thematicStartA').onclick=()=>startThematicPart('A');if(done.A)$('thematicStartB').onclick=()=>startThematicPart('B');
-      if(done.A&&done.B)$('thematicCheck').onclick=()=>startThematicLessonCheck(lesson);return;
+      if(done.A&&done.B)$('thematicCheck').onclick=()=>startThematicLessonCheck(lesson);bindLessonMedalPractice(host,lesson);return;
     }
     host.innerHTML=`<section class="card"><div class="h2">${lesson.didactics.integration?'Combineren wat je kent':'Van woord naar toepassing'}</div><p class="small">${newWords.length} nieuwe kernwoorden · in blokjes van maximaal 3.<br>Woorden → oefenen → korte zinnen → verhaal A → praktische bron B → Lestoets.</p>${nextButton('thematicStartA',done.A?thematicUiLabel('もういちど','Opnieuw oefenen'):thematicUiLabel('はじめます','Begin de les'))}</section><section class="card"><strong>Praktische bron B</strong><p class="small">${escapeHtml(lesson.applications[1].label)} · de woorden zijn vóór het verhaal voorbereid.</p><button id="thematicStartB" class="btn" ${done.A?'':'disabled'}>B →</button></section><section class="card"><strong>Lestoets</strong><p class="small">Vier toepassingsvragen met de bron erbij. Bestaande rank: ${rankText(rankState[lesson.id]?.rank)}.</p>${thematicCheckButtonHtml(lesson,done)}</section>`;
     $('thematicStartA').onclick=()=>startThematicPart('A');if(done.A)$('thematicStartB').onclick=()=>startThematicPart('B');
-    if(done.A&&done.B)$('thematicCheck').onclick=()=>startThematicLessonCheck(lesson);return;
+    if(done.A&&done.B)$('thematicCheck').onclick=()=>startThematicLessonCheck(lesson);bindLessonMedalPractice(host,lesson);return;
   }
   if(step==='words'){
     const blockSize=3,blocks=Math.max(1,Math.ceil(newWords.length/blockSize));session.wordBlockIndex=Math.min(session.wordBlockIndex||0,blocks-1);
@@ -4913,6 +4988,7 @@ function renderThematicCourse(box){
   if(state.thematic.level!==course.number)state.thematic={level:course.number,lessonIndex:0,part:'A',step:'list',questionIndex:0,correct:0,answered:false,selected:null};
   if(state.thematic.step==='bonus'&&course.lessons.some(lesson=>thematicProgress(lesson)!==2)){state.thematic.step='list';state.screen='level';scheduleSave()}
   if(state.screen==='level')state.thematic.step='list';
+  if(state.thematic.step==='done'&&thematicRankLesson(thematicLesson()?.id)){state.thematic.step='lesson';scheduleSave()}
   if(activeLevelExamChoice?.number===course.number)return renderLevelExamChoice(box,course);
   if(state.thematic.step==='storytime')return renderStorytime(box,course);
   if(state.thematic.step==='list')return renderThematicList(box,course);
@@ -4937,6 +5013,7 @@ function renderThematicLesson(box,course){
     host.innerHTML=`${lesson.grammarIds.length?`<section class="card"><div class="eyebrow">Nieuwe bouwsteen</div><div class="h2">${escapeHtml(window.LanguageJourneyContent.manifest.grammar.find(g=>g.id===lesson.grammarIds[0]).title)}</div><div class="muted">${escapeHtml(window.LanguageJourneyContent.manifest.grammar.find(g=>g.id===lesson.grammarIds[0]).shortExplanation)}</div></section>`:''}<section class="card thematic-module"><div><div class="eyebrow">Module A · verhalende context</div><div class="h2">Kort verhaal</div><div class="small">Nieuwe woorden → korte recall → verhaal → begrip</div></div><button id="thematicStartA" class="btn primary">${done.A?thematicUiLabel('もういちど','Opnieuw lezen'):thematicUiLabel('はじめます','Start')+' A'}</button></section><section class="card thematic-module"><div><div class="eyebrow">Module B · real-world context</div><div class="h2">${escapeHtml(lesson.applications[1].label)}</div><div class="small">Extra woorden → korte recall → praktische bron → toepassing${done.A?'':' · open na A'}</div></div><button id="thematicStartB" class="btn primary" ${done.A?'':'disabled'}>${done.B?thematicUiLabel('もういちど','Opnieuw oefenen'):thematicUiLabel('はじめます','Start')+' B'}</button></section><section class="card"><div class="between"><strong>${thematicCheckLabel()}</strong><span class="rank ${rankClass(rankState[lesson.id]?.rank)}">${rankText(rankState[lesson.id]?.rank)}</span></div><div class="small">Vier begripsvragen uit A en B. Een herkansing blijft mogelijk.</div>${thematicCheckButtonHtml(lesson,done)}</section>`;
     $('thematicStartA').onclick=()=>startThematicPart('A');if(done.A)$('thematicStartB').onclick=()=>startThematicPart('B');
     if(done.A&&done.B)$('thematicCheck').onclick=()=>startThematicLessonCheck(lesson);
+    bindLessonMedalPractice(host,lesson);
     return;
   }
   if(step==='words'){
@@ -5567,7 +5644,8 @@ function renderLanguageWords(l,index){
 let activeWordCrashCourse=null;
 function wordCrashCourseQuestion(word,direction,words){
   const correct=direction==='jp-nl'?word.meaning:word.jp,accepted=direction==='jp-nl'?[...new Set([word.meaning,...(word.meanings||[])])]:[word.jp],acceptedKeys=new Set(accepted.map(flashcardNormalizeMeaning));
-  const optionWords=words.length>1?words:vocabCatalog.filter(other=>!other.legacy&&(other.level<word.level||(other.level===word.level&&other.lessonIndex<=word.lessonIndex)));
+  // A one-word microblock must not draw options from later, unseen blocks.
+  const optionWords=words;
   const distractors=[...new Map(optionWords.filter(other=>other.id!==word.id&&![other.meaning,...(other.meanings||[])].some(value=>[word.meaning,...(word.meanings||[])].some(meaning=>flashcardNormalizeMeaning(value)===flashcardNormalizeMeaning(meaning)))).map(other=>direction==='jp-nl'?other.meaning:other.jp).filter(value=>value&&!acceptedKeys.has(flashcardNormalizeMeaning(value))).map(value=>[flashcardNormalizeMeaning(value),value])).values()];
   const knownWords=[...optionWords,...vocabCatalog.filter(other=>!other.legacy&&state.introducedVocabIds.includes(other.id)&&(other.level<word.level||(other.level===word.level&&other.lessonIndex<=word.lessonIndex)))];
   const choices=vocabById[word.id]?vocabularyChoices(word,words,knownWords,direction==='jp-nl'?'meaning':'production'):distractors.length?shuffle([correct,...shuffle(distractors).slice(0,3)]):[];
@@ -5626,12 +5704,20 @@ function renderLevelExamChoice(box,course){
 }
 // Optional exam preparation uses the existing word practice without progress writes.
 function levelRefreshWords(course){
-  const words=course.lessons.filter(lesson=>!lesson.integrationExam).flatMap(lesson=>lesson.wordIds?.length?lesson.wordIds.map(id=>vocabById[id]).filter(Boolean):lessonNewWords(lesson));
+  const words=course.lessons.filter(lesson=>!lesson.integrationExam).flatMap(lesson=>{
+    // Thematic wordIds include context; didactics.newWordIds is the lesson's
+    // curated introduction set. Older curricula use the manifest selector.
+    const ids=lesson.didactics?.newWordIds;
+    if(Array.isArray(ids))return ids.map(id=>vocabById[id]).filter(Boolean);
+    const point=`${course.number}-${lesson.order}`,assigned=new Set(lesson.wordIds||[]);
+    const thematic=(window.LanguageJourneyContent?.manifest?.vocabulary||[]).filter(word=>assigned.has(word.id)&&!word.taughtInContext&&word.coreOrContext!=='legacy'&&word.introducedAt?.startsWith(point+'-'));
+    return thematic.length?thematic.map(word=>vocabById[word.id]).filter(Boolean):lessonNewWords(lesson);
+  });
   return [...new Map(words.map(word=>[word.id,word])).values()].map(word=>({...word,jp:sessionKanjiIntroductions.has(word.id)&&word.kanji?word.kanji:word.kana||word.jp}));
 }
 function levelRefreshButton(course,ready){
   const count=levelRefreshWords(course).length;
-  return count?`<div class="small" style="margin-top:12px">Vrijwillig: ${count} woorden · ${count*2} vragen in beide richtingen. Dit verandert je voortgang of Recall niet.</div><button id="levelWordsRefresh" class="btn" style="width:100%;margin-top:8px" ${ready?'':'disabled'}>Woorden opfrissen</button>`:'';
+  return count?`<div class="small" style="margin-top:12px">Vrijwillig: ${count} nieuwe woorden · ${count*2} snelle vragen in beide richtingen. Dit verandert je voortgang of Recall niet.</div><button id="levelWordsRefresh" class="btn" style="width:100%;margin-top:8px" ${ready?'':'disabled'}>Nieuwe woorden opfrissen</button>`:'';
 }
 function bindLevelRefresh(course,ready,hostId,returnToExam){
   const button=$('levelWordsRefresh');if(!button||!ready)return;
@@ -5648,7 +5734,7 @@ function beginWordCrashCourse({hostId,lesson,words,returnToLesson,onComplete,res
   const current=activeWordCrashCourse.queue[activeWordCrashCourse.index];
   if(current?.answered&&current.feedback?.correct)scheduleWordCrashCourseAdvance(activeWordCrashCourse,current);
 }
-function leaveWordCrashCourse(){if(!activeWordCrashCourse)return;cancelWordCrashCourseTimer();const course=activeWordCrashCourse;checkpointMonthPractice(course);if(!course.refresh&&state.studyTracker.active?.source==='word-practice')completeStudySession({status:'onderbroken'});activeWordCrashCourse=null;course.returnToLesson?.()}
+function leaveWordCrashCourse(){if(!activeWordCrashCourse)return;cancelWordCrashCourseTimer();const course=activeWordCrashCourse;checkpointMonthPractice(course);if(course.medal)state.lessonMedalPractice=null;if(!course.refresh&&state.studyTracker.active?.source==='word-practice')completeStudySession({status:'onderbroken'});activeWordCrashCourse=null;course.returnToLesson?.()}
 function completeWordCrashCourse(){if(!activeWordCrashCourse)return;cancelWordCrashCourseTimer();const course=activeWordCrashCourse;if(!course.refresh&&state.studyTracker.active?.source==='word-practice')completeStudySession({status:'afgerond'});activeWordCrashCourse=null;course.onComplete?.()}
 function resetWordCrashQuestion(question){return{...question,revealed:false,answerUnlockAt:0,answered:false,feedback:null}}
 function renderWordCrashCourse(){
@@ -5656,6 +5742,11 @@ function renderWordCrashCourse(){
   const course=activeWordCrashCourse;if(!course)return;
   checkpointMonthPractice(course);
   const host=$(course.hostId);if(!host)return;
+  if(course.medal){
+    const {deck,queue,index,phase,initialCorrect,missed,baseMissed,retryCounts,resultRank}=course;
+    state.lessonMedalPractice={lessonId:course.lesson.id,deck,queue,index,phase,initialCorrect,missed,baseMissed,retryCounts,resultRank};scheduleSave();
+    if(course.phase==='summary'||course.phase==='recovery-summary')return renderLessonMedalResult(host,course);
+  }
   if(course.phase==='summary'){
     const missed=Object.values(course.missed),stillLearning=missed.length?`<div class="small" style="margin-top:8px">Nog eens oefenen: ${missed.map(question=>escapeHtml(question.word.jp)).filter((word,index,all)=>all.indexOf(word)===index).join(' · ')}</div>`:'';
     host.innerHTML=`<section class="card word-crash-course"><div class="eyebrow">Oefenen afgerond · ${escapeHtml(course.lesson.title)}${course.lesson.microsteps?` · blok ${state.monthLearning.block+1} van 6`:''}</div><div class="h2">${course.refresh?'Woorden opgefrist':'Woorden geoefend'}</div><div class="muted">${course.initialCorrect} van ${course.deck.length} antwoorden goed. ${course.refresh?'Elk woord':'Elk nieuw woord'} kwam eenmaal in beide richtingen terug.</div>${stillLearning}<div class="grid2" style="margin-top:12px"><button id="wordCrashAgain" class="btn">Nog een keer</button><button id="wordPracticeContinue" class="btn primary">${course.refresh?'Terug naar het level-examen':course.lesson.microsteps&&state.monthLearning.block<5?'Volgende twee maanden →':course.lesson.didactics?.splitParts?'Naar korte zinnen →':'Naar Lestoets →'}</button></div></section>`;
@@ -5664,12 +5755,18 @@ function renderWordCrashCourse(){
     return;
   }
   const question=course.queue[course.index];if(!question){course.phase='summary';return renderWordCrashCourse()}
-  const word=question.word,front=question.direction==='jp-nl'?word.jp:word.meaning,total=course.deck.length;
+  if(course.medal&&question.kanjiTarget){
+    const word=question.word;host.innerHTML=`<section class="card"><div class="small">${escapeHtml(course.lesson.title)} · ${course.phase==='recovery'?'Fouten oefenen':'Basisronde'} · ${course.index+1}/${course.queue.length}</div><h2 lang="ja">${escapeHtml(word.jp)}</h2><p>Kies de lezing van dit woord.</p>${question.choices.map((choice,index)=>`<button class="btn" id="medalKanji${index}" ${question.answered?'disabled':''}>${escapeHtml(choice)}</button>`).join('')}${question.answered?`<p role="status">${question.feedback.correct?'Goed!':'Nog oefenen: '+escapeHtml(question.correct)}</p><button id="medalKanjiNext" class="btn primary">Volgende →</button>`:''}</section>`;
+    question.revealed=true;question.answerUnlockAt=0;
+    question.choices.forEach((choice,index)=>{$('medalKanji'+index).onclick=()=>answerWordCrashCourse(choice)});
+    if(question.answered)$('medalKanjiNext').onclick=advanceWordCrashCourse;return;
+  }
+  const word=question.word,front=question.direction==='jp-nl'?word.jp:word.meaning,total=course.phase==='recovery'?course.queue.length:course.deck.length;
   const optionPanel=question.selfReveal
     ?`<div class="flashcard-answer-options${question.revealed?'':' is-hidden'}"><div class="flashcard-answer-choice" style="padding:12px">${escapeHtml(word.jp)}${question.revealed&&!question.answered&&question.direction==='nl-jp'?speakerButtonHtml(word.jp,word.id):''}${word.romaji?` · ${escapeHtml(word.romaji)}`:''}<br>${escapeHtml(word.meaning)}</div>${question.revealed&&!question.answered?'<div class="grid2" style="margin-top:8px"><button id="wordCrashSelfKnown" class="btn primary">Dit wist ik</button><button id="wordCrashSelfAgain" class="btn">Nog oefenen</button></div>':''}${!question.revealed?'<button id="wordCrashReveal" class="flashcard-options-reveal" type="button" aria-label="Toon antwoorden">Toon antwoorden</button>':''}</div>`
     :`<div class="flashcard-answer-options${question.revealed?'':' is-hidden'}">${question.choices.map((choice,index)=>{const correct=question.answered&&wordCrashCourseAccepts(question,choice),wrong=question.answered&&choice===question.feedback?.selected&&!question.feedback.correct,lock=!question.revealed&&!question.answered?'disabled aria-hidden="true" tabindex="-1"':question.answered?'disabled':'';return`<div class="answer-option-row"><button id="wordCrashChoice${index}" class="btn flashcard-answer-choice${correct?' is-correct':wrong?' is-incorrect':''}" type="button" ${lock}>${japaneseWordHtml(choice)}</button>${question.revealed?answerOptionAudioHtml(choice):''}</div>`}).join('')}${!question.revealed?'<button id="wordCrashReveal" class="flashcard-options-reveal" type="button" aria-label="Toon antwoorden">Toon antwoorden</button>':''}</div>`;
   const feedback=question.answered?`<div class="flashcard-feedback-status" role="status" aria-live="polite">${question.direction==='nl-jp'?speakerButtonHtml(word.jp,word.id):''}${question.feedback.correct?'Goed!':`Niet goed. Juiste antwoord: ${escapeHtml(word.jp)} · ${escapeHtml(word.romaji||word.kana||'')} · ${escapeHtml(word.meaning)}`}</div>${question.feedback.correct?'':'<button id="wordCrashNext" class="btn primary" style="width:100%;margin-top:8px">Volgende →</button>'}`:'';
-  host.innerHTML=`<section class="card word-crash-course"><div class="between"><div><div class="eyebrow">Oefenen · ${escapeHtml(course.lesson.title)}${course.lesson.microsteps?` · blok ${state.monthLearning.block+1} van 6`:''}</div><div class="small">Vraag ${course.index+1} van ${total} · 2 vragen per ${course.refresh?'woord':'nieuw woord'}</div></div></div><div class="progress" style="margin-top:9px"><div style="width:${Math.min(100,(course.index+1)/Math.max(1,total)*100)}%"></div></div><div class="flashcard-front"><div><div class="flashcard-face-main${quizTextIsJapanese(front)?' quiz-face--jp':' '}">${japaneseWordHtml(front)}${question.direction==='jp-nl'?speakerButtonHtml(word.jp,word.id):''}</div><div class="flashcard-face-sub">${question.direction==='jp-nl'?'Kies de Nederlandse betekenis':'Kies de Japanse schrijfwijze'}</div></div></div>${optionPanel}${feedback}</section>`;
+  host.innerHTML=`<section class="card word-crash-course"><div class="between"><div><div class="eyebrow">${course.phase==='recovery'?'Fouten oefenen':'Oefenen'} · ${escapeHtml(course.lesson.title)}${course.lesson.microsteps?` · blok ${state.monthLearning.block+1} van 6`:''}</div><div class="small">Vraag ${course.index+1} van ${total}${course.phase==='recovery'?' · maximaal drie extra beurten per doel':` · 2 vragen per ${course.refresh?'woord':'nieuw woord'}`}</div></div></div><div class="progress" style="margin-top:9px"><div style="width:${Math.min(100,(course.index+1)/Math.max(1,total)*100)}%"></div></div><div class="flashcard-front"><div><div class="flashcard-face-main${quizTextIsJapanese(front)?' quiz-face--jp':' '}">${japaneseWordHtml(front)}${question.direction==='jp-nl'?speakerButtonHtml(word.jp,word.id):''}</div><div class="flashcard-face-sub">${question.direction==='jp-nl'?'Kies de Nederlandse betekenis':'Kies de Japanse schrijfwijze'}</div></div></div>${optionPanel}${feedback}</section>`;
   bindWordPracticeBookmark(host,course,question,front);
   if(!question.revealed)$('wordCrashReveal').onclick=()=>{question.revealed=true;question.answerUnlockAt=Date.now()+180;renderWordCrashCourse()};
   if(question.selfReveal&&question.revealed&&!question.answered){$('wordCrashSelfKnown').onclick=()=>answerWordCrashCourse(null,true);$('wordCrashSelfAgain').onclick=()=>answerWordCrashCourse(null,false)}
@@ -5682,14 +5779,27 @@ function answerWordCrashCourse(answer,remembered=null){
   const correct=question.selfReveal?remembered===true:wordCrashCourseAccepts(question,answer);
   question.answered=true;question.feedback={correct,selected:answer};
   if(!course.refresh&&!question.selfReveal)recordGuidelineAnswer({wordId:question.word.id,sourceId:`word-practice:${course.lesson.id}:${question.key}`,lessonId:course.lesson.id},correct,'word-practice');
-  if(correct){course.initialCorrect++;delete course.missed[question.key]}else course.missed[question.key]=question;
+  if(course.medal&&course.phase==='recovery'){
+    const id=question.word.id;course.retryCounts[id]=(course.retryCounts[id]||0)+1;
+    if(correct)delete course.missed[question.key];else{course.missed[question.key]=question;if(course.retryCounts[id]<3)course.queue.push(resetWordCrashQuestion(question))}
+    if(course.retryCounts[id]>=3)course.queue=course.queue.filter((item,index)=>index<=course.index||item.word.id!==id);
+  }else if(correct){course.initialCorrect++;delete course.missed[question.key]}else{course.missed[question.key]=question;if(course.medal)course.baseMissed[question.key]=question}
   renderWordCrashCourse();if(correct)scheduleWordCrashCourseAdvance(course,question);return true;
 }
 function advanceWordCrashCourse(){
   const course=activeWordCrashCourse,question=course?.queue[course.index];if(!question?.answered)return false;
+  if(course.medal&&!['initial','recovery'].includes(course.phase))return false;
   cancelWordCrashCourseTimer();
   if(course.index<course.queue.length-1){course.index++;return renderWordCrashCourse()}
-  course.phase='summary';renderWordCrashCourse();return true;
+  if(course.medal&&course.phase==='initial'){course.resultRank=applyRank(course.lesson.id,course.initialCorrect/course.deck.length,.75);course.phase='summary'}
+  else course.phase=course.medal?'recovery-summary':'summary';renderWordCrashCourse();if(course.medal)saveProgress();return true;
+}
+function renderLessonMedalResult(host,course){
+  const errors=Object.values(course.baseMissed||{}),rank=course.resultRank,current=rank?.next||rankState[course.lesson.id]?.rank;
+  host.innerHTML=`<section class="card"><div class="small">${escapeHtml(course.lesson.title)}</div><h2>${course.phase==='recovery-summary'?'Fouten geoefend':'Goed gedaan!'}</h2><p>${course.initialCorrect} van ${course.deck.length} goed (${Math.round(course.initialCorrect/course.deck.length*100)}%).</p><p>Je lesrang is nu ${rankText(current)}${rank&&rank.prev!==rank.next?' · '+rankText(rank.prev)+' → '+rankText(rank.next):''}.</p>${rank?.dailyBlocked?'<p class="small">Je hebt vandaag voor deze les al een rangstap verdiend. Oefenen kan altijd; een volgende rangstap kan vanaf morgen.</p>':''}${course.phase==='summary'&&errors.length?`<button id="lessonMedalErrors" class="btn primary">Fouten oefenen (${errors.length})</button>`:course.phase==='summary'?'<p>Alles goed!</p>':Object.keys(course.missed).length?`<p class="small">Nog lastig: ${[...new Set(Object.values(course.missed).map(q=>q.word.jp))].map(escapeHtml).join(' · ')}</p>`:''}<button id="lessonMedalBack" class="btn" style="margin-top:10px">Terug naar les</button><button id="lessonMedalAgain" class="btn" style="margin-top:10px">Nieuwe basisronde</button></section>`;
+  $('lessonMedalBack').onclick=()=>{state.lessonMedalPractice=null;completeWordCrashCourse()};
+  $('lessonMedalAgain').onclick=()=>{course.deck=lessonMedalDeck(course.lesson);course.queue=course.deck.map(resetWordCrashQuestion);course.index=0;course.phase='initial';course.initialCorrect=0;course.missed={};course.baseMissed={};course.retryCounts={};course.resultRank=null;renderWordCrashCourse()};
+  if($('lessonMedalErrors'))$('lessonMedalErrors').onclick=()=>{course.queue=mixWordCrashCourseQuestions(errors.map(resetWordCrashQuestion));course.index=0;course.phase='recovery';course.missed={...course.baseMissed};renderWordCrashCourse()};
 }
 function modelAnalysisHtml(model,lessonId=''){const lesson=state.screen==='module'?thematicLesson():null,point=lesson?.id===lessonId?`${lesson.level}-${lesson.order}-${thematicMicroblock(lesson)?.key||state.thematic.part}`:null;return`<div class="model-sentence audio-content-block">${point?kanjiTextHtml(model.sentence,point):escapeHtml(model.sentence)} ${speakerButtonHtml(model.sentence,model.sentenceId,'Luister naar de voorbeeldzin')}</div><div class="sentence-analysis">${model.parts.map(([token,role,gloss])=>{const entry=dictionaryEntryForToken(token,lessonId);return`<div class="sentence-part"><div class="token">${entry?dictionaryButton(entry.id,lessonId,model.sentence,model.meaning):escapeHtml(token)}</div><div class="role">${escapeHtml(role)}</div><div class="gloss">${escapeHtml(gloss)}</div></div>`}).join('')}</div><div class="small" style="text-align:center;margin-top:9px">${escapeHtml(model.meaning)}</div>${model.dialogueId?dialogueHtml(model.dialogueId):''}`}
 function renderLanguageModel(l,index){const didactic=level4Didactics[index],words=lessonNewWords(l),count=wordCrashCourseDeck(words).length;$('langStepBody').innerHTML=`<section class="card"><div class="eyebrow">Stap 2 · uitleg + oefenen</div><div class="h2">${l.pattern}</div><div class="notice" style="margin-top:9px">${l.grammar}</div><div class="small" style="margin-top:8px"><strong>Let op:</strong> ${didactic.watch}</div>${l.spaceNote?'<div class="small" style="margin-top:5px">De spaties zijn een leerhulpmiddel; gewone Japanse tekst gebruikt ze meestal niet.</div>':''}<div id="modelList" class="stack" style="margin-top:10px"></div><button id="modelNext" class="btn primary" style="width:100%;margin-top:12px">${words.length?`Start Oefenen · ${count} woordvragen`:'Naar Lestoets →'}</button></section>`;const host=$('modelList');l.models.slice(0,MAX_LEVEL4_MODEL_SENTENCES).forEach(model=>{const d=document.createElement('div');d.className='panel';d.innerHTML=modelAnalysisHtml(model,l.id);host.appendChild(d)});$('modelNext').onclick=()=>{const complete=()=>{markLanguageStep(l.id,'practice');state.langStep='check';scheduleSave();renderMain()};if(!words.length)return complete();beginWordCrashCourse({hostId:'langStepBody',lesson:l,words,returnToLesson:()=>renderMain(),onComplete:complete})}}
@@ -6800,6 +6910,7 @@ function getRecallSession(now=Date.now(),options={}){
   return{queue,counts,nextSuggestedSessionAt};
 }
 function startRecallSession(){
+  if(state.flashcardSession?.status==='active')return;
   const {queue}=getRecallSession();
   createFlashcardSession(queue.map(item=>({...item,answerChoices:flashcardAnswerChoices(recallCardById(item.cardId),item.direction,recallCards(item.direction))})),'scheduled');
 }
@@ -6820,7 +6931,14 @@ function getNextRecallDueAt(eligibleCards=flashcardSelectedCards(),directions=fl
   }));
   return nextDueAt;
 }
-let flashcardDueRefreshTimer=null,flashcardDueRefreshListenersBound=false;
+let flashcardDueRefreshTimer=null,flashcardDueBoundaryTimer=null,flashcardDueRefreshListenersBound=false;
+function scheduleRecallDueBoundary(timestamp,now=Date.now()){
+  if(flashcardDueBoundaryTimer!==null)window.clearTimeout(flashcardDueBoundaryTimer);
+  flashcardDueBoundaryTimer=null;
+  if(Number.isFinite(timestamp)&&timestamp>now&&timestamp-now<=60000)flashcardDueBoundaryTimer=window.setTimeout(()=>{
+    flashcardDueBoundaryTimer=null;refreshFlashcardDueDashboard();
+  },timestamp-now);
+}
 function refreshFlashcardDueDashboard(){
   // Do not replace a focused info panel or manual selector during keyboard/touch use.
   if(document.activeElement?.closest?.('#recallCustom[open], #recallInfo[open]'))return;
@@ -6916,7 +7034,14 @@ function createFlashcardSession(queue,mode,{originalScore=null,retryQueue=null}=
 }
 function pauseFlashcardSession(){if(!state.flashcardSession||state.flashcardSession.status!=='active')return;cancelRecallFeedbackAdvance(true);finishRecallStudy('onderbroken');state.flashcardSession.status='paused';scheduleSave();renderFlashcardsScreen()}
 function resumeFlashcardSession(){if(!state.flashcardSession)return;state.flashcardSession.status='active';beginRecallStudy();scheduleSave();renderFlashcardsScreen()}
-function jlptWordAliases(){return new Map([...passportCards.values()].map(card=>[card.id,passportWordKey(card)]).filter(([id,key])=>id!==key))}
+function jlptWordAliases(){
+  const aliases=window.LanguageJourneyLexemes?.aliases()||new Map();
+  for(const card of passportCards.values()){
+    const key=passportWordKey(card),canonical=aliases.get(key)||key;
+    if(card.id!==canonical)aliases.set(card.id,canonical);
+  }
+  return aliases;
+}
 function legacyRecallPractice(saved){
   if(saved.jlptMilestones?.version>=3)return null;
   const words={},kanji={};
@@ -6943,7 +7068,7 @@ function jlptPercentLabel(value){return `${value.toFixed(value===0?1:value<.1?3:
 function progressMasteryDetailHtml(metric){
   const data=jlptFractionalMastery(),item=metric==='kanji'?data.kanji:data.words,label=metric==='kanji'?'kanji':'woorden',unit=metric==='kanji'?'kanjiteken':'woord-equivalenten';
   const inventory=metric==='kanji'?kanjiInventory():null;
-  return `${inventory?`<div><strong>${inventory.encountered} ontmoet · ${inventory.unlocked} ontgrendeld voor Recall</strong></div>`:''}<strong>Telt mee: ${jlptCountLabel(item.equivalent)} ${unit}</strong><div class="small">${item.full} volledig beheerst · ${item.partial} in opbouw${item.partial?` (${jlptCountLabel(item.partialEquivalent)} ${label})`:''}. Zelfstandig goed +0,20 · geholpen goed +0,05 per geldige geplande herhaling. Verdiend krediet blijft behouden.</div>`;
+  return `${inventory?`<div><strong>${inventory.encountered} ontmoet · ${inventory.unlocked} ontgrendeld voor Recall</strong></div>`:''}<strong>Telt mee: ${jlptCountLabel(item.equivalent)} ${unit}</strong><div class="small">${item.full} volledig beheerst · ${item.partial} in opbouw${item.partial?` (${jlptCountLabel(item.partialEquivalent)} ${label})`:''}. Zelfstandig goed +0,20 · Goede gok +0,02 per geldige geplande herhaling. Een fout kost alleen bij ooit beheerste items 0,04.</div>`;
 }
 function recordJlptReview(event,options){
   const changed=window.LanguageJourneyJlptMilestones.record(state.jlptMilestones,event,window.LanguageJourneyContent,{...options,wordAliases:jlptWordAliases()});
@@ -7002,7 +7127,8 @@ function flashcardRate(grade,chosen=null,selfChecked=false){
   if(!retry&&flashcardDue(old,now)&&(item.creditDueAt??old.dueAt??0)===(old.dueAt||0))state.flashcardProgress.cards[key]={dueAt:flashcardNextDueAt(now,grade,intervalDays),intervalDays,repetitions,lapses,lastReviewedAt:now,lastGrade:assisted?'hard':grade};
   const repeatKey=key;
   if((grade==='again'||assisted)&&session.requeued.length<4)scheduleRecallRetry(session,item,repeatKey);
-  session.feedback={grade,chosen:typeof chosen==='string'?chosen:null,until:grade==='knew'?now+AUDIO_FEEDBACK_MS:null,route:session.answerRoute,creditedUnits};
+  session.feedback={grade,chosen:typeof chosen==='string'?chosen:null,until:grade==='knew'?now+AUDIO_FEEDBACK_MS:null,route:session.answerRoute,
+    masteryDelta:creditedUnits/window.LanguageJourneyJlptMilestones.contract.scoreDenominator};
   session.revealed=false;
   scheduleSave();renderFlashcardsScreen();
 }
@@ -7019,13 +7145,14 @@ function scheduleRecallRetry(session,item,key){
   session.requeued.push(key);session.queue.splice(at,0,{...item,round:repeats+1,jlptAttemptId:window.LanguageJourneyJlptMilestones.allocateAttempt(state.jlptMilestones)});
 }
 function revealFlashcardOptions(route='assisted'){const session=state.flashcardSession;if(!session||session.status!=='active'||session.feedback||session.optionsRevealed)return;session.answerRoute=route==='independent'?'independent':'assisted';session.optionsRevealed=true;scheduleSave();renderFlashcardsScreen()}
-function flashcardSkip(){const session=state.flashcardSession;if(!session||session.status!=='active'||session.feedback)return;cancelRecallFeedbackAdvance();session.skipped=(session.skipped||0)+1;session.position++;if(session.position>=session.queue.length){session.status='complete';finishRecallStudy('afgerond')};resetRecallCardState(session);scheduleSave();renderFlashcardsScreen()}
+function flashcardSkip(){const session=state.flashcardSession;if(!session||session.status!=='active'||session.feedback)return;cancelRecallFeedbackAdvance();session.skipped=(session.skipped||0)+1;session.position++;if(session.position>=session.queue.length){session.status='complete';finishRecallStudy(session.knew+session.again?'afgerond':'verlaten')};resetRecallCardState(session);scheduleSave();renderFlashcardsScreen()}
 function resetRecallCardState(session){
   if(session.feedback?.ungraded)session.viewed=(session.viewed||0)+1;
   session.feedback=null;
   session.revealed=false;
   session.optionsRevealed=false;
   session.answerRoute=null;
+  session.solutionVisible=false;
 }
 function flashcardNextCard(){const session=state.flashcardSession;if(!session||!session.feedback)return;cancelRecallFeedbackAdvance();resetRecallCardState(session);session.position++;if(session.position>=session.queue.length){session.status='complete';finishRecallStudy('afgerond')};scheduleSave();renderFlashcardsScreen()}
 function renderFlashcardScope(box){
@@ -7049,20 +7176,23 @@ function recallKnownOrthographyFeedback(card){
 function recallCreditFeedback(session,answer){
   if(!session.feedback)return '';
   if(!session.feedback.route||session.feedback.ungraded)return flashcardAnswerFeedbackText(answer).split('\n')[0];
-  if(session.feedback.grade==='again')return 'Nog oefenen (+0,00)';
-  const units=session.feedback.creditedUnits||0,label=session.feedback.route==='independent'?'Zelfstandig goed':'Goed herkend';
-  return `${label} (+${(units/60).toFixed(2).replace('.',',')})`;
+  const delta=session.feedback.masteryDelta||0;
+  const label=session.feedback.grade==='again'?'Nog oefenen':session.feedback.route==='independent'?'Zelfstandig goed':'Goede gok, goed gekozen';
+  return `${label} (${delta<0?'−':'+'}${Math.abs(delta).toFixed(2).replace('.',',')})`;
 }
 function recallMasteryFraction(card){
   const {fraction}=window.LanguageJourneyJlptMilestones,store=state.jlptMilestones;
   if(card.kanjiCharacter)return fraction(store.kanji?.[card.kanjiCharacter]);
-  const id=card.passport?passportWordKey(card):card.sourceWordId||card.id;
+  const aliases=jlptWordAliases(),rawId=card.passport?passportWordKey(card):card.sourceWordId||card.id,id=aliases.get(rawId)||rawId;
   let score=fraction(store.lexemes?.[id]);
-  for(const [alias,canonical] of jlptWordAliases())if(canonical===id)score=Math.max(score,fraction(store.lexemes?.[alias]));
+  for(const [alias,canonical] of aliases)if(canonical===id)score=Math.max(score,fraction(store.lexemes?.[alias]));
   return score;
 }
-function recallAnswerRouteHtml(){return `<div class="grid2 recall-answer-routes"><button id="fcIndependent" class="btn primary" type="button" aria-describedby="fcRouteHelp">Ik weet het</button><button id="fcAssisted" class="btn" type="button">Toon antwoorden</button></div><div class="small" id="fcRouteHelp">Kies Ik weet het alleen als je het antwoord al wist vóór de opties verschenen.</div>`}
-function recallFlipHtml(route,answer){return `<div class="panel" tabindex="-1" id="fcSolution">${escapeHtml(answer||'—')}</div>${route==='independent'?'<div class="grid2 recall-answer-routes"><button id="fcSelfCorrect" class="btn primary" type="button">Had ik goed</button><button id="fcSelfIncorrect" class="btn" type="button">Niet goed</button></div>':'<button id="fcSolutionNext" class="btn" type="button">Volgende kaart</button>'}`}
+function recallAnswerRouteHtml(){return '<div class="grid2 recall-answer-routes"><button id="fcIndependent" class="btn" type="button" title="Kies dit als je het antwoord al weet">Ik weet het</button><button id="fcAssisted" class="btn" type="button">Goede gok</button></div>'}
+function recallFlipHtml(session,answer){
+  if(session.answerRoute==='assisted'&&!session.solutionVisible)return '<p class="small">Voor deze kaart zijn er geen meerkeuzeopties.</p><button id="fcShowSolution" class="btn" type="button">Bekijk oplossing</button>';
+  return `<div class="panel" tabindex="-1" id="fcSolution">${escapeHtml(answer||'—')}</div>${session.answerRoute==='independent'?'<div class="grid2 recall-answer-routes"><button id="fcSelfCorrect" class="btn" type="button">Had ik goed</button><button id="fcSelfIncorrect" class="btn" type="button">Niet goed</button></div>':'<button id="fcSolutionNext" class="btn" type="button">Volgende kaart</button>'}`;
+}
 function renderFlashcardSession(){
   hideAvatarAudioOverlay(false);
   const s=state.flashcardSession;
@@ -7080,7 +7210,7 @@ const item=s.queue[s.position],card=recallCardById(item.cardId),direction=item.d
   const scheduled=s.mode!=='free',done=scheduled?s.knew+s.again:s.viewed||0,feedback=s.feedback,correctAnswers=flashcardCorrectAnswers(card,direction),answerFeedback=flashcardAnswerFeedback(choices,correctAnswers,feedback),correctChoice=answerFeedback.correctAnswer;
   if(scheduled&&!card.orthographyCard&&(direction==='jp-nl'||s.revealed))recordVocabEncounter(card.id);
   const flip=choices.length<2;
-  $('flashcardView').innerHTML=`<section class="card"><div class="between"><div><div class="eyebrow">${card.wholeWordCard?(direction==='jp-nl'?'Kanji → kana':'Kana → kanji'):t(direction==='jp-nl'?'flashcards.direction.jpNl':'flashcards.direction.nlJp')} · ${scheduled?'geplande herhaling':'Vrij oefenen'} · ${card.orthographyCard?'Kanji · ':''}${card.passport||passportRecords.has(card.id)?escapeHtml(passportSource(card)):`${card.routeId==='social-intro'?'Level 7':courseLevelLabel(card.level)} · ${courseLessonLabel(card.level,card.lessonIndex+1)} · ${escapeHtml(displayedLessonTitle(card.lessonId,card.lessonTitle))}`}</div><div class="small">Kaart ${Math.min(s.position+1,s.queue.length)} van ${s.queue.length} · ${done} ${scheduled?'beoordeeld':'bekeken'}</div></div>${preview?'<span class="rank">Voorproefje</span>':''}</div><div class="progress" style="margin-top:9px"><div style="width:${Math.min(100,done/Math.max(1,s.queue.length)*100)}%"></div></div></section><section class="card"><div class="flashcard-avatar"></div><div class="flashcard-front"><div><div class="flashcard-face-main">${card.wholeWordCard?escapeHtml(front):card.orthographyCard&&direction==='jp-nl'?`${escapeHtml(card.kanjiCharacter)} <span class="small">(in ${escapeHtml(card.kanji)})<br>Welke betekenis draagt dit teken bij?</span>`:card.orthographyCard?escapeHtml(front):japaneseWordHtml(front)}</div><div class="flashcard-face-sub">${card.wholeWordCard?(direction==='jp-nl'?'Kies de kana-lezing':'Kies de kanji-schrijfwijze'):card.orthographyCard?'Kies de betekenis van het woord':direction==='jp-nl'?'Kies de Nederlandse betekenis':'Kies het Japanse woord in kana'}</div></div></div><div class="flashcard-answer-options"><div class="small">${feedback?(feedback.ungraded?'Vrij geoefend · herhaalplanning behouden':'Antwoord nagekeken'):(s.optionsRevealed&&!flip?'Kies je antwoord':'')}</div>${!s.optionsRevealed&&!feedback?recallAnswerRouteHtml():s.optionsRevealed&&!flip?choices.map((answer,index)=>{const answerState=flashcardAnswerState(answer,answerFeedback),selected=answer===answerFeedback.selectedAnswer;return`<div class="answer-option-row"><button class="btn flashcard-answer-choice${answerState==='correct'?' is-correct':answerState==='incorrect'?' is-incorrect':''}" data-fc-answer="${index}" ${feedback?'disabled':''} ${selected?'aria-pressed="true"':''}>${card.orthographyCard?escapeHtml(answer):japaneseWordHtml(answer)}</button>${!feedback&&s.optionsRevealed&&!card.orthographyCard?answerOptionAudioHtml(answer,eligiblePool.filter(option=>flashcardCandidateAnswers(option,card,direction).includes(answer)).map(option=>option.sourceWordId||option.id)):''}</div>`}).join(''):!feedback?recallFlipHtml(s.answerRoute,correctChoice):''}</div><div class="flashcard-feedback-status" role="status" aria-live="polite">${escapeHtml(recallCreditFeedback(s,answerFeedback))}${feedback?`<div class="recall-source">Juiste antwoord: ${dictionaryButton(card.sourceWordId||card.id,card.lessonId,card.kana,card.meaning)} · ${escapeHtml(card.meaning)}<div class="small">${card.passport||passportRecords.has(card.id)?escapeHtml(passportSource(card)):`Geïntroduceerd in ${card.routeId==='social-intro'?'Level 7':courseLevelLabel(card.level)} · ${courseLessonLabel(card.level,card.lessonIndex+1)} · ${escapeHtml(displayedLessonTitle(card.lessonId,card.lessonTitle))}`}</div>${recallKnownOrthographyFeedback(card)}</div>`:''}</div><div class="flashcard-actions" style="margin-top:12px"><button id="fcSkip" class="btn" ${feedback?'disabled':''}>Sla over</button></div>${scheduled?`<div class="small" style="text-align:center;margin-top:9px">Beheersing ${recallMasteryFraction(card).toFixed(2).replace('.',',')} / 1,00${record?` · ${flashcardDueText(record.dueAt)}`:''}</div>`:''}</section>`;
+  $('flashcardView').innerHTML=`<section class="card"><div class="between"><div><div class="eyebrow">${card.wholeWordCard?(direction==='jp-nl'?'Kanji → kana':'Kana → kanji'):t(direction==='jp-nl'?'flashcards.direction.jpNl':'flashcards.direction.nlJp')} · ${scheduled?'geplande herhaling':'Vrij oefenen'} · ${card.orthographyCard?'Kanji · ':''}${card.passport||passportRecords.has(card.id)?escapeHtml(passportSource(card)):`${card.routeId==='social-intro'?'Level 7':courseLevelLabel(card.level)} · ${courseLessonLabel(card.level,card.lessonIndex+1)} · ${escapeHtml(displayedLessonTitle(card.lessonId,card.lessonTitle))}`}</div><div class="small">Kaart ${Math.min(s.position+1,s.queue.length)} van ${s.queue.length} · ${done} ${scheduled?'beoordeeld':'bekeken'}</div></div>${preview?'<span class="rank">Voorproefje</span>':''}</div><div class="progress" style="margin-top:9px"><div style="width:${Math.min(100,done/Math.max(1,s.queue.length)*100)}%"></div></div></section><section class="card"><div class="flashcard-avatar"></div><div class="flashcard-front"><div><div class="flashcard-face-main">${card.wholeWordCard?escapeHtml(front):card.orthographyCard&&direction==='jp-nl'?`${escapeHtml(card.kanjiCharacter)} <span class="small">(in ${escapeHtml(card.kanji)})<br>Welke betekenis draagt dit teken bij?</span>`:card.orthographyCard?escapeHtml(front):japaneseWordHtml(front)}</div><div class="flashcard-face-sub">${card.wholeWordCard?(direction==='jp-nl'?'Kies de kana-lezing':'Kies de kanji-schrijfwijze'):card.orthographyCard?'Kies de betekenis van het woord':direction==='jp-nl'?'Kies de Nederlandse betekenis':'Kies het Japanse woord in kana'}</div></div></div><div class="flashcard-answer-options"><div class="small">${feedback?(feedback.ungraded?'Vrij geoefend · herhaalplanning behouden':'Antwoord nagekeken'):(s.optionsRevealed&&!flip?'Kies je antwoord':'')}</div>${!s.optionsRevealed&&!feedback?recallAnswerRouteHtml():s.optionsRevealed&&!flip?choices.map((answer,index)=>{const answerState=flashcardAnswerState(answer,answerFeedback),selected=answer===answerFeedback.selectedAnswer;return`<div class="answer-option-row"><button class="btn flashcard-answer-choice${answerState==='correct'?' is-correct':answerState==='incorrect'?' is-incorrect':''}" data-fc-answer="${index}" ${feedback?'disabled':''} ${selected?'aria-pressed="true"':''}>${card.orthographyCard?escapeHtml(answer):japaneseWordHtml(answer)}</button>${!feedback&&s.optionsRevealed&&!card.orthographyCard?answerOptionAudioHtml(answer,eligiblePool.filter(option=>flashcardCandidateAnswers(option,card,direction).includes(answer)).map(option=>option.sourceWordId||option.id)):''}</div>`}).join(''):!feedback?recallFlipHtml(s,correctChoice):''}</div><div class="flashcard-feedback-status" role="status" aria-live="polite">${escapeHtml(recallCreditFeedback(s,answerFeedback))}${feedback?`<div class="recall-source">Juiste antwoord: ${dictionaryButton(card.sourceWordId||card.id,card.lessonId,card.kana,card.meaning)} · ${escapeHtml(card.meaning)}<div class="small">${card.passport||passportRecords.has(card.id)?escapeHtml(passportSource(card)):`Geïntroduceerd in ${card.routeId==='social-intro'?'Level 7':courseLevelLabel(card.level)} · ${courseLessonLabel(card.level,card.lessonIndex+1)} · ${escapeHtml(displayedLessonTitle(card.lessonId,card.lessonTitle))}`}</div>${recallKnownOrthographyFeedback(card)}</div>`:''}</div><div class="flashcard-actions recall-card-actions"><button id="fcSkip" class="btn recall-skip" ${feedback?'hidden disabled':''}>Sla over</button>${scheduled?`<div class="small">Beheersing ${recallMasteryFraction(card).toFixed(2).replace('.',',')} / 1,00${record?` · ${flashcardDueText(record.dueAt)}`:' · nu aan de beurt'}</div>`:''}</div></section>`;
   bindRecallKanjiSetting();
   const flashcardView=$('flashcardView');
   flashcardView.querySelector('.flashcard-avatar')?.remove();
@@ -7101,14 +7231,15 @@ const item=s.queue[s.position],card=recallCardById(item.cardId),direction=item.d
       else{s.feedback={grade:'viewed',chosen:correct?correctChoice:null,ungraded:true};scheduleSave();renderFlashcardsScreen()}
     };
     if(s.answerRoute==='independent'){$('fcSelfCorrect').onclick=()=>confirmSelf(true);$('fcSelfIncorrect').onclick=()=>confirmSelf(false)}
-    else $('fcSolutionNext').onclick=flashcardSkip;
+    else if(s.solutionVisible)$('fcSolutionNext').onclick=flashcardSkip;
+    else $('fcShowSolution').onclick=()=>{s.solutionVisible=true;scheduleSave();renderFlashcardsScreen();focusRecallAnswer()};
   }
   if(!feedback&&s.optionsRevealed)root.querySelectorAll('[data-fc-answer]').forEach(button=>button.onclick=()=>{if(s.feedback||!s.optionsRevealed)return;const choice=choices[Number(button.dataset.fcAnswer)],correct=correctAnswers.includes(choice);s.revealed=true;if(scheduled)flashcardRate(correct?'knew':'again',choice);else{recordFreePracticeAnswer(s,item,card,choice);s.feedback={grade:'viewed',chosen:choice,until:correct?Date.now()+AUDIO_FEEDBACK_MS:null,ungraded:true};scheduleSave();renderFlashcardsScreen()}});
   $('fcSkip').onclick=flashcardSkip;
   if(feedback){const next=document.createElement('button');next.className='btn primary';next.textContent='Volgende kaart';next.onclick=flashcardNextCard;$('flashcardView').querySelector('.flashcard-actions').appendChild(next)}
   if(feedback&&recallFeedbackWasCorrect(s))scheduleRecallFeedbackAdvance(s)
 }
-function focusRecallAnswer(){($('fcSolution')||$('flashcardView').querySelector('[data-fc-answer]'))?.focus()}
+function focusRecallAnswer(){($('fcSolution')||$('fcShowSolution')||$('flashcardView').querySelector('[data-fc-answer]'))?.focus()}
 function restoreRecallSession(saved){
   if(!Array.isArray(saved?.queue))return null;
   const count=value=>Math.max(0,Math.floor(Number(value)||0));
@@ -7122,6 +7253,7 @@ function restoreRecallSession(saved){
     revealed:!!saved.revealed,
     optionsRevealed:!!saved.optionsRevealed,
     answerRoute:saved.optionsRevealed?(saved.answerRoute==='independent'?'independent':'assisted'):null,
+    solutionVisible:!!saved.solutionVisible,
     knew:count(saved.knew),
     again:count(saved.again),
     skipped:count(saved.skipped),
@@ -7141,7 +7273,7 @@ function restoreRecallSession(saved){
       until:Number(feedback.until)||null,
       ungraded:!!feedback.ungraded,
       route:['independent','assisted'].includes(feedback.route)?feedback.route:null,
-      creditedUnits:Math.min(12,count(feedback.creditedUnits))
+      masteryDelta:Number.isFinite(feedback.masteryDelta)?Math.max(-.04,Math.min(.2,feedback.masteryDelta)):Math.min(12,count(feedback.creditedUnits))/60
     };
   }
   // Lesson ranks and kanji evidence must be loaded before checking eligibility.
@@ -7196,14 +7328,22 @@ function renderFlashcardSummary(){
   finishRecallStudy('afgerond');
   const s=state.flashcardSession;
   if(s.mode==='free')return renderFreePracticeResult(s);
-  const total=s.knew+s.again,nextAt=getRecallSession().nextSuggestedSessionAt;
+  const total=s.knew+s.again,recommendation=getRecallSession();
   const stats=`<div class="flashcard-stat-grid"><div class="flashcard-stat"><strong>${total}</strong><span>Beoordelingen</span></div><div class="flashcard-stat"><strong>${s.knew}</strong><span>Wist ik</span></div><div class="flashcard-stat"><strong>${s.again}</strong><span>Komt eerder terug</span></div></div><div class="small" style="margin-top:6px">${s.skipped||0} overgeslagen · niet meegenomen in de herhaalplanning.</div>`;
-$('flashcardView').innerHTML=`<section class="card"><div class="eyebrow">${t('flashcards.title')} · Sessie afgerond · geplande herhaling</div><div class="h2">Goed gedaan</div>${stats}${nextAt!==null?`<div class="flashcard-next-due" style="margin-top:12px">${t('flashcards.nextSuggested',{time:recallSuggestedTime(nextAt)})}</div>`:''}${avatarAssistHtml({pose:'celebrate',message:'Mooi geoefend!',detail:'Je volgende herhaling staat klaar wanneer het tijd is.'})}<div class="grid2" style="margin-top:13px"><button id="fcSummaryDone" class="btn">Terug naar selectie</button><button id="fcSummaryLevels" class="btn primary">Terug naar levels</button></div></section>`;
+$('flashcardView').innerHTML=`<section class="card"><div class="eyebrow">${t('flashcards.title')} · ${total?'Sessie afgerond':'Sessie overgeslagen'} · geplande herhaling</div><div class="h2">${total?'Goed gedaan':'Geen kaarten beoordeeld'}</div>${stats}${recallRecommendationHtml(recommendation)}${total?avatarAssistHtml({pose:'celebrate',message:'Mooi geoefend!'}):''}<div class="grid2" style="margin-top:13px"><button id="fcSummaryDone" class="btn">Terug naar selectie</button><button id="fcSummaryLevels" class="btn primary">Terug naar levels</button></div></section>`;
   $('fcSummaryDone').onclick=()=>{state.flashcardSession=null;scheduleSave();renderFlashcardsScreen()};$('fcSummaryLevels').onclick=()=>{state.flashcardSession=null;scheduleSave();goToLevels()};
 }
 function recallSuggestedTime(timestamp,now=Date.now()){
   const date=new Date(timestamp),today=new Date(now),time=date.toLocaleTimeString(state.uiLanguage||'nl',{hour:'2-digit',minute:'2-digit'});
-  return date.toDateString()===today.toDateString()?time:`${i18n.date(timestamp,state.uiLanguage,{day:'numeric',month:'short'})} · ${time}`;
+  const tomorrow=new Date(now);tomorrow.setDate(today.getDate()+1);
+  if(date.toDateString()===today.toDateString())return t('flashcards.todayAt',{time});
+  if(date.toDateString()===tomorrow.toDateString())return t('flashcards.tomorrowAt',{time});
+  return `${i18n.date(timestamp,state.uiLanguage,{day:'numeric',month:'short'})} · ${time}`;
+}
+function recallRecommendationHtml({counts,nextSuggestedSessionAt}){
+  if(counts.due>0)return `<div class="flashcard-next-due" role="status">${t('flashcards.sessionReady')}</div>`;
+  if(nextSuggestedSessionAt===null)return '';
+  return `<div class="flashcard-next-due" role="status">${t('flashcards.nextSuggested',{time:recallSuggestedTime(nextSuggestedSessionAt)})}</div>`;
 }
 function downloadRecallProgressBackup(){
   const original=localStorage.getItem(`${STORAGE_KEY}:before-recall-recovery-20261007`),current=localStorage.getItem(STORAGE_KEY);
@@ -7214,9 +7354,10 @@ function renderFlashcardsScreen(){
   ensureFlashcardDueRefresh();
   show('flashcards');document.body.dataset.scene='journey';updateHeader();
   const box=$('flashcardView');
-  if(state.flashcardSession&&['active','paused','complete'].includes(state.flashcardSession.status))return renderFlashcardSession();
+  if(state.flashcardSession&&['active','paused','complete'].includes(state.flashcardSession.status)){scheduleRecallDueBoundary(null);return renderFlashcardSession()}
   const {queue,counts,nextSuggestedSessionAt}=getRecallSession();
-  box.innerHTML=`<section class="card recall-start"><div class="recall-start-header"><div class="h1">${t('flashcards.title')}</div><details class="recall-info" id="recallInfo"><summary aria-label="${t('flashcards.infoLabel')}">ⓘ</summary><div class="panel"><strong>${t('flashcards.infoLabel')}</strong><p>${t('flashcards.infoAuto')}</p><p>${t('flashcards.infoManual')}</p><p>${t('flashcards.infoSrs')}</p><button id="recallBackup" class="btn" type="button">${t('flashcards.backup')}</button>${!counts.pool?`<p>${t(`flashcards.reason.${recallAvailabilityReason()||'empty'}`)}</p>`:''}</div></details></div><div class="small">${t('flashcards.mixedHelp')}</div><div class="small" style="margin-top:7px">${t('flashcards.poolWords',{count:counts.words})} · ${t('flashcards.poolCards',{count:counts.pool})}</div><div class="flashcard-stat-grid"><div class="flashcard-stat"><strong>${counts.due}</strong><span>${t('flashcards.countDue')}</span></div><div class="flashcard-stat"><strong>${counts.new}</strong><span>${t('flashcards.countNew')}</span></div><div class="flashcard-stat"><strong>${counts.upcoming}</strong><span>${t('flashcards.countUpcoming')}</span></div></div><div class="small">${t('flashcards.directionStats')}</div><div class="small recall-count-help" style="margin-top:8px">${t('flashcards.countHelp')}</div>${!counts.pool?`<div class="panel" role="status" style="margin-top:8px">${t(`flashcards.reason.${recallAvailabilityReason()||'empty'}`)}</div>`:!counts.due?`<div class="small" role="status" style="margin-top:8px">${t(counts.new?'flashcards.newReady':'flashcards.nothingDue')}</div>`:''}<button id="fcStartRecall" class="btn primary" style="width:100%;margin-top:10px" ${queue.length?'':'disabled'}>${t(queue.length?'flashcards.startMixedCount':'flashcards.startMixed',{count:queue.length})}</button><div class="small" style="margin-top:7px">${t('flashcards.sessionSize')}</div>${nextSuggestedSessionAt!==null?`<div class="flashcard-next-due" role="status">${t('flashcards.nextSuggested',{time:recallSuggestedTime(nextSuggestedSessionAt)})}</div>`:''}</section><details id="recallCustom" class="card recall-custom" ${state.recallCustomOpen?'open':''}><summary><div><span class="h2">${t('flashcards.freeTitle')}</span><span class="small">${t('flashcards.freeHelp')}</span></div></summary><div id="flashcardScope" style="margin-top:12px"></div></details>`;
+  scheduleRecallDueBoundary(counts.due?null:nextSuggestedSessionAt);
+  box.innerHTML=`<section class="card recall-start"><div class="recall-start-header"><div class="h1">${t('flashcards.title')}</div><details class="recall-info" id="recallInfo"><summary aria-label="${t('flashcards.infoLabel')}">ⓘ</summary><div class="panel"><strong>${t('flashcards.infoLabel')}</strong><p>${t('flashcards.infoAuto')}</p><p>${t('flashcards.infoManual')}</p><p>${t('flashcards.infoSrs')}</p><p>Kies Ik weet het als je het antwoord al weet voordat de opties verschijnen.</p><button id="recallBackup" class="btn" type="button">${t('flashcards.backup')}</button>${!counts.pool?`<p>${t(`flashcards.reason.${recallAvailabilityReason()||'empty'}`)}</p>`:''}</div></details></div><div class="small">${t('flashcards.mixedHelp')}</div><div class="small" style="margin-top:7px">${t('flashcards.poolWords',{count:counts.words})} · ${t('flashcards.poolCards',{count:counts.pool})}</div><div class="flashcard-stat-grid"><div class="flashcard-stat"><strong>${counts.due}</strong><span>${t('flashcards.countDue')}</span></div><div class="flashcard-stat"><strong>${counts.new}</strong><span>${t('flashcards.countNew')}</span></div><div class="flashcard-stat"><strong>${counts.upcoming}</strong><span>${t('flashcards.countUpcoming')}</span></div></div><div class="small">${t('flashcards.directionStats')}</div><div class="small recall-count-help" style="margin-top:8px">${t('flashcards.countHelp')}</div>${!counts.pool?`<div class="panel" role="status" style="margin-top:8px">${t(`flashcards.reason.${recallAvailabilityReason()||'empty'}`)}</div>`:!counts.due?`<div class="small" role="status" style="margin-top:8px">${t(counts.new?'flashcards.newReady':'flashcards.nothingDue')}</div>`:''}<button id="fcStartRecall" class="btn primary" style="width:100%;margin-top:10px" ${queue.length?'':'disabled'}>${t(queue.length?'flashcards.startMixedCount':'flashcards.startMixed',{count:queue.length})}</button><div class="small" style="margin-top:7px">${t('flashcards.sessionSize')}</div>${recallRecommendationHtml({counts,nextSuggestedSessionAt})}</section><details id="recallCustom" class="card recall-custom" ${state.recallCustomOpen?'open':''}><summary><div><span class="h2">${t('flashcards.freeTitle')}</span><span class="small">${t('flashcards.freeHelp')} · Bladwijzers</span></div></summary><div id="flashcardScope" style="margin-top:12px"></div></details>`;
   $('fcStartRecall').onclick=startRecallSession;
   $('recallBackup').onclick=event=>{event.stopPropagation();downloadRecallProgressBackup()};
   $('recallCustom').ontoggle=()=>{state.recallCustomOpen=$('recallCustom').open};
@@ -7585,7 +7726,7 @@ function jlptProgressSummary(){
 }
 function jlptProgressHtml(){
   const summary=jlptMilestoneSummary();
-  const disclaimer='De LJ JLPT-indicatie is een interne indicatieve richtlijn met 70% woorden en 30% kanji. Alleen geldige geplande Recall-beoordelingen bouwen nieuw krediet op. Bij 1,00 is een item beheerst en blijft het terugkomen voor onderhoud. Eerder verdiend krediet blijft staan. De indicatie geeft geen officiële JLPT-score, certificaat of slagingskans en meet grammatica, lezen en luisteren niet integraal.';
+  const disclaimer='De LJ JLPT-indicatie is een interne indicatieve richtlijn met 70% woorden en 30% kanji. Alleen geldige geplande Recall-beoordelingen veranderen de actuele score. Vanaf 1,00 is een item beheerst. De reserve tot 1,10 beschermt tegen een incidentele fout en telt niet extra mee. De historische mijlpaal blijft bewaard. De indicatie geeft geen officiële JLPT-score, certificaat of slagingskans en meet grammatica, lezen en luisteren niet integraal.';
   if(!summary.available)return `<section id="jlptProgress" class="card jlpt-guideline" aria-labelledby="jlptTitle"><div class="jlpt-heading"><h2 id="jlptTitle" class="h2">JLPT-richtlijn</h2><button type="button" class="jlpt-info-button" data-jlpt-info="LJ" popovertarget="jlptCounts-LJ" aria-label="Info over de LJ JLPT-indicatie">i</button><div id="jlptCounts-LJ" class="jlpt-count-popover jlpt-main-popover" popover="auto" role="note"><div class="jlpt-count-popover-head"><strong>LJ JLPT-indicatie</strong><button type="button" class="jlpt-count-close" popovertarget="jlptCounts-LJ" popovertargetaction="hide" aria-label="Sluit uitleg">×</button></div><div class="small">${disclaimer}</div></div></div><p role="status">Deze richtlijn kan met deze versie niet worden weergegeven. Je opgeslagen gegevens blijven behouden.</p></section>`;
   const mastery={words:summary.wordProgress,kanji:summary.kanjiProgress},selected=summary.tiers.find(tier=>tier.level===state.jlptSelectedLevel)||summary.tiers[0];
   return `<section id="jlptProgress" class="card jlpt-guideline" aria-labelledby="jlptTitle"><div class="jlpt-heading"><h2 id="jlptTitle" class="h2">JLPT-richtlijn</h2><button type="button" class="jlpt-info-button" data-jlpt-info="LJ" popovertarget="jlptCounts-LJ" aria-label="Info over de LJ JLPT-indicatie">i</button><div id="jlptCounts-LJ" class="jlpt-count-popover jlpt-main-popover" popover="auto" role="note"><div class="jlpt-count-popover-head"><strong>LJ JLPT-indicatie</strong><button type="button" class="jlpt-count-close" popovertarget="jlptCounts-LJ" popovertargetaction="hide" aria-label="Sluit uitleg">×</button></div><div class="small">${disclaimer}</div></div></div><div class="jlpt-levels" role="group" aria-label="Kies N5 tot en met N1" tabindex="0">${summary.tiers.map(tier=>{const value=tier.masteryPercent,display=jlptPercentLabel(value).slice(0,-1),complete=value>=100,isSelected=tier.level===selected.level,words=`<strong>${jlptCountLabel(mastery.words.equivalent)} / ${tier.anchors.vocabulary}</strong><div class="small">${mastery.words.full} volledig · ${mastery.words.partial} deels${mastery.words.partial?` (${jlptCountLabel(mastery.words.partialEquivalent)} in opbouw)`:''}</div>`,kanji=`<strong>${jlptCountLabel(mastery.kanji.equivalent)} / ${tier.anchors.kanji}</strong><div class="small">${mastery.kanji.full} volledig · ${mastery.kanji.partial} deels${mastery.kanji.partial?` (${jlptCountLabel(mastery.kanji.partialEquivalent)} in opbouw)`:''}</div>`;return `<article class="panel jlpt-level-card ${complete?'jlpt-level-complete':''} ${isSelected?'is-selected':''}"><button type="button" class="jlpt-level-select" data-jlpt-level="${tier.level}" aria-pressed="${isSelected}" aria-label="Selecteer ${tier.level}, ${jlptPercentLabel(value)}"><span class="jlpt-level-title">${tier.level}</span><span class="jlpt-bar" role="progressbar" aria-label="${tier.level} indicatieve richtlijn" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.min(100,value).toFixed(3)}" aria-valuetext="${display} procent"><span class="jlpt-bar-fill" style="display:block;width:${Math.min(100,value)}%"></span></span><strong class="jlpt-level-percent">${jlptPercentLabel(value)}</strong></button><button type="button" class="jlpt-info-button jlpt-level-info-button" data-jlpt-info="${tier.level}" popovertarget="jlptCounts-${tier.level}" aria-label="Toon aantallen voor ${tier.level}">i</button><div id="jlptCounts-${tier.level}" class="jlpt-count-popover" popover="auto" role="group" aria-label="${tier.level} verzamelde aantallen"><div class="jlpt-count-popover-head"><strong>${tier.level} · verzameld</strong><button type="button" class="jlpt-count-close" popovertarget="jlptCounts-${tier.level}" popovertargetaction="hide" aria-label="Sluit aantallen">×</button></div><div class="jlpt-count-domain"><span class="small">Woorden</span>${words}</div><div class="jlpt-count-domain"><span class="small">Kanji</span>${kanji}</div></div></article>`}).join('')}</div></section>`;
@@ -7632,7 +7773,7 @@ function renderStudyAdjustment(sessionId){
   const s=state.studyTracker.sessions.find(x=>x.id===sessionId),card=$('resultStats')?.parentElement;if(!s||!card)return;const minutes=s.effectiveSeconds>0?Math.max(1,Math.round(s.effectiveSeconds/60)):0;let host=$('studyAdjustment');if(!host){host=document.createElement('details');host.id='studyAdjustment';host.className='panel study-adjust';card.appendChild(host)}host.innerHTML=`<summary>Studietijd aanpassen · ${formatDuration(s.effectiveSeconds,true)}</summary><form id="resultStudyForm" class="study-form" style="margin-top:10px"><div class="study-form-grid"><label>Effectieve minuten<input id="resultStudyMinutes" name="minutes" type="number" min="0" value="${minutes}"></label><label>Moeilijkheid 1–5<input name="difficulty" type="number" min="1" max="5" value="${s.difficulty||''}"></label><label>Begrip 1–5<input name="comprehension" type="number" min="1" max="5" value="${s.comprehension||''}"></label></div><div class="study-toolbar"><button class="btn tiny" type="button" data-minute-delta="-5">−5 min</button><button class="btn tiny" type="button" data-minute-delta="-1">−1 min</button><button class="btn tiny" type="button" data-minute-delta="1">+1 min</button><button class="btn tiny" type="button" data-minute-delta="5">+5 min</button></div><label>Notitie<textarea name="note">${escapeHtml(s.note||'')}</textarea></label><button class="btn primary" type="submit">Aanpassing opslaan</button></form>`;root.querySelectorAll('[data-minute-delta]').forEach(b=>b.onclick=()=>{$('resultStudyMinutes').value=Math.max(0,Number($('resultStudyMinutes').value||0)+Number(b.dataset.minuteDelta))});$('resultStudyForm').onsubmit=e=>{e.preventDefault();const fd=new FormData(e.currentTarget);s.effectiveSeconds=Math.max(0,Number(fd.get('minutes'))*60);s.effectiveDuration=s.effectiveSeconds;s.difficulty=Number(fd.get('difficulty'))||null;s.comprehension=Number(fd.get('comprehension'))||null;s.note=String(fd.get('note')).trim();saveProgress();renderStudyAdjustment(sessionId)};
 }
 function passportItems(){
-  const recallPool=flashcardEligibleCards(),eligible=new Set(recallPool.map(card=>card.id));
+  const recallPool=flashcardEligibleCards(),eligible=new Set(recallPool.map(card=>lexemeCanonicalId(card.id)));
   const mastery=jlptMilestoneSummary(),treated=treatedVocabularyEntries();
   const items=[];
   for(const word of vocabCatalog){
@@ -7829,20 +7970,27 @@ function bindThematicBookmark(host,question,lesson,part,reading){
   const hasContext=state.thematic.step==='questions',context=hasContext?reading?.text||'':'';
   const item={version:1,source:`${courseLevelLabel(lesson.level)} · ${thematicLessonTitle(lesson)} · ${part.part}`,lessonId:lesson.id,hint:'',context,prompt:question.prompt,choices:[...question.choices],question:JSON.parse(JSON.stringify(question)),readingId:hasContext?reading?.id||'':'',translation:hasContext?reading?.translation||'':'',grammar:hasContext?part.grammarHint||'':''};
   item.key=bookmarkKey(item);
-  host.querySelector('#thematicQuestionStem')?.prepend(bookmarkButton(item));
+  mountQuestionBookmark(host.querySelector('#thematicQuestionStem'),item);
 }
 function bindWordPracticeBookmark(host,course,question,front){
   const word=question.word,choices=question.selfReveal?[word.jp,word.meaning]:[...question.choices];
   const item={version:1,source:`Oefenen · ${course.lesson.title}`,lessonId:course.lesson.id||'',hint:question.direction==='jp-nl'?'Kies de Nederlandse betekenis':'Kies de Japanse schrijfwijze',context:'',prompt:front,choices,question:{wordId:word.id,direction:question.direction,selfReveal:!!question.selfReveal}};
   item.key=bookmarkKey(item);
-  host.querySelector('.flashcard-front')?.prepend(bookmarkButton(item));
+  mountQuestionBookmark(host.querySelector('.flashcard-front'),item);
 }
 function bindMusicBookmark(host,scene){
   bindSceneBookmark(host,{...scene,source:'Anime & Muziek',lessonId:'music-quintuplets'});
 }
 function bindSceneBookmark(host,scene){
   const item={version:1,source:scene.source,lessonId:scene.lessonId||'',hint:scene.hint||'',context:scene.context||'',prompt:scene.prompt,choices:[...scene.choices],question:{id:scene.id||''},translation:scene.translation||'',grammar:scene.grammar||''};
-  item.key=bookmarkKey(item);host.querySelector('.card')?.prepend(bookmarkButton(item));
+  item.key=bookmarkKey(item);mountQuestionBookmark(host.querySelector('.card'),item);
+}
+function mountQuestionBookmark(stem,item){
+  if(!stem)return;
+  const actions=document.createElement('div');actions.className='question-actions';
+  const speaker=stem.querySelector(':scope > .audio-speaker');
+  if(speaker)actions.appendChild(speaker);
+  actions.appendChild(bookmarkButton(item));stem.prepend(actions);
 }
 function bookmarkButton(item,onChange){
   const button=document.createElement('button');button.type='button';button.className='btn tiny bookmark-toggle';
@@ -7854,21 +8002,21 @@ function bookmarkTextHtml(value,lessonId){
 }
 function renderBookmarkList(container,restoreFocus=false){
   if(!container)return;
-  const section=document.createElement('section');section.className='panel stack';section.style.marginTop='12px';
-  const title=document.createElement('div');title.className='h2';title.tabIndex=-1;title.textContent='Bladwijzers';section.appendChild(title);
-  if(!state.bookmarks.length){const empty=document.createElement('p');empty.className='small';empty.textContent='Nog geen bladwijzers.';section.appendChild(empty)}
+  const section=document.createElement('details');section.id='recallBookmarks';section.className='panel bookmark-list';section.open=restoreFocus;
+  const title=document.createElement('summary');title.textContent=`Bladwijzers${state.bookmarks.length?' · '+state.bookmarks.length:''}`;section.appendChild(title);
+  if(!state.bookmarks.length){const empty=document.createElement('p');empty.className='small';empty.textContent='Nog geen bladwijzers. Tik bij een vraag op het bladwijzericoon om die hier te bewaren.';section.appendChild(empty)}
   state.bookmarks.forEach(item=>{
     const row=document.createElement('div');row.className='card';
     const header=document.createElement('div');header.className='between';
-    const detail=document.createElement('details');
+    const detail=document.createElement('details');detail.className='bookmark-row-label';
     const summary=document.createElement('summary');summary.textContent=(item.source||'Vraag')+' · '+item.prompt;detail.appendChild(summary);
     header.appendChild(detail);header.appendChild(bookmarkButton(item,()=>{section.remove();renderBookmarkList(container,true)}));row.appendChild(header);
     const body=document.createElement('div');body.className='stack';body.style.marginTop='10px';
     body.innerHTML=`<div class="small">${escapeHtml(item.hint||'')}</div><div>${bookmarkTextHtml(item.context||'',item.lessonId)}</div>${item.translation?`<details><summary>Volledige vertaling</summary><div>${escapeHtml(item.translation)}</div></details>`:''}${item.grammar?`<details><summary>Grammatica-hint</summary><div>${escapeHtml(item.grammar)}</div></details>`:''}<div class="prompt">${bookmarkTextHtml(item.prompt,item.lessonId)}</div><div>${item.choices.map(choice=>`<div>${bookmarkTextHtml(choice,item.lessonId)}</div>`).join('')}</div>`;
     detail.appendChild(body);section.appendChild(row);
-  });container.appendChild(section);if(restoreFocus)title.focus();
+  });container.prepend(section);if(restoreFocus)title.focus();
 }
-function bindQuizBookmark(){const area=$('quizView')?.querySelector('.question-stem');if(!area)return;const item=bookmarkSnapshot();area.querySelector('.bookmark-toggle')?.remove();area.prepend(bookmarkButton(item))}
+function bindQuizBookmark(){const actions=$('qQuestionActions');if(!actions)return;const item=bookmarkSnapshot();actions.querySelector('.bookmark-toggle')?.remove();actions.appendChild(bookmarkButton(item))}
 
 detectLayout();
 let hadSavedProgress=false;

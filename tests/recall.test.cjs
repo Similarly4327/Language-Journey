@@ -81,7 +81,9 @@ test('mixed Recall handles either due direction, future-only and new-only states
     const app=createSrsFixture({now,savedState:{introducedVocabIds:['vocab-ねこ'],flashcardProgress:{cards}}}),result=app.getRecallSession();
     assert.deepEqual(Array.from(result.queue,item=>item.direction),dueDirection?[dueDirection]:[]);
     assert.equal(result.nextSuggestedSessionAt,dueDirection==='jp-nl'?now+190*60000:now+50*60000);
-    app.renderFlashcardsScreen();assert.equal((app.viewMarkup().match(/Volgende geadviseerde sessie vanaf/g)||[]).length,1);
+    app.renderFlashcardsScreen();
+    assert.match(app.viewMarkup(),dueDirection?/Je Recall-sessie staat klaar/:/Volgende geadviseerde sessie · Vandaag om/);
+    if(dueDirection)assert.doesNotMatch(app.viewMarkup(),/Volgende geadviseerde sessie/);
     assert.match(app.viewMarkup(),/Vrij oefenen/);
     if(!dueDirection){assert.match(app.viewMarkup(),/Nu niets aan de beurt/);assert.match(app.viewMarkup(),/disabled>Start Recall/)}
   }
@@ -554,7 +556,7 @@ test('Recall dashboard identifies the earliest future due time from eligible car
   assert.equal(app.getNextRecallDueAt([first,second],['jp-nl'],soon),later,'a card is due exactly at dueAt');
   assert.equal(app.getNextRecallDueAt([first,second],['jp-nl'],later),null);
   app.renderFlashcardsScreen();
-  assert.equal((app.viewMarkup().match(/Volgende geadviseerde sessie vanaf/g)||[]).length,1);
+  assert.equal((app.viewMarkup().match(/Volgende geadviseerde sessie/g)||[]).length,1);
 });
 
 test('Recall dashboard refreshes due status periodically and on focus or visibility return',()=>{
@@ -568,6 +570,8 @@ test('Recall dashboard refreshes due status periodically and on focus or visibil
   assert.match(app.viewMarkup(),/Later gepland/);
   assert.equal(state.screen,'flashcards');assert.equal(state.flashcardSession,null);
   app.setNow(dueAt);assert.equal(app.flashcardCounts().due,1,'dueAt equality is due');app.fireInterval();
+  assert.match(app.viewMarkup(),/Je Recall-sessie staat klaar/);
+  assert.doesNotMatch(app.viewMarkup(),/Volgende geadviseerde sessie/);
   assert.match(app.viewMarkup(),/<strong>1<\/strong><span>Aan de beurt/);
   assert.match(app.viewMarkup(),/Start Recall/);
   app.setNow(dueAt+60000);app.fireWindowEvent('focus');
@@ -597,6 +601,21 @@ test('periodic Recall refresh does not replace a focused manual or info control'
   app.focusSelector(false);app.fireInterval();assert.notEqual(app.viewMarkup(),before);assert.match(app.viewMarkup(),/<strong>1<\/strong><span>Aan de beurt/);
 });
 
+test('skipping due cards leaves the recommendation ready after midnight and reload',()=>{
+  const now=new Date(2026,11,9,23,59).getTime(),id='vocab-ねこ';
+  const app=createSrsFixture({now,savedState:{introducedVocabIds:[id],flashcardProgress:{cards:{
+    [`${id}::jp-nl`]:{dueAt:now,repetitions:1},[`${id}::nl-jp`]:{dueAt:now+86400000,repetitions:1}
+  }}}});
+  app.enableRender();app.startFlashcardSession(app.flashcardSelectedCards(),['jp-nl']);
+  app.flashcardSkip();
+  assert.match(app.viewMarkup(),/Je Recall-sessie staat klaar/);
+  const saved=app.savedProgress();
+  const reload=createSrsFixture({now:now+3600000,savedVersion:saved.version,savedState:saved.state,savedRanks:saved.ranks});
+  reload.enableRender();reload.state.flashcardSession=null;reload.renderFlashcardsScreen();
+  assert.match(reload.viewMarkup(),/Je Recall-sessie staat klaar/);
+  assert.doesNotMatch(reload.viewMarkup(),/Volgende geadviseerde sessie/);
+});
+
 test('Recall keeps a revealed card revealed after reload and exposes both routes',()=>{
   const app=createSrsFixture({savedState:{introducedVocabIds:['vocab-ねこ'],flashcardSession:{
     queue:[{cardId:'vocab-ねこ',direction:'jp-nl'}],position:0,status:'paused',optionsRevealed:true
@@ -605,7 +624,7 @@ test('Recall keeps a revealed card revealed after reload and exposes both routes
   const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
   assert.match(html,/\.flashcard-answer-options\.is-hidden \.flashcard-answer-choice\{filter:blur\(7px\)/);
   assert.match(html,/id="fcIndependent"[^>]+>Ik weet het/);
-  assert.match(html,/id="fcAssisted"[^>]+>Toon antwoorden/);
+  assert.match(html,/id="fcAssisted"[^>]+>Goede gok/);
   assert.equal(app.state.flashcardSession.answerRoute,'assisted');
   assert.match(html,/querySelector\('\.flashcard-avatar'\)\?\.remove\(\)/,'the prompt is not preceded by an extra avatar message');
   assert.match(html,/querySelector\('\.flashcard-face-sub'\)\?\.remove\(\)/,'Recall removes the redundant direction hint from the rendered card');

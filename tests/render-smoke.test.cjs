@@ -175,7 +175,7 @@ test('all level screens render through the imported content adapter',()=>{
     if(words.length>1)assert.ok(deck.every((question,index)=>index===0||question.word.id!==deck[index-1].word.id),`${lesson.id} avoids consecutive word repeats when possible`);
     if(words.length)assert.ok(deck.filter((question,index)=>index>0&&question.direction!==deck[index-1].direction).length>=1,`${lesson.id} interleaves the two directions`);
     for(const question of deck.filter(question=>!question.selfReveal)){
-      const earlier=content.vocabCatalog.filter(word=>!word.legacy&&(word.level<question.word.level||(word.level===question.word.level&&word.lessonIndex<=question.word.lessonIndex))&&(words.length===1||probe.state.introducedVocabIds.includes(word.id)));
+      const earlier=content.vocabCatalog.filter(word=>!word.legacy&&(word.level<question.word.level||(word.level===question.word.level&&word.lessonIndex<=question.word.lessonIndex))&&probe.state.introducedVocabIds.includes(word.id));
       const knownAnswers=new Set([...words,...earlier].map(word=>question.direction==='jp-nl'?word.meaning:word.jp));
       assert.ok(question.choices.every(choice=>knownAnswers.has(choice)),`${lesson.id} uses only current or previously introduced words as answer options: ${JSON.stringify(question.choices.filter(choice=>!knownAnswers.has(choice)))}`);
       assert.ok(question.choices.length<=4,`${lesson.id} keeps at most four distinct choices`);
@@ -422,7 +422,7 @@ test('lesson word practice mixes the exact word deck and safely advances answers
 
   const oneWord=probe.lessonNewWords(probe.langLessons.find(item=>item.id==='l4-8'));
   assert.equal(oneWord.length,1);
-  assert.ok(probe.wordCrashCourseDeck(oneWord).every(question=>!question.selfReveal&&question.choices.length>=2));
+  assert.ok(probe.wordCrashCourseDeck(oneWord).every(question=>question.selfReveal&&question.choices.length===0),'a fresh single-word group can reveal its own word without an unseen distractor');
   const twoWords=probe.lessonNewWords(probe.advancedCourses[9].lessons.find(item=>item.id==='l10-2'));
   const twoDeck=probe.wordCrashCourseDeck(twoWords);
   assert.equal(twoDeck.length,4);

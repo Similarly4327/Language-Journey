@@ -1,7 +1,9 @@
-/* LJ-JLPT-v3: canonical cumulative mastery from genuine due Recall reviews. */
+/* LJ-JLPT-v4: current mastery and historical milestones from due Recall. */
 (function(root){
   'use strict';
-  const contract=Object.freeze({schemaVersion:3,version:'LJ-JLPT-v3',scoreDenominator:60,independentGain:.20,assistedGain:.05,
+  // Multiples of three are exact hundredths. The extra precision preserves old thirds.
+  const threshold=300,bufferCap=330,independentUnits=60,assistedUnits=6,penaltyUnits=12;
+  const contract=Object.freeze({schemaVersion:4,version:'LJ-JLPT-v4',scoreDenominator:threshold,independentGain:.20,assistedGain:.02,
     anchors:{N5:{vocabulary:1000,kanji:100},N4:{vocabulary:2000,kanji:300},N3:{vocabulary:4000,kanji:650},N2:{vocabulary:7000,kanji:1000},N1:{vocabulary:11000,kanji:2000}},
     weights:{vocabulary:.7,kanji:.3}});
   const safeId=value=>typeof value==='string'&&value.length>0&&value.length<=200&&!['__proto__','prototype','constructor'].includes(value);
@@ -10,19 +12,22 @@
   const character=value=>typeof value==='string'&&[...value].length===1&&/\p{Script=Han}/u.test(value);
   const time=value=>Number.isFinite(value)&&value>0;
   const clone=value=>JSON.parse(JSON.stringify(value));
-  const clamp=value=>Math.min(60,Math.max(0,Math.round(Number(value)||0)));
+  const clamp=value=>Math.min(bufferCap,Math.max(0,Math.round(Number(value)||0)));
   const alias=(id,aliases)=>aliases instanceof Map?(aliases.get(id)||id):(aliases?.[id]||id);
-  function fraction(row){return row?.everMastered===true?1:clamp(row?.scoreUnits??(Number(row?.creditUnits||0)*12))/60}
-  function empty(){return{version:3,scale:contract.version,attemptSequence:0,lexemes:{},kanji:{},attempts:{},migration:{from:'no-inferred-milestones',legacyEvidencePreserved:true,introductionCreditExcluded:true}}}
-  function supported(store){return store?.version===3&&store.scale===contract.version}
+  function fraction(row){return clamp(row?.scoreUnits)/threshold}
+  function empty(){return{version:4,scale:contract.version,attemptSequence:0,lexemes:{},kanji:{},attempts:{},migration:{from:'no-inferred-milestones',legacyEvidencePreserved:true,introductionCreditExcluded:true}}}
+  function supported(store){return store?.version===4&&store.scale===contract.version}
   function mergeRows(first,second){
     if(!first||!second)return first||second;
     const best=fraction(first)>=fraction(second)?first:second;
-    return {...best,creditedDays:[...new Set([...(first.creditedDays||[]),...(second.creditedDays||[])])],
+    const dates=[first.masteredAt,second.masteredAt].filter(time);
+    return {...best,everMastered:!!(first.everMastered||second.everMastered),bufferInitialised:!!(first.bufferInitialised||second.bufferInitialised),
+      masteredAt:dates.length?Math.min(...dates):null,
+      creditedDays:[...new Set([...(first.creditedDays||[]),...(second.creditedDays||[])])],
       creditedCycles:[...new Set([...(first.creditedCycles||[]),...(second.creditedCycles||[])])]};
   }
   function normalize(saved,{legacyPracticeScores,wordAliases=new Map()}={}){
-    if(saved?.version>3)return clone(saved);
+    if(saved?.version>4)return clone(saved);
     const out=empty();
     if(saved&&typeof saved==='object'){
       out.attemptSequence=Math.max(0,Math.floor(Number(saved.attemptSequence)||0));
@@ -31,23 +36,30 @@
         const id=kind==='lexemes'?alias(rawId,wordAliases):rawId;
         if(!valid(id))continue;
         const row=clone(old),streak=Math.max(0,Number(row.streak)||0);
-        row.scoreUnits=clamp(row.everMastered?60:saved.version===3?row.scoreUnits:saved.version===2?Math.max(streak,Number(row.creditUnits)||0)*12:Math.max(streak,Number(row.creditUnits)||0)*20);
-        row.everMastered=row.scoreUnits===60;
+        const oldUnits=Math.max(streak,Number(row.creditUnits)||0);
+        const amount=saved.version===4?row.scoreUnits:saved.version===3?Number(row.scoreUnits)*5:saved.version===2?oldUnits*60:oldUnits*100;
+        const wasMastered=row.everMastered===true||amount>=threshold;
+        row.scoreUnits=clamp(saved.version!==4&&wasMastered?bufferCap:amount);
+        row.everMastered=wasMastered;
+        row.bufferInitialised=row.bufferInitialised===true||wasMastered;
+        if(saved.version===3&&Number.isInteger(row.protectedLegacyUnits))row.protectedLegacyUnits*=5;
         row.masteredAt=time(row.masteredAt)?row.masteredAt:null;
         row.creditedDays=Array.isArray(row.creditedDays)?[...new Set(row.creditedDays.filter(day=>typeof day==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(day)))]:[];
         row.creditedCycles=Array.isArray(row.creditedCycles)?[...new Set(row.creditedCycles.filter(safeId))]:[];
         out[kind][id]=mergeRows(out[kind][id],row);
       }
       for(const [id,event] of Object.entries(saved.attempts||{}))if(safeId(id)&&event&&typeof event==='object')out.attempts[id]=clone(event);
-      out.migration={...(saved.migration&&typeof saved.migration==='object'?clone(saved.migration):{}),from:saved.version===3?(saved.migration?.from||contract.version):`LJ-JLPT-v${saved.version||'legacy'}`,legacyEvidencePreserved:true,introductionCreditExcluded:true};
+      out.migration={...(saved.migration&&typeof saved.migration==='object'?clone(saved.migration):{}),from:saved.version===4?(saved.migration?.from||contract.version):`LJ-JLPT-v${saved.version||'legacy'}`,legacyEvidencePreserved:true,introductionCreditExcluded:true};
     }
     // Only explicit persisted historical peaks are protected; no attempts or timestamps are invented.
-    if(legacyPracticeScores?.version===1)for(const [source,kind,valid] of [['words','lexemes',id=>wordId(id)||personalWordId(id)],['kanji','kanji',character]])for(const [rawId,old] of Object.entries(legacyPracticeScores[source]||{})){
+    if((!saved||saved.version<3)&&legacyPracticeScores?.version===1)for(const [source,kind,valid] of [['words','lexemes',id=>wordId(id)||personalWordId(id)],['kanji','kanji',character]])for(const [rawId,old] of Object.entries(legacyPracticeScores[source]||{})){
       const id=kind==='lexemes'?alias(rawId,wordAliases):rawId;
       if(!valid(id)||!old||!Number.isInteger(old.peakUnits)||old.peakUnits<0||old.peakUnits>3)continue;
       const row=out[kind][id]||(out[kind][id]={streak:0,masteredAt:null,creditedDays:[],creditedCycles:[]});
-      row.scoreUnits=Math.max(row.scoreUnits||0,old.peakUnits*20);row.everMastered=row.scoreUnits===60;
-      row.protectedLegacyUnits=Math.max(row.protectedLegacyUnits||0,old.peakUnits*20);
+      row.scoreUnits=Math.max(row.scoreUnits||0,old.peakUnits===3?bufferCap:old.peakUnits*100);
+      row.everMastered=row.everMastered===true||row.scoreUnits>=threshold;
+      row.bufferInitialised=row.everMastered;
+      row.protectedLegacyUnits=Math.max(row.protectedLegacyUnits||0,old.peakUnits*100);
     }
     return out;
   }
@@ -57,17 +69,22 @@
     return `review:${store.attemptSequence}:${Date.now().toString(36)}:${Math.random().toString(36).slice(2,12)}`;
   }
   function advance(rows,id,event){
-    const row=rows[id]||(rows[id]={streak:0,scoreUnits:0,everMastered:false,masteredAt:null,lastEventId:null,creditedDays:[],creditedCycles:[]});
+    const row=rows[id]||(rows[id]={streak:0,scoreUnits:0,everMastered:false,bufferInitialised:false,masteredAt:null,lastEventId:null,creditedDays:[],creditedCycles:[]});
     row.creditedDays=row.creditedDays||[];row.creditedCycles=row.creditedCycles||[];
     row.streak=event.correct?Math.min(5,(row.streak||0)+1):0;
     row.lastEventId=event.attemptId;
-    if(!event.correct||row.creditedDays.includes(event.localDay)||row.creditedCycles.includes(event.dueCycleId))return 0;
-    const before=Math.round(fraction(row)*60);
-    if(before===60)return 0;
-    row.scoreUnits=Math.min(60,before+(event.assisted===true?3:12));
+    if(row.creditedDays.includes(event.localDay)||row.creditedCycles.includes(event.dueCycleId))return 0;
     row.creditedDays.push(event.localDay);row.creditedCycles.push(event.dueCycleId);
-    if(row.scoreUnits===60&&!row.everMastered){row.everMastered=true;row.masteredAt=event.at}
-    return row.scoreUnits-before;
+    const before=clamp(row.scoreUnits);
+    const delta=event.correct?(event.assisted===true?assistedUnits:independentUnits):row.everMastered?-penaltyUnits:0;
+    row.scoreUnits=clamp(before+delta);
+    const reviewUnits=row.scoreUnits-before;
+    if(row.scoreUnits>=threshold&&!row.everMastered){
+      row.everMastered=true;row.masteredAt=event.at;
+      if(!row.bufferInitialised)row.scoreUnits=bufferCap;
+      row.bufferInitialised=true;
+    }
+    return reviewUnits;
   }
   function record(store,event,content,{personalWordIds=[],wordAliases=new Map()}={}){
     if(!supported(store)||!event||!safeId(event.attemptId)||Object.hasOwn(store.attempts,event.attemptId)||!safeId(event.sourceId)||!time(event.at)||
@@ -105,15 +122,15 @@
     const wordRows=new Map(),kanjiRows=new Map(available?Object.entries(store.kanji):[]);
     if(available)for(const [id,row] of Object.entries(store.lexemes)){
       const key=alias(id,wordAliases),previous=wordRows.get(key);
-      if(!previous||(!previous.everMastered&&(row.everMastered||fraction(row)>fraction(previous))))wordRows.set(key,row);
+      if(!previous||fraction(row)>fraction(previous))wordRows.set(key,row);
     }
     const aggregate=rows=>{
       let units=0,partial=0,partialUnits=0;const mastered=[];
-      for(const [id,row] of rows){const credit=Math.round(fraction(row)*60);units+=credit;
-        if(credit===60)mastered.push(id);
-        else if(credit>0&&credit<60){partial++;partialUnits+=credit}
+      for(const [id,row] of rows){const credit=Math.min(threshold,clamp(row.scoreUnits));units+=credit;
+        if(credit===threshold)mastered.push(id);
+        else if(credit>0){partial++;partialUnits+=credit}
       }
-      return{equivalent:units/60,full:mastered.length,partial,partialEquivalent:partialUnits/60,mastered};
+      return{equivalent:units/threshold,full:mastered.length,partial,partialEquivalent:partialUnits/threshold,mastered};
     };
     const wordProgress=aggregate(wordRows),kanjiProgress=aggregate(kanjiRows),words=wordProgress.equivalent,kanji=kanjiProgress.equivalent;
     return{version:contract.version,available,words,kanji,wordIds:wordProgress.mastered,characters:kanjiProgress.mastered,wordProgress,kanjiProgress,tiers:Object.entries(contract.anchors).map(([level,anchors])=>({level,anchors,words,kanji,masteryPercent:percentage(words,kanji,anchors)})),migration:available?store.migration:null};

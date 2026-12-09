@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const {createCrashCourseProbe}=require('./app-probe.cjs');
 
 test('thematic exam tile gates a separate choice and refresh preserves all learning state',()=>{
-  for(let level=12;level<=15;level++){
+  for(let level=12;level<=14;level++){
     const p=createCrashCourseProbe(),course=p.thematicCourses[level-1],box=p.element('thematicRefreshTest');
     p.state.level=level-1;
     p.renderThematicList(box,course);
@@ -13,12 +13,12 @@ test('thematic exam tile gates a separate choice and refresh preserves all learn
     p.renderThematicList(box,course);
     p.element('thematicExam').onclick();
     assert.match(box.innerHTML,/Start leveltoets/);
-    assert.match(box.innerHTML,/Woorden opfrissen/);
+    assert.match(box.innerHTML,/Nieuwe woorden opfrissen/);
     const before=JSON.stringify({state:p.state,ranks:p.rankState,vocab:p.vocabMastery,items:p.itemMastery});
     p.element('levelWordsRefresh').onclick();
     const run=p.activeWordCrashCourse;
     assert.equal(run.refresh,true);
-    const expected=new Set(course.lessons.flatMap(l=>l.wordIds||[]));
+    const expected=new Set(course.lessons.filter(l=>!l.integrationExam).flatMap(l=>l.didactics?.newWordIds||[]));
     assert.equal(run.words.length,expected.size);
     assert.equal(run.deck.length,expected.size*2);
     assert.deepEqual(new Set(run.deck.map(q=>q.direction)),new Set(['jp-nl','nl-jp']));
@@ -48,18 +48,57 @@ test('Level 11 integration exam keeps its gate and offers the same optional retu
   assert.equal(p.activeWordCrashCourse.deck.length,80);
   p.navigateBack();
   assert.match(box.innerHTML,/Begin het examen/);
-  assert.match(box.innerHTML,/Woorden opfrissen/);
+  assert.match(box.innerHTML,/Nieuwe woorden opfrissen/);
+});
+
+test('Level 13 uses its 24 lesson introductions, excluding older context words',()=>{
+  const p=createCrashCourseProbe(),course=p.thematicCourses[12],box=p.element('level13Refresh');
+  p.state.level=12;
+  for(const lesson of course.lessons)p.state.thematicCompleted[lesson.id]={A:true,B:true};
+  p.renderThematicList(box,course);p.element('thematicExam').onclick();
+  assert.match(box.innerHTML,/24 nieuwe woorden · 48 snelle vragen/);
+  p.element('levelWordsRefresh').onclick();
+  const ids=new Set(p.activeWordCrashCourse.words.map(word=>word.id));
+  assert.equal(ids.size,24);
+  for(const id of ['vocab-でんしゃ','vocab-バス','vocab-ホテル','vocab-ひだり'])assert.equal(ids.has(id),false);
+  for(const id of ['vocab-きっぷ','vocab-いきさき','vocab-ばんせん'])assert.equal(ids.has(id),true);
+});
+
+test('Level 15 uses the annotated first introductions in its lessons',()=>{
+  const p=createCrashCourseProbe(),course=p.thematicCourses[14],box=p.element('level15Refresh');
+  p.state.level=14;
+  for(const lesson of course.lessons)p.state.thematicCompleted[lesson.id]={A:true,B:true};
+  p.renderThematicList(box,course);p.element('thematicExam').onclick();
+  assert.match(box.innerHTML,/30 nieuwe woorden · 60 snelle vragen/);
+});
+
+test('a single-word microblock does not expose later groups as answer options',()=>{
+  for(const seed of [1,2,3,7,17]){
+    const p=createCrashCourseProbe({seed}),lesson=p.thematicCourses[12].lessons[0];
+    const first=lesson.didactics.microblocks[0].wordIds, future=lesson.didactics.microblocks.slice(1).flatMap(block=>block.wordIds);
+    assert.deepEqual(first,['vocab-つきます']);
+    // Retrieve the exact canonical word from the lesson's own refresher.
+    const box=p.element('groupProbe');p.state.level=12;
+    for(const l of p.thematicCourses[12].lessons)p.state.thematicCompleted[l.id]={A:true,B:true};
+    p.renderThematicList(box,p.thematicCourses[12]);p.element('thematicExam').onclick();p.element('levelWordsRefresh').onclick();
+    const words=p.activeWordCrashCourse.words,word=words.find(item=>item.id===first[0]);
+    p.state.introducedVocabIds=[word.id];
+    for(const q of p.wordCrashCourseDeck([word])){
+      const later=words.filter(item=>future.includes(item.id)).flatMap(item=>[item.jp,item.meaning]);
+      assert.equal(q.choices.some(choice=>later.includes(choice)),false);
+    }
+  }
 });
 
 test('refresh never substitutes untaught kanji for the available kana reading',()=>{
-  const p=createCrashCourseProbe({savedState:{introducedVocabIds:['vocab-ひと']}}),course=p.thematicCourses[11],box=p.element('level12KanjiRefresh');
+  const p=createCrashCourseProbe({savedState:{introducedVocabIds:['vocab-country-japan']}}),course=p.thematicCourses[11],box=p.element('level12KanjiRefresh');
   p.state.level=11;
   for(const lesson of course.lessons)p.state.thematicCompleted[lesson.id]={A:true,B:true};
   p.renderThematicList(box,course);p.element('thematicExam').onclick();p.element('levelWordsRefresh').onclick();
-  assert.equal(p.activeWordCrashCourse.words.find(word=>word.id==='vocab-ひと').jp,'ひと');
+  assert.equal(p.activeWordCrashCourse.words.find(word=>word.id==='vocab-country-japan').jp,'にほん');
   p.navigateBack();
-  p.state.kanjiExposureIds.push('vocab-ひと');
+  p.state.kanjiExposureIds.push('vocab-country-japan');
   p.element('levelWordsRefresh').onclick();
-  assert.equal(p.activeWordCrashCourse.words.find(word=>word.id==='vocab-ひと').jp,'人');
-  assert.equal(p.activeWordCrashCourse.words.find(word=>word.id==='vocab-でんしゃ').jp,'でんしゃ');
+  const word=p.activeWordCrashCourse.words.find(word=>word.id==='vocab-country-japan');
+  assert.equal(word.jp,'にほん'); // Exposure alone cannot introduce an unannotated spelling.
 });

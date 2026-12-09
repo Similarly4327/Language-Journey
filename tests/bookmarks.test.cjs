@@ -30,10 +30,10 @@ test('thematic source bookmarks retain the displayed board and its supplied Dutc
   const html=fs.readFileSync('index.html','utf8');
   const source=html.slice(html.indexOf('function bookmarkKey('),html.indexOf('function bookmarkTextHtml('));
   const state={thematic:{step:'questions'},bookmarks:[]};let control;
-  const document={createElement:()=>({setAttribute(key,value){this[key]=value}})};
+  const document={createElement:()=>({children:[],appendChild(child){this.children.push(child)},setAttribute(key,value){this[key]=value}})};
   const env={state,document,scheduleSave:()=>{},courseLevelLabel:n=>`Level ${n}`,thematicLessonTitle:l=>l.title};
   vm.runInNewContext(source+';globalThis.bind=bindThematicBookmark',env);
-  const host={querySelector:()=>({prepend:button=>{control=button}})},q={id:'board-1',prompt:'Welk perron?',choices:['3','5'],answer:'3'},reading={id:'reading-board',text:'ホテルいき\nばん：3',translation:'Richting hotel. Perron 3.'};
+  const speaker={id:'speaker'},host={querySelector:()=>({querySelector:()=>speaker,prepend:actions=>{assert.equal(actions.className,'question-actions');assert.equal(actions.children[0],speaker);control=actions.children[1]}})},q={id:'board-1',prompt:'Welk perron?',choices:['3','5'],answer:'3'},reading={id:'reading-board',text:'ホテルいき\nばん：3',translation:'Richting hotel. Perron 3.'};
   env.bind(host,q,{level:13,id:'l13-1',title:'Vertrek'},{part:'B',grammarHint:'Lees het nummer.'},reading);
   control.onclick();q.choices[0]='9';reading.text='changed';
   const saved=state.bookmarks[0];assert.equal(saved.context,'ホテルいき\nばん：3');assert.deepEqual(Array.from(saved.choices),['3','5']);assert.equal(saved.translation,'Richting hotel. Perron 3.');assert.equal(saved.grammar,'Lees het nummer.');

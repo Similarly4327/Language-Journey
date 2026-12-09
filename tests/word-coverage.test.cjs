@@ -83,7 +83,7 @@ test('four words, small sets and duplicate/shared IDs do not change mandatory tu
       const deck=p.wordCrashCourseDeck(set);p.assertWordCoverage(set,deck);
       assert.equal(deck.length,new Set(set.map(w=>w.id)).size*2);
       if(new Set(set.map(w=>w.id)).size>1)assert.ok(deck.every((q,i)=>!i||q.word.id!==deck[i-1].word.id));
-      assert.ok(deck.every(q=>!q.context&&!q.instruction&&!q.prompt&&q.choices.length>=2));
+      assert.ok(deck.every(q=>!q.context&&!q.instruction&&!q.prompt&&(q.choices.length>=2||q.selfReveal)));
     }
     orders.add(p.wordCrashCourseDeck(words).map(q=>q.key).join(','));
     const course=p.advancedCourses[5],single=p.buildWordCoveredExam([l],()=>p.advancedQuestionPool(course,l,3).current,10,'test'),shared=p.buildWordCoveredExam([l,l],()=>p.advancedQuestionPool(course,l,3).current,10,'shared');
