@@ -24,6 +24,7 @@
       const knowledge=state.passportKnowledge;
       if(knowledge.version!==1)fail('incompatible');
       if(!Array.isArray(knowledge.entries))fail('corrupt');
+      if(knowledge.kanji!==undefined&&(!Array.isArray(knowledge.kanji)||knowledge.kanji.some(char=>typeof char!=='string'||!/^\p{Script=Han}$/u.test(char))))fail('corrupt');
       const ids=new Set();
       for(const item of knowledge.entries){
         if(!object(item)||typeof item.id!=='string'||!/^(?:vocab-[^:]+|passport-[1-9]\d*)$/.test(item.id)||ids.has(item.id))fail('corrupt');

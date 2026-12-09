@@ -1788,7 +1788,7 @@ body[data-scene="journey"][data-view="main"] #mainView{
 .reading-support{display:inline-block;position:relative;vertical-align:baseline}.reading-support>summary{cursor:pointer;list-style:none;border-bottom:1px dotted currentColor}.reading-support>summary::-webkit-details-marker{display:none}.reading-support>span{display:block;font-size:.72em;line-height:1.25;text-align:center;color:var(--muted)}
 .answer-option-row:has(>.reading-support){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}.answer-option-row:has(>.reading-support):has(>.audio-speaker){grid-template-columns:minmax(0,1fr) auto 44px}.answer-option-row>.reading-support>summary{min-width:44px;min-height:44px;padding:10px 6px;box-sizing:border-box;text-align:center}
 </style>
-<link rel="stylesheet" href="./scenes.css?v=recall-recovery-58130acd00e7c8ff">
+<link rel="stylesheet" href="./scenes.css?v=recall-recovery-9bc57589d9d90d81">
 </head>
 <body data-scene="journey" data-view="main">
 <div id="app" class="app stack">
@@ -1815,6 +1815,7 @@ body[data-scene="journey"][data-view="main"] #mainView{
 <section id="progressConflict" class="card hidden">
   <p id="progressConflictMessage" role="status">Je voortgang is gewijzigd in een ander tabblad. Opslaan is in dit tabblad gepauzeerd.</p>
   <button id="reloadSavedProgress" class="btn primary" type="button">Laad opgeslagen voortgang</button>
+  <button id="downloadPendingProgress" class="btn hidden" type="button">Download niet-opgeslagen voortgang</button>
 </section>
 <main id="mainView" class="stack"></main>
 <section id="flashcardView" class="stack hidden"></section>
@@ -1859,39 +1860,39 @@ body[data-scene="journey"][data-view="main"] #mainView{
     <g class="flight-plane" fill="#bf4949"><path d="m0 0 33-7-12 11 3 11-8 2-8-11-14 4-5-5 17-9Z"/></g>
   </svg><strong>Op weg naar Japan</strong></div>
 </div>
-<script src="./locales/nl.js?v=recall-recovery-58130acd00e7c8ff"></script>
-<script src="./locales/en.js?v=recall-recovery-58130acd00e7c8ff"></script>
-<script src="./locales/de.js?v=recall-recovery-58130acd00e7c8ff"></script>
-<script src="./locales/legacy-translations.js?v=recall-recovery-58130acd00e7c8ff"></script>
-<script src="./locales/i18n.js?v=recall-recovery-58130acd00e7c8ff"></script>
-<script src="./locales/legacy-ui.js?v=recall-recovery-58130acd00e7c8ff"></script>
-<script src="./platform.js?v=recall-recovery-58130acd00e7c8ff"></script>
-<script src="./navigation.js?v=recall-recovery-58130acd00e7c8ff"></script>
-<script src="./scenes.js?v=recall-recovery-58130acd00e7c8ff"></script>
-<script src="./language-journey-content/audio-course-readings.js?v=recall-recovery-58130acd00e7c8ff"></script>
-<script src="./language-journey-content/audio-foundation.js?v=recall-recovery-58130acd00e7c8ff"></script>
-<script src="./assets/audio/ja/manifest.js?v=recall-recovery-58130acd00e7c8ff"></script>
-<script src="./audio/frequency-bank.js?v=recall-recovery-58130acd00e7c8ff"></script>
-<script src="./audio/playback.js?v=recall-recovery-58130acd00e7c8ff"></script>
-<script src="./language-journey-content/thematic-didactics.js?v=recall-recovery-58130acd00e7c8ff"></script>
-<script src="./language-journey-content/level11-integration.js?v=recall-recovery-58130acd00e7c8ff"></script>
-<script src="./language-journey-content/level9-exam.js?v=recall-recovery-58130acd00e7c8ff"></script>
-<script src="./language-journey-content/grammar-reference.js?v=recall-recovery-58130acd00e7c8ff"></script>
-<script src="./language-journey-content/storytime.js?v=recall-recovery-58130acd00e7c8ff"></script>
-<script src="./language-journey-content/music.js?v=recall-recovery-58130acd00e7c8ff"></script>
-<script src="./language-journey-content/social-intro.js?v=recall-recovery-58130acd00e7c8ff"></script>
-<script src="./language-journey-content/travel.js?v=recall-recovery-58130acd00e7c8ff"></script>
-<script src="./language-journey-content/content.js?v=recall-recovery-58130acd00e7c8ff"></script>
-<script src="./language-journey-content/lexemes.js?v=recall-recovery-58130acd00e7c8ff"></script>
-<script src="./language-journey-content/level-contract.js?v=recall-recovery-58130acd00e7c8ff"></script>
-<script src="./language-journey-content/jlpt-benchmark.js?v=recall-recovery-58130acd00e7c8ff"></script>
-<script src="./language-journey-content/jlpt-guideline.js?v=recall-recovery-58130acd00e7c8ff"></script>
-<script src="./language-journey-content/internal-guideline.js?v=recall-recovery-58130acd00e7c8ff"></script>
-<script src="./language-journey-content/jlpt-milestones.js?v=recall-recovery-58130acd00e7c8ff"></script>
-<script src="./passport-backup.js?v=recall-recovery-58130acd00e7c8ff"></script>
-<script src="./lesson-info.js?v=recall-recovery-58130acd00e7c8ff"></script>
-<script src="./assets/vendor/papaparse.min.js?v=recall-recovery-58130acd00e7c8ff"></script>
-<script src="./passport-csv.js?v=recall-recovery-58130acd00e7c8ff"></script>
+<script src="./locales/nl.js?v=recall-recovery-9bc57589d9d90d81"></script>
+<script src="./locales/en.js?v=recall-recovery-9bc57589d9d90d81"></script>
+<script src="./locales/de.js?v=recall-recovery-9bc57589d9d90d81"></script>
+<script src="./locales/legacy-translations.js?v=recall-recovery-9bc57589d9d90d81"></script>
+<script src="./locales/i18n.js?v=recall-recovery-9bc57589d9d90d81"></script>
+<script src="./locales/legacy-ui.js?v=recall-recovery-9bc57589d9d90d81"></script>
+<script src="./platform.js?v=recall-recovery-9bc57589d9d90d81"></script>
+<script src="./navigation.js?v=recall-recovery-9bc57589d9d90d81"></script>
+<script src="./scenes.js?v=recall-recovery-9bc57589d9d90d81"></script>
+<script src="./language-journey-content/audio-course-readings.js?v=recall-recovery-9bc57589d9d90d81"></script>
+<script src="./language-journey-content/audio-foundation.js?v=recall-recovery-9bc57589d9d90d81"></script>
+<script src="./assets/audio/ja/manifest.js?v=recall-recovery-9bc57589d9d90d81"></script>
+<script src="./audio/frequency-bank.js?v=recall-recovery-9bc57589d9d90d81"></script>
+<script src="./audio/playback.js?v=recall-recovery-9bc57589d9d90d81"></script>
+<script src="./language-journey-content/thematic-didactics.js?v=recall-recovery-9bc57589d9d90d81"></script>
+<script src="./language-journey-content/level11-integration.js?v=recall-recovery-9bc57589d9d90d81"></script>
+<script src="./language-journey-content/level9-exam.js?v=recall-recovery-9bc57589d9d90d81"></script>
+<script src="./language-journey-content/grammar-reference.js?v=recall-recovery-9bc57589d9d90d81"></script>
+<script src="./language-journey-content/storytime.js?v=recall-recovery-9bc57589d9d90d81"></script>
+<script src="./language-journey-content/music.js?v=recall-recovery-9bc57589d9d90d81"></script>
+<script src="./language-journey-content/social-intro.js?v=recall-recovery-9bc57589d9d90d81"></script>
+<script src="./language-journey-content/travel.js?v=recall-recovery-9bc57589d9d90d81"></script>
+<script src="./language-journey-content/content.js?v=recall-recovery-9bc57589d9d90d81"></script>
+<script src="./language-journey-content/lexemes.js?v=recall-recovery-9bc57589d9d90d81"></script>
+<script src="./language-journey-content/level-contract.js?v=recall-recovery-9bc57589d9d90d81"></script>
+<script src="./language-journey-content/jlpt-benchmark.js?v=recall-recovery-9bc57589d9d90d81"></script>
+<script src="./language-journey-content/jlpt-guideline.js?v=recall-recovery-9bc57589d9d90d81"></script>
+<script src="./language-journey-content/internal-guideline.js?v=recall-recovery-9bc57589d9d90d81"></script>
+<script src="./language-journey-content/jlpt-milestones.js?v=recall-recovery-9bc57589d9d90d81"></script>
+<script src="./passport-backup.js?v=recall-recovery-9bc57589d9d90d81"></script>
+<script src="./lesson-info.js?v=recall-recovery-9bc57589d9d90d81"></script>
+<script src="./assets/vendor/papaparse.min.js?v=recall-recovery-9bc57589d9d90d81"></script>
+<script src="./passport-csv.js?v=recall-recovery-9bc57589d9d90d81"></script>
 <script>
 (() => {
 const platform=window.LanguageJourneyPlatform,preferences=platform.preferences(),i18n=window.LanguageJourneyI18n,scenes=window.LanguageJourneyScenes,navigation=window.LanguageJourneyNavigation;
@@ -3210,7 +3211,7 @@ function playCorrectAnswerSound(){if(!state.correctSoundEnabled||!state.audioEna
 
 const STORAGE_KEY=platform.progressKey(state.courseId);
 const STORAGE_VERSION=9;
-state.passportKnowledge={version:1,entries:[],lastBackupAt:null};
+state.passportKnowledge={version:1,entries:[],kanji:[],lastBackupAt:null};
 
 function normalizePassportKnowledge(value){
   const entries=[],seen=new Set();
@@ -3222,11 +3223,16 @@ function normalizePassportKnowledge(value){
     seen.add(record.id);entries.push({id:record.id,kind:'VOCABULARY',lemma:record.lemma,reading:record.reading,meaning:record.meaning,romaji:field(record.romaji,2000),wordType:field(record.wordType,2000),
       explanation:field(record.explanation),note:field(record.note),source:'Passport Import',officialId:typeof record.officialId==='string'&&Object.hasOwn(vocabById,record.officialId)?record.officialId:null,parentId:/^passport-[1-9]\d*$/.test(record.parentId||'')?record.parentId:null,newSense:record.newSense===true,contextOnly:record.contextOnly===true,acquiredAt:field(record.acquiredAt,40),contexts});
   }
-  return{version:1,entries,lastBackupAt:typeof value?.lastBackupAt==='string'&&Number.isFinite(Date.parse(value.lastBackupAt))?value.lastBackupAt:null};
+  const kanji=Array.isArray(value?.kanji)?[...new Set(value.kanji.filter(character=>typeof character==='string'&&/^\p{Script=Han}$/u.test(character)))]:[];
+  return{version:1,entries,kanji,lastBackupAt:typeof value?.lastBackupAt==='string'&&Number.isFinite(Date.parse(value.lastBackupAt))?value.lastBackupAt:null};
 }
 const passportComparable=value=>String(value||'').normalize('NFC').trim().toLocaleLowerCase('nl');
+const passportWordVariants={'vocab-ただしい':{aliases:['正しい'],meanings:['correct']},'vocab-まちがい':{aliases:['間違い'],meanings:['vergissing']}};
 function passportOfficialMatch(record){
-  const matches=vocabCatalog.filter(word=>!word.legacy&&[word.jp,word.kana,word.kanji].includes(record.lemma)&&word.kana===record.reading&&[word.meaning,...(word.meanings||[])].some(meaning=>passportComparable(meaning)===passportComparable(record.meaning)));
+  const lemma=passportComparable(record.lemma),reading=passportComparable(record.reading),sense=passportComparable(record.meaning);
+  const matches=vocabCatalog.filter(word=>!word.legacy&&passportComparable(word.kana)===reading&&
+    [word.jp,word.kana,word.kanji,...(word.aliases||[]),...(passportWordVariants[word.id]?.aliases||[])].some(form=>passportComparable(form)===lemma)&&
+    [word.meaning,...(word.meanings||[]),...(passportWordVariants[word.id]?.meanings||[])].some(meaning=>passportComparable(meaning)===sense));
   return matches.length===1?matches[0]:null;
 }
 function passportWordKey(card){
@@ -3281,10 +3287,16 @@ let lastSavedAt=null;
 let saveTimer=null;
 let loadedProgressRaw=null;
 let savedProgressData=null;
+let hydratedProgressData=null;
 let progressConflict=false;
 let progressResetting=false;
 let recoveredProgressCheckpoint=false;
 const progressCheckpointKey=`${STORAGE_KEY}:pending-tab-save`;
+const progressRecoveryPrefix=`${progressCheckpointKey}:`;
+const progressRecoveryKey=progressRecoveryPrefix+(globalThis.crypto?.randomUUID?.()||studyId('tab'));
+const recoveredProgressKeys=new Set();
+let ownsSessionCheckpoint=false;
+let pendingProgressRecovery=[];
 
 function detectLayout(){
   const w=Math.max(document.documentElement.clientWidth||0,window.innerWidth||0);
@@ -3300,10 +3312,14 @@ function updateStorageUI(){
   const info=$('storageInfo');
   const layout=detectLayout();
   const conflictMessage=t('progress.storageConflict');
-  $('progressConflict')?.classList.toggle('hidden',!progressConflict);
-  if(progressConflict){
-    $('progressConflictMessage').textContent=conflictMessage;
+  const canRecover=pendingProgressRecovery.length>0;
+  $('progressConflict')?.classList.toggle('hidden',!progressConflict&&!canRecover);
+  $('downloadPendingProgress')?.classList.toggle('hidden',!canRecover);
+  $('reloadSavedProgress')?.classList.toggle('hidden',!progressConflict);
+  if(progressConflict||canRecover){
+    $('progressConflictMessage').textContent=progressConflict?conflictMessage:t('progress.pendingRecovery');
     $('reloadSavedProgress').textContent=t('progress.reloadSaved');
+    $('downloadPendingProgress').textContent=t('progress.downloadPending');
   }
   if(badge){
     badge.classList.toggle('off',!storageOk||progressConflict);
@@ -3445,17 +3461,24 @@ function progressIsCurrent(){
   return false;
 }
 function clearProgressCheckpoint(){
-  try{if(typeof sessionStorage!=='undefined')sessionStorage.removeItem(progressCheckpointKey)}catch{}
+  try{
+    if(pendingProgressRecovery.some(entry=>entry.key===progressRecoveryKey))localStorage.removeItem(progressRecoveryKey);
+    for(const key of recoveredProgressKeys)localStorage.removeItem(key);
+    recoveredProgressKeys.clear();
+    if(ownsSessionCheckpoint){sessionStorage.removeItem(progressCheckpointKey);ownsSessionCheckpoint=false}
+  }catch{}
+  pendingProgressRecovery=pendingProgressRecovery.filter(entry=>!entry.committing);
 }
 function writeProgressSnapshot(snapshot){
   const data=JSON.stringify(snapshot);
   if(data===savedProgressData)return;
   const savedAt=new Date().toISOString(),raw=JSON.stringify({...snapshot,savedAt});
   localStorage.setItem(STORAGE_KEY,raw);
-  loadedProgressRaw=raw;savedProgressData=data;lastSavedAt=savedAt;
+  loadedProgressRaw=raw;savedProgressData=data;hydratedProgressData=data;lastSavedAt=savedAt;
 }
-function saveProgress(){
-  if(!storageOk||progressConflict||progressResetting)return false;
+function saveProgress({checkpoint=false}={}){
+  if(checkpoint)checkpointProgressForReload();
+  if(!storageOk||progressConflict||progressResetting){if(checkpoint)updateStorageUI();return false}
   return withProgressLock(()=>{
     if(!storageOk||progressResetting||!progressIsCurrent())return false;
     writeProgressSnapshot(progressSnapshot());
@@ -3468,17 +3491,22 @@ function saveProgress(){
 function savePassportKnowledge(value,base=state.passportKnowledge,measurement=null){
   return withProgressLock(()=>{
     if(!storageOk||progressResetting||state.passportKnowledge!==base||!progressIsCurrent())return false;
-    const before=measurement==='import'?treatedVocabularyEntries().size:0;
+    const importing=measurement==='import';
+    if(importing&&JSON.stringify(value)===JSON.stringify(base))return true;
+    const before=importing?knowledgeSnapshot():null;
     const events=state.studyTracker.events;
     try{
+      if(importing)localStorage.setItem(`${STORAGE_KEY}:passport-before-import`,JSON.stringify(progressSnapshot()));
       state.passportKnowledge=value;rebuildPassportKnowledge();
       if(measurement){
-        const snapshot=knowledgeSnapshot(),added=snapshot.vocab-before;
+        const snapshot=knowledgeSnapshot(),added=importing?snapshot.vocab-before.vocab:0;
+        const kanjiAdded=importing?snapshot.kanjiEncountered-before.kanjiEncountered:0;
         const latest=measurement==='reconcile'?progressSummaryPoints('words').at(-1):null;
         const needsRepair=measurement==='reconcile'&&(!latest||latest.value<snapshot.vocab)&&!events.some(isPassportMeasurement);
         if(measurement==='reconcile'&&!needsRepair)return false;
-        if(measurement==='import'?added>0:needsRepair){
-          const title=measurement==='import'?t(added===1?'passport.activityOne':'passport.activityMany',{count:added}):t('passport.activityReconciled');
+        if(importing?(added>0||kanjiAdded>0):needsRepair){
+          const wordsTitle=added>0?t(added===1?'passport.activityOne':'passport.activityMany',{count:added}):'Language Passport';
+          const title=importing?wordsTitle+(kanjiAdded>0?`${added>0?' · ':' — '}${t('passport.activityKanji',{count:kanjiAdded})}`:''):t('passport.activityReconciled');
           state.studyTracker.events=[...events,{id:studyId('event'),type:'knowledge',source:'passport',at:snapshot.at,title,snapshot}];
         }
       }
@@ -3498,40 +3526,57 @@ const passportBackup=window.LanguageJourneyPassportBackup.create({
   committed(){progressResetting=true;clearProgressCheckpoint();location.reload()}
 });
 function checkpointProgressForReload(){
-  if(!navigator.locks?.request||!storageOk||progressConflict||progressResetting)return;
-  // A document may unload before its lock is granted. Keep its pending save in this tab.
+  if(progressResetting||progressLoadIssue)return;
   try{
-    if(!progressIsCurrent())return;
-    const snapshot=progressSnapshot();
-    if(typeof sessionStorage!=='undefined'&&JSON.stringify(snapshot)!==savedProgressData){
-      sessionStorage.setItem(progressCheckpointKey,JSON.stringify({base:loadedProgressRaw,snapshot}));
-    }
+    const data=JSON.stringify(progressSnapshot());
+    if(data===savedProgressData||data===hydratedProgressData)return;
+    const snapshot=JSON.parse(data);
+    const pending={base:loadedProgressRaw,snapshot,at:new Date().toISOString(),key:progressRecoveryKey,committing:true};
+    pendingProgressRecovery=[...pendingProgressRecovery.filter(entry=>entry.key!==progressRecoveryKey),pending];
+    const payload=JSON.stringify(pending);
+    try{localStorage.setItem(progressRecoveryKey,payload)}catch{if(typeof sessionStorage!=='undefined'&&(!sessionStorage.getItem(progressCheckpointKey)||ownsSessionCheckpoint)){sessionStorage.setItem(progressCheckpointKey,payload);ownsSessionCheckpoint=true}}
   }catch{}
 }
 function restoreProgressCheckpoint(raw){
+  const candidates=[];
   try{
-    if(typeof sessionStorage==='undefined')return null;
-    const pending=JSON.parse(sessionStorage.getItem(progressCheckpointKey));
-    if(pending?.base===raw&&pending.snapshot?.version===STORAGE_VERSION){
-      recoveredProgressCheckpoint=true;
-      return pending.snapshot;
+    for(let i=0;i<localStorage.length;i++){
+      const key=localStorage.key(i);
+      if(key?.startsWith(progressRecoveryPrefix))candidates.push({key,raw:localStorage.getItem(key)});
     }
-    if(pending)clearProgressCheckpoint();
+    if(typeof sessionStorage!=='undefined')candidates.push({key:null,raw:sessionStorage.getItem(progressCheckpointKey)});
   }catch{}
-  return null;
+  const records=candidates.flatMap(({key,raw})=>{
+    try{
+      const entry=JSON.parse(raw);
+      if(entry?.snapshot?.version===STORAGE_VERSION&&entry.snapshot.state&&entry.snapshot.ranks&&JSON.stringify(entry.snapshot)!==savedProgressData)return [{...entry,key,committing:false}];
+    }catch{}
+    return [];
+  });
+  const eligible=records.filter(entry=>entry.base===raw);
+  const recover=eligible.length&&new Set(eligible.map(entry=>JSON.stringify(entry.snapshot))).size===1;
+  if(recover){
+    for(const entry of eligible){entry.committing=true;if(entry.key)recoveredProgressKeys.add(entry.key);else ownsSessionCheckpoint=true}
+    recoveredProgressCheckpoint=true;
+  }
+  pendingProgressRecovery=records;
+  return recover?eligible[0].snapshot:null;
 }
 function reloadSavedProgress(){
   if(confirm(t('progress.reloadSavedConfirm'))){
-    clearProgressCheckpoint();
+    checkpointProgressForReload();
     location.reload();
   }
+}
+function downloadPendingProgress(){
+  const records=[...new Map(pendingProgressRecovery.map(entry=>[JSON.stringify(entry.snapshot),entry])).values()];
+  records.forEach((entry,index)=>downloadPassportFile(`LJ_herstelpunt_${index+1}.json`,JSON.stringify(entry.snapshot,null,2),'application/json'));
 }
 function flushProgressBeforeLeaving(){
   hideAvatarAudioOverlay(false);
   pauseActiveStudySession(false);
   clearTimeout(saveTimer);
-  checkpointProgressForReload();
-  saveProgress();
+  saveProgress({checkpoint:true});
 }
 function scheduleSave(){
   clearTimeout(saveTimer);
@@ -3815,7 +3860,7 @@ function clearStoredProgress(){
   progressResetting=true;
   const reset=withProgressLock(()=>{
     if(!progressIsCurrent())return false;
-    if(state.passportKnowledge.entries.length){
+    if(state.passportKnowledge.entries.length||state.passportKnowledge.kanji.length){
       const ids=new Set(state.passportKnowledge.entries.map(entry=>entry.id));
       const cards=Object.fromEntries(Object.entries(state.flashcardProgress.cards).filter(([key])=>ids.has(key.split('::')[0])));
       writeProgressSnapshot({version:STORAGE_VERSION,state:{passportKnowledge:state.passportKnowledge,flashcardProgress:{version:1,cards}},ranks:{}});
@@ -4838,8 +4883,19 @@ function thematicFinishPart(){
   completeStudySession({status:'afgerond',result:{score:state.thematic.correct,total:(lesson.didactics?0:thematicPart().wordIds.length)+thematicPart().questions.length}});
   if(thematicRankLesson(lesson.id)&&state.thematicCompleted[lesson.id].A&&state.thematicCompleted[lesson.id].B&&!rankState[lesson.id]?.rank)applyRank(lesson.id,1,1);
   // Completion is a persisted route boundary. No pending feedback action can start B.
-  state.thematic.step='lesson';state.thematic.answered=false;state.thematic.selected=null;
-  saveProgress();renderMain();
+  const session=state.thematic;
+  session.step='lesson';session.answered=false;session.selected=null;
+  const saved=saveProgress({checkpoint:true});
+  const finish=ok=>{
+    if(state.screen!=='module'||state.thematic!==session)return;
+    if(ok)renderMain();
+    else $('thematicBody').textContent=t('progress.lessonSaveFailed');
+  };
+  if(typeof saved?.then==='function'){
+    $('thematicBody').textContent=t('progress.lessonSaving');
+    return saved.then(finish);
+  }
+  return finish(saved);
 }
 function thematicAnswer(answer,correct){
   if(state.thematic.answered||(thematicLesson()?.didactics&&(!state.thematic.optionsRevealed||Date.now()<(state.thematic.answerUnlockAt||0))))return;
@@ -6435,7 +6491,7 @@ function addChoice(box,text,ok){const row=document.createElement('div');row.clas
 function qData(q){if(q.type==='kana')return{asked:q.mode==='forward'?q.item.front:hasDakutenSourceContext(q)?dakutenReversePrompt(q.item):q.item.back,correct:q.mode==='forward'?q.item.back:q.item.front,detail:`${q.item.base?`${q.item.base} → `:''}${q.item.front} ↔ ${q.item.back}`};if(q.type==='scriptReverse')return{asked:hasDakutenSourceContext(q)?dakutenReversePrompt(q.item):`${q.item.back} · ${q.script}`,correct:q.item.front,detail:`${q.item.base?`${q.item.base} → `:''}${q.item.front} ↔ ${q.item.back}`};if(q.type==='number')return{asked:fieldText(q.item,q.from),correct:fieldText(q.item,q.to),detail:`${q.item.symbol} ↔ ${q.item.valueText} ↔ ${q.item.reading}`};if(q.type==='math')return{asked:`${numberSymbol(q.a)} ${q.op} ${numberSymbol(q.b)}`,correct:numberSymbol(q.answer),detail:`${numberSymbol(q.answer)} ↔ ${q.answer} ↔ ${numberReading(q.answer)}`};return{asked:[q.context,q.prompt].filter(Boolean).join('\n'),correct:q.correct,detail:q.correct}}
 function answer(ok,b,chosen){const c=state.quiz;if(!c?.optionsRevealed||Date.now()<(c.answerUnlockAt||0))return false;c.questionAnswered=true;const q=currentQ(),answerToken=++quizAnswerToken;hideAvatarAudioOverlay(false);c.optionsRevealed=false;[...$('qChoices').querySelectorAll('button')].forEach(x=>x.disabled=true);recordQuestionMastery(q,ok,c);if(ok){c.score++;if(c.errorBankPractice)resolveErrorBank(c.source,q);b.classList.add('correct');$('qFeedback').innerHTML='<div class="feedback-message">✓ Goed</div>';playCorrectAnswerSound();const correct=qData(q).correct;$('qCorrectAudio').dataset.autoNext='true';$('qCorrectAudio').innerHTML=speakerButtonHtml(correct,quizAudioKey(q,correct,'answer'),'Luister naar het juiste antwoord');if($('qCorrectAudio').innerHTML)$('qPromptAudio').innerHTML='';c.index++;scheduleQuestionAdvance(nextQuestion,()=>state.quiz===c)}else{const d=qData(q);c.mistakes.push({number:c.index+1,chosen,...d,source:c.source,question:q});b.classList.add('incorrect');[...$('qChoices').querySelectorAll('button')].forEach(x=>{if(x.dataset.correct==='1')x.classList.add('correct')});$('qFeedback').innerHTML=`<div class="feedback-message">Niet goed · juist is <strong>${quizKanjiPoint(q)?kanjiTextHtml(d.correct,quizKanjiPoint(q)):escapeHtml(d.correct)}</strong></div>`;$('qCorrectAudio').dataset.autoNext='false';$('qCorrectAudio').innerHTML=quizAnswerAudioHtml(q,d.correct);if($('qCorrectAudio').innerHTML)$('qPromptAudio').innerHTML='';c.index++;const next=document.createElement('button');next.type='button';next.className='btn primary feedback-next';next.textContent='Volgende vraag →';next.onclick=()=>{if(answerToken!==quizAnswerToken)return;cancelQuestionAdvance();nextQuestion()};$('qFeedback').appendChild(next)}updateQuizAvatar(ok);$('qBar').style.width=(c.index/c.questions.length*100)+'%';scheduleSave();return true}
 function nextQuestion(){if(state.quiz.index>=state.quiz.questions.length)finishQuiz();else renderQuestion()}
-function finishQuiz(){const c=state.quiz;if(!c||c.finished)return;c.finished=true;const acc=c.score/c.questions.length;c.passed=acc>=(c.rankThreshold??.9);c.newWordCount=registerPassedLevelExamWords(c);let rr=null;if(c.official&&c.rankId)rr=applyRank(c.rankId,acc,c.rankThreshold??.9);if(state.lastErrors[c.source])state.lastErrors[c.source]=[...c.mistakes];mergeErrorBank(c.source,c.mistakes);const study=completeStudySession({status:'afgerond',result:{score:c.score,total:c.questions.length,accuracy:acc,passed:c.passed}});renderQuizResults({...c,resultRank:rr});recordLevel11IntegrationPass(c);if(study)renderStudyAdjustment(study.id);const saved=saveProgress();
+function finishQuiz(){const c=state.quiz;if(!c||c.finished)return;c.finished=true;const acc=c.score/c.questions.length;c.passed=acc>=(c.rankThreshold??.9);c.newWordCount=registerPassedLevelExamWords(c);let rr=null;if(c.official&&c.rankId)rr=applyRank(c.rankId,acc,c.rankThreshold??.9);if(state.lastErrors[c.source])state.lastErrors[c.source]=[...c.mistakes];mergeErrorBank(c.source,c.mistakes);const study=completeStudySession({status:'afgerond',result:{score:c.score,total:c.questions.length,accuracy:acc,passed:c.passed}});renderQuizResults({...c,resultRank:rr});recordLevel11IntegrationPass(c);if(study)renderStudyAdjustment(study.id);const saved=saveProgress({checkpoint:true});
   if(c.thematicLessonId){
     const update=succeeded=>{if(state.quiz===c&&!$('resultView').classList.contains('hidden'))renderThematicSaveResult(c,succeeded)};
     return typeof saved?.then==='function'?saved.then(update):update(saved);
@@ -6832,7 +6888,8 @@ function recallAvailabilityReason(){
 }
 function flashcardEligibleCards(){const seen=new Set(),words=vocabCatalog.filter(card=>flashcardEligible(card)&&!seen.has(card.id)&&seen.add(card.id)),byCharacter=new Map(),wholeCards=[],sources=[...words,...vocabCatalog.filter(word=>!seen.has(word.id)&&!!kanjiRecognitionDefinition(word.id)&&recallKanjiEligible(word)&&kanjiWordHasEligibleSource(word))];for(const word of sources)if(recallKanjiEligible(word)&&word.kanji){const characters=recallWordCharacters(word);if(characters.length>=2||characters.some(character=>!recallComponent(word,character)))wholeCards.push(recallCardById(recallKanjiWordCardId(word.id)));for(const character of characters)if(recallCharacterIsTaught(word,character)&&!byCharacter.has(character))byCharacter.set(character,recallCardById(recallKanjiCardId(word.id,character)))}const kanji=[...wholeCards,...byCharacter.values()];return[...words.filter(word=>!passportAliases.has(word.id)),...passportCards.values(),...kanji.filter(card=>card&&flashcardEligible(card)&&!seen.has(card.id)&&seen.add(card.id))]}
 function kanjiLearningStatus(id){const word=vocabById[id];if(!word||!sessionKanjiIntroductions.has(id))return'Vooruitblik';if(recallKanjiEligible(word)&&kanjiWordHasEligibleSource(word))return'Ontgrendeld voor Recall';const definition=kanjiRecognitionDefinition(id);return definition?(state.kanjiRecognitionEvidence[id]?.sourceId===definition.sourceId?'Ontmoet · behaal de lestoets':'Ontmoet · oefen de herkenning'):'Ontmoet · nog afronden'}
-function kanjiInventory(){const encountered=new Set(),unlocked=new Set();for(const word of vocabCatalog)if(sessionKanjiIntroductions.has(word.id))for(const character of recallWordCharacters(word))encountered.add(character);for(const card of flashcardEligibleCards())if(card.orthographyCard&&card.kanjiCharacter)unlocked.add(card.kanjiCharacter);return{encountered:encountered.size,unlocked:unlocked.size}}
+function encounteredKanji(){const encountered=new Set(state.passportKnowledge.kanji);for(const word of vocabCatalog)if(sessionKanjiIntroductions.has(word.id))for(const character of recallWordCharacters(word))encountered.add(character);return encountered}
+function kanjiInventory(){const unlocked=new Set();for(const card of flashcardEligibleCards())if(card.orthographyCard&&card.kanjiCharacter)unlocked.add(card.kanjiCharacter);return{encountered:encounteredKanji().size,unlocked:unlocked.size}}
 function flashcardPreview(card){return!flashcardEligible(card)}
 function flashcardSelectedCards(includePreview=false,direction=null){
   const selected=flashcardSelectedLessons();
@@ -7517,6 +7574,7 @@ function renderKnowledgeDashboard(box){
         const row=characters.get(character)||{id:`kanji:${character}`,jp:character,readings:new Set(),meanings:new Set(),words:[],entry:dictionaryById[word.id]};
         row.readings.add(component?.reading||word.kana);row.meanings.add(component?.meaning||word.meaning);row.words.push(`${word.kanji}（${word.kana}）`);characters.set(character,row);
       }
+      for(const character of state.passportKnowledge.kanji)if(!characters.has(character))characters.set(character,{id:`kanji:${character}`,jp:character,readings:new Set(),meanings:new Set(['Passport']),words:[]});
       rows=[...characters.values()].filter(row=>category!=='mastered'||window.LanguageJourneyJlptMilestones.fraction(state.jlptMilestones.kanji[row.jp])>=1).map(row=>{const fraction=window.LanguageJourneyJlptMilestones.fraction(state.jlptMilestones.kanji[row.jp]);return {...row,reading:[...row.readings].join(' · '),meaning:`${[...row.meanings].join(' · ')} · ${row.words.join(', ')} · ${fraction>=1?'Beheerst':eligible.has(row.jp)?'Ontgrendeld voor Recall':'Geïntroduceerd'}`}}).filter(row=>!query||`${row.jp} ${row.reading} ${row.meaning}`.toLowerCase().includes(query));
       if(category==='mastered'){
         const matching=query?new Set(dictionarySearch(query).map(entry=>entry.id)):null,treated=treatedVocabularyEntries();
@@ -7795,6 +7853,7 @@ function passportItems(){
   const knownKanji=new Map();
   for(const word of vocabCatalog)if(sessionKanjiIntroductions.has(word.id))for(const character of recallWordCharacters(word))if(!knownKanji.has(character))knownKanji.set(character,word);
   for(const [character,word] of knownKanji)items.push({record_type:'KANJI',id:recallKanjiCardId(word.id,character),lemma:character,source:word.routeId==='music'?'Anime & Muziek':'Language Journey',status:mastery.characters?.includes(character)?'mastered':recallPool.some(card=>card.kanjiCharacter===character)?'learning':'introduced'});
+  for(const character of state.passportKnowledge.kanji)if(!knownKanji.has(character))items.push({record_type:'KANJI',id:`kanji:${character}`,lemma:character,source:'Passport Import',status:'introduced'});
   return items;
 }
 function passportWordCount(items){return new Set(items.filter(item=>['VOCABULARY','SENSE'].includes(item.record_type)).map(item=>item.lexeme_id||item.id)).size}
@@ -7803,31 +7862,42 @@ function downloadPassportFile(name,contents,type){
   const url=URL.createObjectURL(new Blob([contents],{type})),link=document.createElement('a');
   link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-function passportImportPlan(text){return window.LanguagePassportCSV.planImport(text,{registry:vocabCatalog.filter(word=>!word.legacy),personalItems:state.passportKnowledge.entries})}
+function passportImportPlan(text){
+  const registry=vocabCatalog.filter(word=>!word.legacy).map(word=>{
+    const variant=passportWordVariants[word.id];
+    return variant?{...word,aliases:[...(word.aliases||[]),...variant.aliases],meanings:[...(word.meanings||[]),...variant.meanings]}:word;
+  });
+  const knownWordIds=new Set(registry.filter(word=>knowledgeWordDirectlyKnown(dictionaryById[word.id])).map(word=>word.id));
+  return window.LanguagePassportCSV.planImport(text,{registry,personalItems:state.passportKnowledge.entries,knownWordIds,knownKanji:encounteredKanji()});
+}
 function applyPassportImport(rows,base){
-  const entries=new Map(base.entries.map(record=>[record.id,record])),rowIds=new Map();
+  const entries=new Map(base.entries.map(record=>[record.id,record])),rowIds=new Map(),kanji=new Set(base.kanji);
   let nextId=1+Math.max(0,...base.entries.map(record=>Number(record.id.match(/^passport-(\d+)$/)?.[1])||0));
   for(const row of rows){
     const item=row.item;
-    if(item.kind!=='VOCABULARY'||['error','ambiguous'].includes(row.status))continue;
+    if(['error','ambiguous'].includes(row.status))continue;
+    if(item.kind==='KANJI'){if(row.status==='kanji')kanji.add(item.lemma);continue}
+    if(item.kind!=='VOCABULARY')continue;
     if(row.duplicateOf&&!row.existingId&&!rowIds.has(row.duplicateOf))continue;
     const officialId=row.officialId&&vocabById[row.officialId]?row.officialId:null;
     const id=row.existingId||rowIds.get(row.duplicateOf)||(row.status==='official'?officialId:null)||`passport-${nextId++}`;
     const previous=entries.get(id);
     const contexts=[...new Map([...(previous?.contexts||[]),...(item.contexts||[])].map(context=>[JSON.stringify(context),context])).values()];
-    const knownOfficial=officialId&&dictionaryById[officialId]&&knowledgeWordIsKnown(dictionaryById[officialId]);
+    const knownOfficial=officialId&&knowledgeWordDirectlyKnown(dictionaryById[officialId]);
     if(!previous&&id===officialId&&knownOfficial&&!contexts.length&&!item.note&&!item.explanation){rowIds.set(row.row,id);continue}
     const record=previous||{...item,id,officialId,parentId:row.parentId||rowIds.get(row.parentRow)||null,newSense:row.status==='new-sense',contextOnly:id===officialId&&knownOfficial,acquiredAt:new Date().toISOString()};
     entries.set(id,{...record,contexts,note:record.note||item.note,explanation:record.explanation||item.explanation});rowIds.set(row.row,id);
   }
-  const next=normalizePassportKnowledge({...base,entries:[...entries.values()]});
+  const next=normalizePassportKnowledge({...base,entries:[...entries.values()],kanji:[...kanji]});
   return savePassportKnowledge(next,base,'import');
 }
 function renderPassport(box){
   const items=passportItems(),count=passportWordCount(items),tr=(key,params)=>escapeHtml(t(`passport.${key}`,params));
   box.innerHTML=`<section class="card stack"><div class="between"><h2 class="h2">Language Passport</h2><button class="jlpt-info-button" type="button" popovertarget="passportInfo" aria-label="${tr('infoLabel')}">i</button></div><div id="passportInfo" class="panel" popover="auto" style="max-width:min(400px,calc(100% - 24px));padding:16px"><p>${tr('info')}</p><p class="small">${tr('privacy')}</p><p class="small">${tr('example')}</p></div><div class="small">${tr('counts',{count,grammar:items.filter(item=>['PARTICLE','GRAMMAR'].includes(item.record_type)).length})}</div>${state.passportKnowledge.lastBackupAt?`<div class="small">${tr('lastBackup',{date:i18n.date(Date.parse(state.passportKnowledge.lastBackupAt),state.uiLanguage,{dateStyle:'medium'})})}</div>`:''}<div class="study-form-grid"><button class="btn" type="button" id="passportExport">${tr('export')}</button><button class="btn" type="button" id="passportImport">${tr('import')}</button><button class="btn" type="button" id="passportBackupExport">${tr('backupExport')}</button><button class="btn" type="button" id="passportBackupImport">${tr('backupImport')}</button></div><input type="file" id="passportCsvFile" accept=".csv,text/csv" hidden><input type="file" id="passportJsonFile" accept=".json,application/json" hidden><div id="passportStatus" role="status" aria-live="polite"></div><div id="passportPreview" class="stack"></div></section>`;
   const status=message=>{$('passportStatus').textContent=message},preview=$('passportPreview');
-  $('passportExport').onclick=()=>{
+  $('passportExport').onclick=async()=>{
+    if(!await saveProgress({checkpoint:true})){status(t('passport.failed'));return}
+    const items=passportItems(),count=passportWordCount(items);
     const summary=jlptMilestoneSummary();
     const jlpt=summary.available?Object.fromEntries(summary.tiers.map(tier=>[tier.level,tier.masteryPercent])):'unknown';
     const profile={exported_at:new Date().toISOString(),target_language:state.targetLanguage,translation_language:'nl',ui_language:state.uiLanguage,highest_completed_course_level:avatarHighestCompletedLevel()||undefined,unique_words:count,mastered_words:summary.available?summary.wordIds.length:undefined,grammar:items.filter(item=>['PARTICLE','GRAMMAR'].includes(item.record_type)).length,script_items:items.filter(item=>['SCRIPT','KANJI'].includes(item.record_type)).length,jlpt_version:summary.version,jlpt_indication:jlpt,jlpt_word_equivalents:summary.available?summary.words:undefined,jlpt_kanji_equivalents:summary.available?summary.kanji:undefined,jlpt_note:'Internal Language Journey estimates, not official JLPT results.'};
@@ -7846,10 +7916,10 @@ function renderPassport(box){
     try{if(file.size>max)throw new Error(t('passport.tooLarge'));const contents=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());prepare(contents)}catch(error){status(error.message||t('passport.failed'))}
   }};
   loadFile('passportCsvFile',window.LanguagePassportCSV.LIMITS.bytes,text=>{
-    const base=state.passportKnowledge,plan=passportImportPlan(text),rows=plan.rows.filter(row=>row.item.kind==='VOCABULARY');
+    const base=state.passportKnowledge,plan=passportImportPlan(text),rows=plan.rows;
     const ready=rows.filter(row=>!['ambiguous','error'].includes(row.status));
     const messages=[...new Set(plan.errors.map(error=>`${error.row||'–'} · ${error.message}`)),...plan.warnings];
-    const counts=['personal','official','new-sense','duplicate','ambiguous','error'].map(key=>`${tr(`row.${key}`)} ${rows.filter(row=>row.status===key).length}`).join(' · ');
+    const counts=['personal','official','new-sense','kanji','duplicate','ambiguous','error'].map(key=>`${tr(`row.${key}`)} ${rows.filter(row=>row.status===key).length}`).join(' · ');
     preview.innerHTML=`<strong>${tr('preview')}</strong><div class="small">${counts}</div>${messages.length?`<ul>${messages.slice(0,30).map(message=>`<li>${escapeHtml(message)}</li>`).join('')}</ul>`:''}<div class="stack" style="max-height:42vh;overflow:auto">${rows.map(row=>`<label class="panel"><input type="checkbox" data-passport-row="${row.row}" ${ready.includes(row)?'checked':'disabled'}> <span lang="ja">${escapeHtml(row.item.lemma)}</span> · ${escapeHtml(row.item.reading)} · ${escapeHtml(row.item.meaning)}<div class="small">${tr(`row.${row.status}`)}${row.officialRefs?.lessonId?` · ${escapeHtml(row.officialRefs.lessonTitle||row.officialRefs.lessonId)}`:''}</div>${row.item.contexts.map(context=>`<div class="small">${escapeHtml(context.example_sentence||'')} ${escapeHtml(context.example_translation||'')}</div>`).join('')}</label>`).join('')}</div>${ready.length&&plan.valid?actionButtons():''}`;
     if(!ready.length||!plan.valid)return;
     $('passportCancel').onclick=()=>{preview.innerHTML='';status('')};
@@ -7946,6 +8016,7 @@ $('retryBtn').onclick=retryCurrent;
 root.addEventListener('click',scheduleSave);
 root.addEventListener('change',scheduleSave);
 $('reloadSavedProgress').onclick=reloadSavedProgress;
+$('downloadPendingProgress').onclick=downloadPendingProgress;
 window.addEventListener('storage',event=>{
   if(!storageOk||progressResetting||(event.key!==STORAGE_KEY&&event.key!==null))return;
   try{progressIsCurrent()}catch(error){progressStorageFailed(error)}
@@ -8034,6 +8105,7 @@ if(recoveredProgressCheckpoint)saveProgress();
 if(initialRoute?.screen==='session')state.progressTab='progress';
 if(initialRoute?.screen==='session'||(!initialRoute&&state.currentCourse&&state.primaryTab==='progress'))renderSession();
 else renderMain();
+hydratedProgressData=JSON.stringify(progressSnapshot());
 if(passportIntroducedWordIds().length&&!state.studyTracker.events.some(isPassportMeasurement)){
   const repair=savePassportKnowledge(state.passportKnowledge,state.passportKnowledge,'reconcile');
   const refresh=ok=>{if(ok){progressSummaryRefresh?.();progressActivitiesRefresh?.()}};

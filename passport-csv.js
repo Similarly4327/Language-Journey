@@ -65,15 +65,23 @@ The objective is not simply to practise existing knowledge, but to expand the le
   const lemma=x=>x.lemma||x.word||x.jp||'';
   const reading=x=>x.reading||x.kana||'';
   const meanings=x=>[x.meaning,...(x.meanings||[]),...(x.senses||[]).map(s=>typeof s==='string'?s:s.meaning),x.sense].filter(Boolean).map(norm);
-  const aliases=x=>[lemma(x),...(x.aliases||[]),x.kanji].filter(v=>typeof v==='string').map(norm);
+  const aliases=x=>[lemma(x),reading(x),...(x.aliases||[]),x.kanji].filter(v=>typeof v==='string'&&v).map(norm);
   const lexical=(a,b)=>(!b.language||b.language===LANGUAGE)&&kind(a)===kind(b)&&aliases(b).includes(norm(lemma(a)))&&norm(reading(a))===norm(reading(b));
   const sameSense=(a,b)=>meanings(b).includes(norm(a.meaning||a.sense));
   const identity=x=>[kind(x),norm(lemma(x)),norm(reading(x)),norm(x.meaning||x.sense)].join('\u001F');
-  function planImport(input,{registry=[],personalItems=[]}={}){
+  function planImport(input,{registry=[],personalItems=[],knownWordIds=new Set(),knownKanji=new Set()}={}){
     const parsed=typeof input==='string'?parseCSV(input):input;
     const rows=[],seen=new Map(),declaredParents=new Map(),official=Array.isArray(registry)?registry:Object.values(registry);
     for(const r of parsed.rows||[]){
       if(['PROFILE','INSTRUCTION'].includes(r.record_type))continue;
+      if(r.record_type==='KANJI'&&r.word_type!=='reference'){
+        const character=r.word.normalize('NFC').trim(), errors=[...(r.errors||[])];
+        if(!/^\p{Script=Han}$/u.test(character))errors.push('Geef één kanjiteken per rij op.');
+        const key=`KANJI:${character}`,status=errors.length?'error':knownKanji.has(character)||seen.has(key)?'duplicate':'kanji';
+        if(!errors.length)seen.set(key,r.row);
+        rows.push({row:r.row,status,item:{kind:'KANJI',lemma:character,reading:clean(r.reading),meaning:clean(r.meaning),contexts:[]},errors});
+        continue;
+      }
       if(!['VOCABULARY','SENSE','CONTEXT'].includes(r.record_type)||r.word_type==='reference')continue;
       const errors=[...(r.errors||[])];if(!r.word.trim())errors.push('Geschreven vorm ontbreekt.');if(!r.meaning.trim())errors.push('Betekenis ontbreekt.');if(['VOCABULARY','SENSE','CONTEXT'].includes(r.record_type)&&!r.reading.trim())errors.push('Lezing ontbreekt.');
       if([r.word,r.reading,r.meaning,r.romaji,r.word_type].some(field=>field.length>2000))errors.push('Woord, lezing, romaji, woordsoort en betekenis mogen maximaal 2000 tekens bevatten.');
@@ -87,7 +95,7 @@ The objective is not simply to practise existing knowledge, but to expand the le
       const parent=r.record_type==='SENSE'&&personalItems.find(x=>x.id===r.lexeme_id&&lexical(item,x));
       const declared=r.record_type==='SENSE'&&declaredParents.get(r.lexeme_id);
       if(existing){result.status='duplicate';result.existingId=existing.id;result.officialId=existing.officialId||''}
-      else if(exact.length===1){result.status='official';result.officialId=exact[0].id}
+      else if(exact.length===1){result.officialId=exact[0].id;result.status=knownWordIds.has(result.officialId)?'duplicate':'official';if(result.status==='duplicate')result.existingId=result.officialId}
       else if(exact.length>1||matches.length>1){result.status='ambiguous';result.candidates=(exact.length?exact:matches).map(x=>({id:x.id,lemma:lemma(x),reading:reading(x),meaning:x.meaning||x.meanings?.[0]}))}
       else if(matches.length===1){result.status='new-sense';result.officialId=matches[0].id;item.newSense=true}
       else if(parent){result.status='new-sense';result.parentId=parent.id;item.newSense=true}

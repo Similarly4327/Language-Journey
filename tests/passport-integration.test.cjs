@@ -142,3 +142,95 @@ test('an earlier personal import and its later course identity keep a single int
   assert.equal(app.state.jlptMilestones.lexemes['passport-1'],undefined);
   assert.equal(app.state.jlptMilestones.lexemes['vocab-かばん'].scoreUnits,180);
 });
+
+test('completed lesson and Passport delta survive reload with the full profile preserved',()=>{
+  const {canonicalId}=require('../language-journey-content/lexemes.js');
+  const lesson=content.thematicCourses[10].lessons[0];
+  const lessonWords=lesson.didactics.newWordIds;
+  const initialIds=['vocab-ただしい',...content.vocabCatalog.filter(word=>!word.legacy&&canonicalId(word.id)===word.id&&!lessonWords.includes(word.id)).slice(0,327).map(word=>word.id)];
+  const sharedStorage=new Map(),now=Date.parse('2026-12-09T12:15:00Z');
+  const reviewKey=`${initialIds[1]}::jp-nl`,review={repetitions:2,dueAt:now+86400000};
+  const oldAt='2026-12-08T08:27:00Z';
+  const oldSession={id:'old',startedAt:oldAt,endedAt:oldAt,effectiveSeconds:63720,snapshotEnd:{at:oldAt,vocab:328}};
+  const app=createCrashCourseProbe({sharedStorage,now,savedState:{introducedVocabIds:initialIds,flashcardProgress:{version:1,cards:{[reviewKey]:review}},studyTracker:{sessions:[oldSession],events:[]}}});
+  assert.equal(app.knowledgeSnapshot().vocab,328);
+  app.state.level=10;app.openThematicLesson(0);
+  app.state.thematicCompleted[lesson.id]={A:true,B:false};
+  app.beginStudySession({title:lesson.title,source:'lesson:thematic'});
+  app.state.introducedVocabIds=[...new Set([...initialIds,...lessonWords])];
+  Object.assign(app.state.thematic,{part:'B',step:'questions',answered:true,questionIndex:0,correct:1});
+  app.thematicNextQuestion(1,'done');
+  assert.equal(app.knowledgeSnapshot().vocab,337);
+  assert.equal(app.persisted().ranks[lesson.id].rank,'Copper');
+  const reopened=createCrashCourseProbe({sharedStorage,now:now+60000});
+  assert.equal(reopened.passportWordCount(reopened.passportItems()),337);
+  assert.deepEqual(reopened.persisted().state.thematicCompleted[lesson.id],{A:true,B:true});
+  assert.equal(reopened.saveProgress(),true);
+  const words=[{lemma:'先生',reading:'せんせい',meaning:'leraar'},{lemma:'はなします',reading:'はなします',meaning:'spreken'},{lemma:'そのあと',reading:'そのあと',meaning:'daarna'}];
+  const kanji=['先','生'].map(lemma=>({record_type:'KANJI',lemma}));
+  const known=[{lemma:'正しい',reading:'ただしい',meaning:'correct',lexeme_id:'wrong-id'},{lemma:'間違い',reading:'まちがい',meaning:'vergissing',lexeme_id:'vocab-ただしい'}];
+  const preview=plan(reopened,[...words,...kanji,...known]);
+  assert.equal(preview.valid,true);
+  assert.deepEqual(Array.from(preview.rows,row=>row.status),['personal','personal','personal','kanji','kanji','duplicate','duplicate']);
+  const before=reopened.persisted(),beforeKanji=reopened.knowledgeSnapshot().kanjiEncountered;
+  assert.equal(apply(reopened,preview.rows),true);
+  const after=reopened.persisted();
+  const {passportKnowledge:afterKnowledge,studyTracker:afterTracker,...afterState}=after.state;
+  const {passportKnowledge:beforeKnowledge,studyTracker:beforeTracker,...beforeState}=before.state;
+  assert.deepEqual(afterState,beforeState);
+  assert.deepEqual(after.ranks,before.ranks);
+  assert.deepEqual(after.itemMastery,before.itemMastery);
+  assert.deepEqual(after.vocabMastery,before.vocabMastery);
+  assert.deepEqual(afterTracker.sessions,beforeTracker.sessions);
+  assert.deepEqual(afterTracker.events.slice(0,-1),beforeTracker.events);
+  assert.equal(afterTracker.events.at(-1).snapshot.kanjiEncountered,beforeKanji+2);
+  assert.equal(afterTracker.events.at(-1).snapshot.vocab,340);
+  assert.deepEqual(afterKnowledge.kanji,['先','生']);
+  assert.deepEqual(JSON.parse(sharedStorage.get('taal-japanse-leerapp-v1:passport-before-import')).state.passportKnowledge,beforeKnowledge);
+  assert.equal(reopened.passportWordCount(reopened.passportItems()),340);
+  const final=createCrashCourseProbe({sharedStorage,now:now+120000});
+  assert.equal(final.passportWordCount(final.passportItems()),340);
+  assert.equal(final.knowledgeSnapshot().kanjiEncountered,beforeKanji+2);
+  assert.equal(final.kanjiInventory().unlocked,reopened.kanjiInventory().unlocked);
+  assert.equal(final.currentLessonRank(lesson.id),'Copper');
+  assert.ok(final.passportItems().some(item=>item.record_type==='KANJI'&&item.lemma==='先'));
+  const saved=sharedStorage.get('taal-japanse-leerapp-v1');
+  assert.ok(plan(final,[...words,...kanji,...known]).rows.every(row=>row.status==='duplicate'));
+  assert.equal(apply(final,plan(final,[...words,...kanji,...known]).rows),true);
+  assert.equal(sharedStorage.get('taal-japanse-leerapp-v1'),saved);
+  assert.equal(plan(final,[{record_type:'KANJI',lemma:'先生'}]).valid,false);
+  assert.equal(sharedStorage.get('taal-japanse-leerapp-v1'),saved);
+  assert.equal(plan(final,[{...known[1],meaning:'verwisseling van loketnummers'}]).rows[0].status,'new-sense');
+});
+
+test('a stale Passport preview cannot commit after another tab advances the profile',async()=>{
+  const sharedStorage=new Map();
+  const queued=[];
+  const locks={request(_key,action){return new Promise(resolve=>queued.push(()=>resolve(action())))}};
+  const reader=createCrashCourseProbe({sharedStorage,locks});
+  const learner=createCrashCourseProbe({sharedStorage,locks});
+  const preview=plan(reader,[personal]);
+  learner.state.introducedVocabIds.push('vocab-ねこ');
+  const importing=apply(reader,preview.rows),saving=learner.saveProgress();
+  queued.pop()();
+  assert.equal(await saving,true);
+  const durable=sharedStorage.get('taal-japanse-leerapp-v1');
+  queued.shift()();
+  assert.equal(await importing,false);
+  assert.equal(reader.state.passportKnowledge.entries.length,0);
+  assert.equal(sharedStorage.get('taal-japanse-leerapp-v1'),durable);
+  assert.ok(learner.persisted().state.introducedVocabIds.includes('vocab-ねこ'));
+});
+
+test('a legacy spelling variant retains its personal notes and review without a second counted word',()=>{
+  const review={repetitions:2,dueAt:2000};
+  const app=createCrashCourseProbe({savedState:{
+    introducedVocabIds:['vocab-ただしい'],
+    flashcardProgress:{version:1,cards:{'passport-1::jp-nl':review}},
+    passportKnowledge:{version:1,entries:[{id:'passport-1',lemma:'正しい',reading:'ただしい',meaning:'correct',note:'Mijn bron'}]}
+  }});
+  assert.equal(app.knowledgeSnapshot().vocab,1);
+  assert.ok(app.recallCards('jp-nl').some(card=>card.id==='passport-1'&&card.officialId==='vocab-ただしい'));
+  assert.match(app.dictionaryArticleHtml(app.dictionaryById['passport-1']),/Mijn bron/);
+  assert.equal(app.state.flashcardProgress.cards['passport-1::jp-nl'].repetitions,2);
+});

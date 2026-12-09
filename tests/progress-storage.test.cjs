@@ -52,24 +52,27 @@ test('simultaneous saves recheck the current version inside the shared lock',asy
   assert.equal(sharedStorage.has(storageKey),false,'an older tab cannot restore deleted progress');
 });
 
-test('reload recovers a pending save only if its starting version is still current',()=>{
+test('a new tab recovers the durable checkpoint only if its starting version is still current',()=>{
   for(const newerSave of [false,true]){
     const sharedStorage=new Map(),tabStorage=new Map();
     // Simulate reloading before the pending lock request can run.
     const locks={request(){return new Promise(()=>{})}};
     const closing=createCrashCourseProbe({sharedStorage,tabStorage,locks});
+    const other=newerSave?createCrashCourseProbe({sharedStorage}):null;
     completedLesson(closing,'l11-home-1');
     closing.fireWindowEvent('pagehide');
-    assert.equal(tabStorage.size,1);
+    const pendingKey=[...sharedStorage.keys()].find(key=>key.startsWith(`${storageKey}:pending-tab-save:`));
+    assert.ok(pendingKey);
     if(newerSave){
-      const other=createCrashCourseProbe({sharedStorage});
       completedLesson(other,'l11-home-2');
       other.saveProgress();
     }
-    const reopened=createCrashCourseProbe({sharedStorage,tabStorage});
+    const reopened=createCrashCourseProbe({sharedStorage,tabStorage:new Map()});
     assert.equal(reopened.currentLessonRank('l11-home-1'),newerSave?null:'Copper');
     assert.equal(reopened.currentLessonRank('l11-home-2'),newerSave?'Copper':null);
     assert.equal(tabStorage.size,0);
+    assert.equal(sharedStorage.has(pendingKey),newerSave,'a divergent checkpoint must remain available for recovery');
+    assert.equal(reopened.element('downloadPendingProgress').classList.contains('hidden'),!newerSave);
   }
 });
 
