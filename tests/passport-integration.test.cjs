@@ -186,7 +186,10 @@ test('completed lesson and Passport delta survive reload with the full profile p
   assert.equal(afterTracker.events.at(-1).snapshot.kanjiEncountered,beforeKanji+2);
   assert.equal(afterTracker.events.at(-1).snapshot.vocab,340);
   assert.deepEqual(afterKnowledge.kanji,['先','生']);
-  assert.deepEqual(JSON.parse(sharedStorage.get('taal-japanse-leerapp-v1:passport-before-import')).state.passportKnowledge,beforeKnowledge);
+  const recovery=JSON.parse(sharedStorage.get('taal-japanse-leerapp-v1:passport-import-recovery'));
+  assert.deepEqual(recovery.entries,[['passport-1',null],['passport-2',null],['passport-3',null]]);
+  assert.deepEqual(recovery.kanji,['先','生']);
+  assert.deepEqual(beforeKnowledge.kanji,[]);
   assert.equal(reopened.passportWordCount(reopened.passportItems()),340);
   const final=createCrashCourseProbe({sharedStorage,now:now+120000});
   assert.equal(final.passportWordCount(final.passportItems()),340);
@@ -233,4 +236,81 @@ test('a legacy spelling variant retains its personal notes and review without a 
   assert.ok(app.recallCards('jp-nl').some(card=>card.id==='passport-1'&&card.officialId==='vocab-ただしい'));
   assert.match(app.dictionaryArticleHtml(app.dictionaryById['passport-1']),/Mijn bron/);
   assert.equal(app.state.flashcardProgress.cards['passport-1::jp-nl'].repetitions,2);
+});
+
+test('a compact checkpoint allows import when an additional full profile would exceed quota',()=>{
+  const sharedStorage=new Map(),storageKey='taal-japanse-leerapp-v1';
+  const size=storage=>[...storage].reduce((bytes,[key,value])=>bytes+(key.length+value.length)*2,0);
+  let quota=Infinity;
+  const app=createCrashCourseProbe({sharedStorage,onStorageWrite(key,value,storage){
+    if(size(new Map([...storage,[key,value]]))>quota)throw Object.assign(new Error('quota'),{name:'QuotaExceededError'});
+  }});
+  assert.equal(app.saveProgress(),true);
+  const original=sharedStorage.get(storageKey);
+  quota=size(sharedStorage)+6000;
+  assert.ok(size(sharedStorage)+original.length*2>quota,'an additional full snapshot would fail');
+  assert.equal(apply(app,plan(app,[personal]).rows),true);
+  assert.ok(sharedStorage.get(`${storageKey}:passport-import-recovery`).length<500);
+  assert.equal(createCrashCourseProbe({sharedStorage}).knowledgeSnapshot().vocab,1);
+});
+
+test('failed or unverified imports preserve progress and can be retried',()=>{
+  for(const [failure,reason] of [['QuotaExceededError','quota'],['SecurityError','security'],['drop','unverified']]){
+    const sharedStorage=new Map(),key='taal-japanse-leerapp-v1';
+    let activeFailure=null;
+    const app=createCrashCourseProbe({sharedStorage,onStorageWrite(target){
+      if(target!==key||!activeFailure)return;
+      if(activeFailure==='drop')return false;
+      throw Object.assign(new Error('simulated write failure'),{name:activeFailure});
+    }});
+    const raw=sharedStorage.get(key),before=JSON.stringify(app.state.passportKnowledge),history=JSON.stringify(app.state.studyTracker);
+    activeFailure=failure;
+    assert.equal(apply(app,plan(app,[personal]).rows),false);
+    assert.equal(app.passportImportError(),reason);
+    assert.equal(sharedStorage.get(key),raw);
+    assert.equal(JSON.stringify(app.state.passportKnowledge),before);
+    assert.equal(JSON.stringify(app.state.studyTracker),history);
+    activeFailure=null;
+    assert.equal(apply(app,plan(app,[personal]).rows),true);
+    assert.equal(app.knowledgeSnapshot().vocab,1);
+  }
+});
+
+test('a serialization failure cannot publish knowledge and a canceled lock wait cannot commit it',async()=>{
+  const sharedStorage=new Map(),key='taal-japanse-leerapp-v1';
+  let release;
+  const app=createCrashCourseProbe({sharedStorage,locks:{request(_key,action){return new Promise((resolve,reject)=>{release=()=>{try{resolve(action())}catch(error){reject(error)}}})}}});
+  const raw=sharedStorage.get(key),rows=plan(app,[personal]).rows;
+  let active=true;
+  const canceled=app.applyPassportImport(rows,app.state.passportKnowledge,()=>active);
+  active=false;release();
+  assert.equal(await canceled,false);
+  assert.equal(sharedStorage.get(key),raw);
+  app.state.studyTracker.events.push({test:1n});
+  const failed=apply(app,rows);release();
+  assert.equal(await failed,false);
+  assert.equal(app.passportImportError(),'failed');
+  assert.equal(sharedStorage.get(key),raw);
+  assert.equal(app.state.passportKnowledge.entries.length,0);
+});
+
+test('the verified Japanese polite form keeps one lexeme, one Recall ID and its exact acquired form',()=>{
+  const base={lemma:'話す',reading:'はなす',meaning:'spreken'};
+  const polite={lemma:'はなします',reading:'はなします',meaning:'praten / spreken',contexts:[{example_sentence:'先生と はなします。'}]};
+  for(const existing of [false,true]){
+    const sharedStorage=new Map(),app=createCrashCourseProbe({sharedStorage});
+    if(existing)assert.equal(apply(app,plan(app,[base]).rows),true);
+    const preview=plan(app,[polite]);
+    assert.equal(preview.rows[0].status,existing?'form':'personal');
+    assert.equal(apply(app,preview.rows),true);
+    const fresh=createCrashCourseProbe({sharedStorage});
+    assert.equal(fresh.passportWordCount(fresh.passportItems()),1);
+    assert.equal(fresh.recallCards('jp-nl').filter(card=>card.id==='passport-1').length,1);
+    assert.match(fresh.dictionaryArticleHtml(fresh.dictionaryById['passport-1']),/先生と はなします/);
+    assert.equal(fresh.dictionarySearch('話す')[0].id,'passport-1');
+    assert.equal(fresh.dictionarySearch('はなします')[0].id,'passport-1');
+    assert.equal(apply(fresh,plan(fresh,[polite,base]).rows),true);
+    assert.equal(fresh.knowledgeSnapshot().vocab,1);
+    assert.equal(fresh.kanjiInventory().encountered,0);
+  }
 });

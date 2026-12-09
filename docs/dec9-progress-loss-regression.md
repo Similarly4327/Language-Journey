@@ -15,6 +15,8 @@ Vóór een kritieke schrijfopdracht bewaart de app een herstelpunt in lokale bro
 
 Een echte kennisimport schrijft vóór de commit een volledig herstelpunt onder de cursusgebonden suffix `:passport-before-import`, inclusief de meest recente lokale lesstatus. Het bestaande restore-herstelpunt en eerdere migratiesnapshots blijven beschikbaar. De app herstelt het importherstelpunt niet automatisch. Beoordeel een gevonden JSON-bestand of lokale snapshot eerst en bevestig eventueel apart herstel. Een Passport-CSV kan woordkennis helpen terugvinden, maar kan geen lesresultaat of leertijd aantonen.
 
+De volgende update heeft de volledige pre-importkopie vervangen door een compacte importdelta. Eerdere volledige herstelpunten blijven beschikbaar. [Diagnose van de iPhone-import](dec9-passport-iphone-save.md)
+
 ## Regressie
 
 1. Begin met 328 bekende woorden. Rond de laatste stap van een echte themales af nadat negen doelen zijn geïntroduceerd. Controleer 337 woorden, Koper en deel B na herladen.

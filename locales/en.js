@@ -1,5 +1,14 @@
 window.LanguageJourneyLocales=window.LanguageJourneyLocales||{};
 window.LanguageJourneyLocales.en={
+  'passport.row.form':"New inflection",
+  'passport.inflectionBase':"Dictionary form",
+  'passport.inflectionPolite':"Polite form · non-past",
+  'passport.importError.quota':"Browser storage is full. Export a JSON backup of your profile before trying again.",
+  'passport.importError.security':"The browser blocked storage. Check that local storage is available and retry.",
+  'passport.importError.conflict':"Your progress changed since this preview. Load saved progress and reopen the CSV.",
+  'passport.importError.unavailable':"Browser storage is unavailable. Export a JSON backup first if possible.",
+  'passport.importError.unverified':"The app could not confirm the save. Reload and check your knowledge before importing again.",
+  'passport.importError.failed':"The import failed. Your existing progress was kept.",
   'passport.activityOne':"Language Passport — 1 new word added",
   'passport.activityMany':"Language Passport — {count} new words added",
   'passport.activityReconciled':"Language Passport — current word count recorded",

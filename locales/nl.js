@@ -1,5 +1,14 @@
 window.LanguageJourneyLocales=window.LanguageJourneyLocales||{};
 window.LanguageJourneyLocales.nl={
+  'passport.row.form':"Nieuwe vervoeging",
+  'passport.inflectionBase':"Woordenboekvorm",
+  'passport.inflectionPolite':"Beleefde vorm · niet-verleden tijd",
+  'passport.importError.quota':"Browseropslag is vol. Maak eerst een JSON-back-up van je profiel voordat je opnieuw probeert.",
+  'passport.importError.security':"De browser blokkeert opslag. Controleer of lokale opslag beschikbaar is en probeer opnieuw.",
+  'passport.importError.conflict':"Je voortgang is gewijzigd sinds deze preview. Laad de opgeslagen voortgang en open de CSV opnieuw.",
+  'passport.importError.unavailable':"De browseropslag is niet beschikbaar. Exporteer eerst een JSON-back-up als dat lukt.",
+  'passport.importError.unverified':"De app kon de opslag niet bevestigen. Herlaad de pagina en controleer je kennis voordat je opnieuw importeert.",
+  'passport.importError.failed':"Importeren is mislukt. Je bestaande voortgang is behouden.",
   'passport.activityOne':"Language Passport — 1 nieuw woord toegevoegd",
   'passport.activityMany':"Language Passport — {count} nieuwe woorden toegevoegd",
   'passport.activityReconciled':"Language Passport — actuele woordmeting vastgelegd",

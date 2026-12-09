@@ -77,6 +77,7 @@ The objective is not simply to practise existing knowledge, but to expand the le
       if(r.record_type==='KANJI'&&r.word_type!=='reference'){
         const character=r.word.normalize('NFC').trim(), errors=[...(r.errors||[])];
         if(!/^\p{Script=Han}$/u.test(character))errors.push('Geef één kanjiteken per rij op.');
+        if(r.reading.length>2000||r.meaning.length>2000)errors.push('Lezing en betekenis mogen maximaal 2000 tekens bevatten.');
         const key=`KANJI:${character}`,status=errors.length?'error':knownKanji.has(character)||seen.has(key)?'duplicate':'kanji';
         if(!errors.length)seen.set(key,r.row);
         rows.push({row:r.row,status,item:{kind:'KANJI',lemma:character,reading:clean(r.reading),meaning:clean(r.meaning),contexts:[]},errors});

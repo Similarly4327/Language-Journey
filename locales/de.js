@@ -1,5 +1,14 @@
 window.LanguageJourneyLocales=window.LanguageJourneyLocales||{};
 window.LanguageJourneyLocales.de={
+  'passport.row.form':"Neue Flexionsform",
+  'passport.inflectionBase':"Wörterbuchform",
+  'passport.inflectionPolite':"Höfliche Form · Nichtvergangenheit",
+  'passport.importError.quota':"Der Browserspeicher ist voll. Exportiere vor einem neuen Versuch eine JSON-Sicherung deines Profils.",
+  'passport.importError.security':"Der Browser blockiert die Speicherung. Prüfe, ob der lokale Speicher verfügbar ist, und versuche es erneut.",
+  'passport.importError.conflict':"Dein Fortschritt hat sich seit der Vorschau geändert. Lade den gespeicherten Fortschritt und öffne die CSV erneut.",
+  'passport.importError.unavailable':"Der Browserspeicher ist nicht verfügbar. Exportiere nach Möglichkeit zuerst eine JSON-Sicherung.",
+  'passport.importError.unverified':"Die App konnte das Speichern nicht bestätigen. Lade die Seite neu und prüfe deinen Wissensstand vor einem neuen Import.",
+  'passport.importError.failed':"Der Import ist fehlgeschlagen. Dein bisheriger Fortschritt wurde beibehalten.",
   'passport.activityOne':"Language Passport — 1 neues Wort hinzugefügt",
   'passport.activityMany':"Language Passport — {count} neue Wörter hinzugefügt",
   'passport.activityReconciled':"Language Passport — aktueller Wortstand erfasst",
