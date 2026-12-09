@@ -110,6 +110,9 @@
       // Text-based IDs remain stable when a question moves or its order changes.
       const entry={id,displayText:text};manifest.audioUtterances.push(entry);add(entry,'sentence',text,kana,{level,lessonId});
     }
+    // Recall can offer an imported surface form without adding it to the course vocabulary.
+    const readPast={id:'utterance-yomimashita',displayText:'よみました',linkedWordIds:['vocab-よみます']};
+    manifest.audioUtterances.push(readPast);add(readPast,'sentence',readPast.displayText,'よみました');
     // A writing sign has an effect in a word, not an independent spoken syllable.
     // Placeholder patterns and lists are labels, not Japanese utterances. Play an
     // existing, reviewed course example instead of voicing the instructional text.

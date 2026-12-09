@@ -52719,6 +52719,23 @@
       "reviewBasis": "user-approved-model-comparison",
       "individuallyListened": false,
       "generatedAt": "2026-12-05T12:16:53.928Z"
+    },
+    {
+      "entryId": "utterance-yomimashita",
+      "displayText": "よみました",
+      "readingId": "default",
+      "audioTextKana": "よみました",
+      "voiceRole": "A",
+      "voiceFingerprint": "926d7b381645d69d94d67138c8491497f65d1c17c75dfa75a598a94a7c009b8a",
+      "path": "assets/audio/ja/sentences/2f807e29acbd6de2-A-19505e9d7a95140d.mp3",
+      "generationHash": "19505e9d7a95140db23f8352f4bd5737faa63ea9e7e0374225ac0fc6c3778123",
+      "pipelineVersion": "audio-v3.1",
+      "modelId": "eleven_v4",
+      "languageCode": "ja",
+      "reviewed": true,
+      "reviewBasis": "user-approved-model-comparison",
+      "individuallyListened": false,
+      "generatedAt": "2026-12-09T14:11:07.601Z"
     }
   ],
   "modelTransitionApproval": {

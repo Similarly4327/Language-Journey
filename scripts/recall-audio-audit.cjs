@@ -41,11 +41,20 @@ function audit({recordings=manifest,exists=file=>fs.existsSync(path.join(root,fi
   const fixture={id:'passport:audio-audit-shimasu',kana:'します',meaning:'doen',meanings:['doen'],passport:true,lessonId:'passport'};
   const dore=pool.find(c=>c.id==='vocab-どれ');
   for(const text of ['なんじ','します','どれ','きょう'])inspect(text,text==='します'?fixture:pool.find(c=>c.kana===text)||dore,'nl-jp','reported-options');
+  const reportedDecember9Options=['みせ','よみました','てつづき','ゆっくり'].map(text=>{
+    const word=probe.vocabCatalog.find(entry=>entry.kana===text);
+    const key=probe.answerOptionAudioKey(text,word?[word.id]:[]);
+    const reference=key===null?null:content.resolveAudioEntry(key,text);
+    const assets=key===null?[]:playback.resolve(content,recordings,key,text,'A')?.assets||[];
+    const paths=assets.map(asset=>asset.path);
+    const speaker=Boolean(probe.answerOptionAudioHtml(text,word?[word.id]:[]));
+    return {text,catalogWordId:word?.id||null,reading:reference?.pronunciation?.audioTextKana||null,audioEntryId:reference?.id||null,voiceRoles:assets.map(asset=>asset.voiceRole),paths,missingFiles:paths.filter(file=>!exists(file)),speaker};
+  });
   const items=[...rows.values()];for(const row of items)row.generated=generated.has(row.text+'|'+row.direction);
   const inspected=new Set(items.map(row=>row.text+'|'+row.direction));
   const uninspectedCandidateTexts=[...candidateUnion].filter(key=>!inspected.has(key));
   const missing=items.filter(x=>x.status!=='available');
-  return {scope:'maximal eligible course pool; exhaustive possible Japanese choices; imported reported form fixture',cards:pool.length,generatedQuestions:questions,candidateTexts:candidateUnion.size,uninspectedCandidateTexts,intentionallyHiddenOrthographyAnswers:hiddenOrthography,intentionallyHiddenOrthographyCandidateTexts:hiddenUnion.size,items:items.length,available:items.length-missing.length,missingCount:missing.length,uniqueJapaneseTexts:new Set(items.map(x=>x.text)).size,uniqueMissingTexts:[...new Set(missing.map(x=>x.text))],missing,details:items};
+  return {scope:'maximal eligible course pool; exhaustive possible Japanese choices; imported reported form fixture',cards:pool.length,generatedQuestions:questions,candidateTexts:candidateUnion.size,uninspectedCandidateTexts,intentionallyHiddenOrthographyAnswers:hiddenOrthography,intentionallyHiddenOrthographyCandidateTexts:hiddenUnion.size,items:items.length,available:items.length-missing.length,missingCount:missing.length,uniqueJapaneseTexts:new Set(items.map(x=>x.text)).size,uniqueMissingTexts:[...new Set(missing.map(x=>x.text))],missing,details:items,reportedDecember9Options};
 }
 if(require.main===module){const report=audit();const file=process.argv[2];if(file){fs.mkdirSync(path.dirname(path.resolve(file)),{recursive:true});fs.writeFileSync(file,JSON.stringify(report,null,2)+'\n');}console.log(JSON.stringify({...report,details:undefined},null,2));if(report.missingCount||report.uninspectedCandidateTexts.length)process.exitCode=1;}
 module.exports={audit};

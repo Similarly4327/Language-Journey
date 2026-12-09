@@ -10,3 +10,14 @@
 | Introductie vóór oefening | De onderzochte lessen gebruikten de eigen woordgroep als vraagdoel. In een éénwoordgroep konden afleiders uit een volgende groep komen doordat de oefenpool de hele catalogus als terugval gebruikte. De terugval gebruikt beschikbare bekende of aangeboden woorden. Op een verse kaart zonder veilige afleiders werkt omdraaien als zelfcontrole. |
 | Lesflow en medailles | Een afgerond deel A of B keert terug naar de open leskaart. De eerdere directe doorstart naar B is in de onderzochte versie niet gereproduceerd. Na beide delen volgt Koper. De lesactie heeft twee basisvragen per doel en een afzonderlijke vrijwillige foutenronde. Alleen de basisronde kan een promotie opleveren, maximaal één rangstap per les per lokale dag. |
 | Lexemen | De drie aantoonbare gekoppelde vormen, hun scope en de resterende lesstof staan in de [lexemenaudit](lexeme-forms-dec9.md). De unieke woordtelling gebruikt de ouder-ID. Bestaande woord- en review-IDs blijven leesbaar. |
+
+## Audio van de gemelde Recall-antwoorden
+
+| Antwoord | Controle en aanpak |
+| --- | --- |
+| みせ | `vocab-みせ` wijst in de onderzochte versie naar de bestaande opname. De resolver toont de speaker en de clip antwoordde live met HTTP 200. De eerder gemelde afwezigheid was niet reproduceerbaar met deze versie. |
+| よみました | De beleefde verleden vorm had geen exact audioregisteritem en geen clip. De centrale resolver kan nu `utterance-yomimashita` voor de volledige vorm selecteren. Eén opname is gegenereerd met ElevenLabs v4, stem A, uit de bestaande productieconfiguratie. Er is geen extra cursuswoord en de opname van よみます wordt niet als terugval gebruikt. |
+| てつづき | Bestaande clip onder `vocab-てつづき`; speaker en live HTTP 200 gecontroleerd. |
+| ゆっくり | Bestaande clip onder `vocab-ゆっくり`; speaker en live HTTP 200 gecontroleerd. |
+
+`node scripts/recall-audio-audit.cjs` rapporteert de vier vormen afzonderlijk naast de 435 gecontroleerde Japanse Recall-antwoorden. De meting omvat de bekende cursuspool en deze voorbeelden. Persoonlijke toekomstige imports en de brede audit van alle andere apponderdelen vallen buiten deze meting. Er is één generatieverzoek gedaan met vijf Japanse tekens. De test controleert de exacte tekstkoppeling en dat de speler bij een ontbrekend bestand of audioregisteritem geen opname van de basisvorm aanbiedt.

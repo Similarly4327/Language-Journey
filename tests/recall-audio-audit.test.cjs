@@ -51,3 +51,22 @@ test('kana and known whole kanji options retain exact canonical pronunciation',(
   }
   for(const text of ['あ','が','きゃ'])assert.match(probe.answerOptionAudioHtml(text),/data-audio-key=/,text);
 });
+
+test('the four reported choices have exact audio, including the imported polite past',()=>{
+  const probe=createProbe(),before=JSON.stringify(probe.state);
+  const choices=['みせ','よみました','てつづき','ゆっくり'];
+  for(const text of choices){
+    const key=probe.answerOptionAudioKey(text,['vocab-よみます','passport:past-reading']);
+    assert.notEqual(key,null,text);
+    assert.equal(content.resolveAudioEntry(key,text).pronunciation.audioTextKana,text);
+    assert.match(probe.answerOptionAudioHtml(text,['vocab-よみます']),/data-audio-key=/,text);
+  }
+  assert.equal(content.resolveAudioEntry(null,'よみました').id,'utterance-yomimashita');
+  assert.equal(content.vocabCatalog.some(word=>word.kana==='よみました'),false);
+  assert.equal(JSON.stringify(probe.state),before);
+
+  const recordings={...manifest,assets:manifest.assets.filter(asset=>asset.entryId!=='utterance-yomimashita')};
+  const withoutRecording=createProbe(recordings);
+  assert.equal(withoutRecording.answerOptionAudioHtml('よみました',['vocab-よみます']),'');
+  assert.match(withoutRecording.answerOptionAudioHtml('よみます'),/data-audio-key=/);
+});
