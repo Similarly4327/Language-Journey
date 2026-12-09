@@ -27,7 +27,18 @@ test('restore failures leave original progress intact',()=>{
   assert.throws(()=>target.api.restore(preview,{confirmed:true}),/quota/);
   assert.equal(target.storage.get('progress'),before);assert.equal(target.committed,false);
  }
- const target=setup({conflict:true});assert.throws(()=>target.api.export(),/conflict/);
+ const target=setup({conflict:true});const preview=target.api.preview(target.api.export());
+ assert.throws(()=>target.api.restore(preview,{confirmed:true}),/conflict/);
+});
+test('emergency export needs no lock, read or write and marks divergent in-memory data',()=>{
+ const target=setup();const snapshot={...target.original,state:{...target.original.state,studyTracker:{sessions:Array.from({length:3000},(_,i)=>({id:`event-${i}`,title:'x'.repeat(300)})),events:[]}}};
+ const unavailable=()=>{throw new Error('storage is blocked')};
+ const api=create({courseId:'japanese',storageKey:'progress',storage:{getItem:unavailable,setItem:unavailable},lock:unavailable,isCurrent:unavailable,snapshot:()=>snapshot,capture:()=>({status:'conflict',includesUnsavedChanges:true,lastSavedAt:null})});
+ const file=JSON.parse(api.export());
+ assert.deepEqual(file.progress,snapshot);
+ assert.equal(file.capture.includesUnsavedChanges,true);
+ assert.equal(api.preview(JSON.stringify(file)).captureStatus,'conflict');
+ assert.equal(target.committed,false);
 });
 test('corrupt incompatible and cross-course files are rejected before writes',()=>{
  const target=setup();const before=target.storage.get('progress');

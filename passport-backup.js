@@ -62,16 +62,17 @@
       validate(snapshot,adapter.courseId);
       const knownIds=new Set([...snapshot.state.introducedVocabIds||[],...Object.keys(snapshot.state.vocabFirstSeen||{}),...Object.keys(snapshot.state.flashcardProgress?.cards||{}).map(key=>key.split('::')[0]).filter(id=>id.startsWith('vocab-'))]);
       for(const entry of snapshot.state.passportKnowledge?.entries||[])knownIds.add(entry.officialId||entry.parentId||entry.id);
-      const result=Object.freeze({courseId:adapter.courseId,profile:'local',version:snapshot.version,exportedAt:createdAt,savedAt:snapshot.savedAt||null,learnerName:typeof snapshot.state.userName==='string'?snapshot.state.userName:'',rankCount:Object.values(snapshot.ranks).filter(row=>row.rank).length,recallCards:Object.keys(snapshot.state.flashcardProgress?.cards||{}).length,knownWordCount:knownIds.size});
+      const captureStatus=file?.capture?.status;
+      const result=Object.freeze({courseId:adapter.courseId,profile:'local',version:snapshot.version,exportedAt:createdAt,savedAt:snapshot.savedAt||null,captureStatus:['pending','conflict','unavailable','partial'].includes(captureStatus)?captureStatus:null,learnerName:typeof snapshot.state.userName==='string'?snapshot.state.userName:'',rankCount:Object.values(snapshot.ranks).filter(row=>row.rank).length,recallCards:Object.keys(snapshot.state.flashcardProgress?.cards||{}).length,knownWordCount:knownIds.size});
       previews.set(result,JSON.stringify(snapshot));return result;
     }
     return Object.freeze({
       preview,
-      export(){return adapter.lock(()=>{
-        if(!adapter.isCurrent())fail('conflict');
-        const progress=JSON.parse(JSON.stringify(adapter.snapshot()));validate(progress,adapter.courseId);
-        return JSON.stringify({format:FORMAT,backupVersion:1,exportedAt:new Date().toISOString(),scope:{courseId:adapter.courseId,profile:'local'},progress},null,2);
-      })},
+      export(){
+        const progress=validate(adapter.snapshot(),adapter.courseId);
+        const capture=adapter.capture?.(progress);
+        return JSON.stringify({format:FORMAT,backupVersion:1,exportedAt:new Date().toISOString(),scope:{courseId:adapter.courseId,profile:'local'},...(capture?{capture}:{}),progress});
+      },
       restore(selection,consent){
         if(consent?.confirmed!==true)fail('confirmation');
         const raw=previews.get(selection);if(!raw)fail('preview');
