@@ -1,5 +1,7 @@
 window.LanguageJourneyLocales=window.LanguageJourneyLocales||{};
 window.LanguageJourneyLocales.nl={
+  'flashcards.legacyCheckpointPending':"Geplande Recall staat tijdelijk stil. De oude Recall-gegevens blijven bewaard omdat het herstelpunt nog niet kon worden bevestigd. Vrij oefenen, lessen en CSV-import blijven beschikbaar.",
+  'passport.restoreCheckpointFailed':"Het huidige profiel kon niet veilig als herstelpunt worden bevestigd. JSON-herstel is afgebroken. Je huidige profiel is niet vervangen.",
   'passport.backupCapture.pending':"Download gestart. Deze back-up bevat wijzigingen die nog niet zijn opgeslagen.",
   'passport.backupCapture.conflict':"Download gestart. Dit is de stand van dit tabblad. Een ander tabblad kan nieuwere voortgang bevatten.",
   'passport.backupCapture.unavailable':"Download gestart. Dit is de stand die nu in de app zichtbaar is. Opslag is niet bevestigd.",

@@ -91,3 +91,36 @@ test('legacy backup is exact and historical full credit remains after a real lap
   assert.equal(score(reloaded),318);
   assert.ok(reloaded.getRecallSession().queue.some(q=>q.cardId===cat&&q.direction==='nl-jp'));
 });
+
+test('checkpoint quota leaves the exact legacy mastery and SRS in ordinary saves, imports and emergency export',()=>{
+  const card={dueAt:today,intervalDays:7,repetitions:3,lapses:0,lastReviewedAt:today-604800000,lastGrade:'knew'};
+  const legacy={...known,jlptMilestones:{version:2,scale:'LJ-JLPT-v2',lexemes:{[cat]:{everMastered:true,creditUnits:5}},attempts:{old:{correct:true}}},
+    jlptPracticeScores:{version:1,words:{'vocab-いぬ':{units:2}}},flashcardProgress:{version:1,cards:{[cat]:card}}};
+  const original=JSON.stringify({version:9,state:legacy,ranks:{}}),checkpoint=key+':before-recall-mastery-v4';
+  const sharedStorage=new Map([[key,original],[checkpoint,'existing recovery point']]);
+  const onStorageWrite=target=>{if(target.startsWith(checkpoint))throw new DOMException('fixture','QuotaExceededError')};
+  const app=createCrashCourseProbe({sharedStorage,now:today,onStorageWrite});
+  assert.equal(score(app),330,'legacy mastery is visible');
+  app.createFlashcardSession([{cardId:cat,direction:'jp-nl',answerChoices:['kat']}],'scheduled');
+  assert.equal(app.state.flashcardSession,null,'scheduled Recall does not mutate a read-only mastery view');
+  assert.equal(app.saveProgress(),true);
+  const input=csv.exportCSV({items:[{lemma:'先生',reading:'せんせい',meaning:'leraar'}]});
+  assert.equal(app.applyPassportImport(app.passportImportPlan(input).rows,app.state.passportKnowledge),true);
+  const durable=app.persisted().state;
+  for(const field of ['jlptMilestones','jlptPracticeScores','flashcardProgress']){
+    assert.deepEqual(durable[field],legacy[field]);
+    assert.deepEqual(JSON.parse(app.passportBackup.export()).progress.state[field],legacy[field]);
+  }
+  assert.equal(sharedStorage.get(checkpoint),'existing recovery point');
+  const reload=createCrashCourseProbe({sharedStorage,now:today,onStorageWrite});
+  assert.equal(score(reload),330);
+  const before=sharedStorage.get(key);
+  assert.equal(reload.applyPassportImport(reload.passportImportPlan(input).rows,reload.state.passportKnowledge),true);
+  assert.equal(sharedStorage.get(key),before);
+
+  const converted=createCrashCourseProbe({sharedStorage,now:today});
+  assert.equal(sharedStorage.get(checkpoint+':1'),before);
+  assert.equal(converted.saveProgress(),true);
+  assert.equal(converted.persisted().state.jlptMilestones.version,4);
+  assert.equal(sharedStorage.get(checkpoint),'existing recovery point');
+});

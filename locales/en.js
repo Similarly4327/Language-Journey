@@ -1,5 +1,7 @@
 window.LanguageJourneyLocales=window.LanguageJourneyLocales||{};
 window.LanguageJourneyLocales.en={
+  'flashcards.legacyCheckpointPending':"Scheduled Recall is temporarily paused. The old Recall data is kept because its recovery copy could not yet be verified. Free practice, lessons and CSV import remain available.",
+  'passport.restoreCheckpointFailed':"The current profile could not be verified in a recovery copy. JSON restore was stopped. Your current profile was not replaced.",
   'passport.backupCapture.pending':"Download started. This backup includes changes that have not been saved yet.",
   'passport.backupCapture.conflict':"Download started. This is the state of this tab. Another tab may have newer progress.",
   'passport.backupCapture.unavailable':"Download started. This is the state currently visible in the app. Storage could not be verified.",

@@ -46,6 +46,27 @@
   }
   function create(adapter){
     const previews=new WeakMap();
+    function protectBeforeRestore(progress){
+      const base=adapter.storageKey+':passport-before-restore',expected=JSON.stringify(progress);
+      const currentRaw=adapter.storage.getItem(adapter.storageKey);
+      const {savedAt,...current}=currentRaw===null?{}:JSON.parse(currentRaw);
+      const storedProgress=currentRaw!==null&&JSON.stringify(current)!==expected?currentRaw:undefined;
+      let suffix=0;
+      while(true){
+        const key=suffix?`${base}:${suffix}`:base;
+        const existing=adapter.storage.getItem(key);
+        if(existing===null){
+          const recovery=JSON.stringify({format:FORMAT,backupVersion:1,exportedAt:new Date().toISOString(),scope:{courseId:adapter.courseId,profile:'local'},progress,storedProgress});
+          adapter.storage.setItem(key,recovery);
+          if(adapter.storage.getItem(key)!==recovery)fail('checkpoint');
+          return;
+        }
+        let saved;
+        try{saved=JSON.parse(existing)}catch{}
+        if(saved?.format===FORMAT&&saved.backupVersion===1&&saved.scope?.courseId===adapter.courseId&&saved.scope.profile==='local'&&JSON.stringify(saved.progress)===expected&&saved.storedProgress===storedProgress)return;
+        suffix++;
+      }
+    }
     function preview(text){
       if(typeof text!=='string'||text.length>MAX_BYTES)fail('size');
       let file;try{file=JSON.parse(text)}catch{fail('corrupt')}
@@ -79,11 +100,14 @@
         return adapter.lock(()=>{
           if(!adapter.isCurrent())fail('conflict');
           const snapshot=validate(JSON.parse(raw),adapter.courseId);
-          // A single progress-key write is the commit. Never mutate live state before it.
-          const previous=JSON.stringify(adapter.snapshot());
-          adapter.storage.setItem(adapter.storageKey+':passport-before-restore',JSON.stringify({format:FORMAT,backupVersion:1,exportedAt:new Date().toISOString(),scope:{courseId:adapter.courseId,profile:'local'},progress:JSON.parse(previous)}));
+          try{protectBeforeRestore(validate(adapter.snapshot(),adapter.courseId))}
+          catch(error){throw new Error('checkpoint',{cause:error})}
           if(!adapter.isCurrent())fail('conflict');
-          adapter.storage.setItem(adapter.storageKey,JSON.stringify({...snapshot,savedAt:new Date().toISOString()}));
+          const next=JSON.stringify({...snapshot,savedAt:new Date().toISOString()});
+          adapter.storage.setItem(adapter.storageKey,next);
+          let persisted;
+          try{persisted=adapter.storage.getItem(adapter.storageKey)}catch{fail('unverified')}
+          if(persisted!==next)fail('unverified');
           previews.delete(selection);
           adapter.committed();
           return {ok:true};

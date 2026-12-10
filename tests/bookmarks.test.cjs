@@ -19,9 +19,9 @@ test('bookmark captures the issued variant, toggles without credit, and survives
   assert.deepEqual(Array.from(item.choices),['B','A']);assert.equal(item.question.context,'10:15 東京');
   assert.equal(env.api.bookmarkKey({...item,choices:['A','B'],question:{...item.question,revealed:true,answerUnlockAt:99}}),item.key);
   q.context='11:30 大阪';assert.equal(item.question.context,'10:15 東京');
-  let raw='';const adapter={courseId:'ja',storageKey:'progress',storage:{setItem:(key,value)=>{raw=value}},lock:fn=>fn(),isCurrent:()=>true,snapshot:()=>({version:9,state,ranks:{}}),committed:()=>{}};
+  const saved=new Map();const adapter={courseId:'ja',storageKey:'progress',storage:{getItem:key=>saved.get(key)??null,setItem:(key,value)=>saved.set(key,value)},lock:fn=>fn(),isCurrent:()=>true,snapshot:()=>({version:9,state,ranks:{}}),committed:()=>{}};
   const backup=create(adapter),file=await backup.export(),preview=backup.preview(file);await backup.restore(preview,{confirmed:true});
-  assert.equal(JSON.parse(raw).state.bookmarks[0].question.context,'10:15 東京');
+  assert.equal(JSON.parse(saved.get('progress')).state.bookmarks[0].question.context,'10:15 東京');
   button.onclick();assert.equal(state.bookmarks.length,0);button.onclick();assert.equal(state.bookmarks.length,1);
   assert.equal(JSON.stringify([state.flashcardProgress,state.guidelineEvidence]),untouched);
 });

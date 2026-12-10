@@ -4,7 +4,7 @@ const {create}=require('../passport-backup.js');
 function setup({failKey,conflict=false}={}){
  const original={version:9,state:{courseId:'japanese',userName:'Ada',flashcardProgress:{version:1,cards:{'vocab-ねこ::jp-nl':{dueAt:700,repetitions:3}}}},ranks:{lesson:{rank:'Gold',attempts:3}},itemMastery:{a:{score:2}},vocabMastery:{b:{score:3}}};
  const storage=new Map([['progress',JSON.stringify(original)]]);let committed=false;
- const api=create({courseId:'japanese',storageKey:'progress',snapshot:()=>original,isCurrent:()=>!conflict,lock:action=>action(),storage:{setItem(key,value){if(key===failKey)throw Error('quota');storage.set(key,value)}},committed(){committed=true}});
+ const api=create({courseId:'japanese',storageKey:'progress',snapshot:()=>original,isCurrent:()=>!conflict,lock:action=>action(),storage:{getItem:key=>storage.get(key)??null,setItem(key,value){if(key===failKey)throw Error('quota');storage.set(key,value)}},committed(){committed=true}});
  return {api,storage,original,get committed(){return committed}};
 }
 test('course backup round trip preserves ranks mastery and Recall and writes restore point first',()=>{
@@ -24,11 +24,27 @@ test('preview accepts historical progress and Recall debug exports without chang
 test('restore failures leave original progress intact',()=>{
  for(const failKey of ['progress','progress:passport-before-restore']){
   const target=setup({failKey});const before=target.storage.get('progress'),preview=target.api.preview(target.api.export());
-  assert.throws(()=>target.api.restore(preview,{confirmed:true}),/quota/);
+  assert.throws(()=>target.api.restore(preview,{confirmed:true}),failKey.endsWith('before-restore')?/checkpoint/:/quota/);
   assert.equal(target.storage.get('progress'),before);assert.equal(target.committed,false);
  }
  const target=setup({conflict:true});const preview=target.api.preview(target.api.export());
  assert.throws(()=>target.api.restore(preview,{confirmed:true}),/conflict/);
+});
+test('a verified existing recovery copy can be reused without allocating another full profile',()=>{
+ const target=setup({failKey:'progress:passport-before-restore'});
+ const recovery=target.api.export();target.storage.set('progress:passport-before-restore',recovery);
+ const replacement={...target.original,state:{...target.original.state,userName:'Nieuwe naam'}};
+ const preview=target.api.preview(JSON.stringify(replacement));
+ assert.deepEqual(target.api.restore(preview,{confirmed:true}),{ok:true});
+ assert.equal(target.storage.get('progress:passport-before-restore'),recovery);
+ assert.equal(JSON.parse(target.storage.get('progress')).state.userName,'Nieuwe naam');
+});
+test('existing different restore points are preserved',()=>{
+ const target=setup();target.storage.set('progress:passport-before-restore','previous recovery point');
+ const preview=target.api.preview(target.api.export());
+ assert.equal(target.api.restore(preview,{confirmed:true}).ok,true);
+ assert.equal(target.storage.get('progress:passport-before-restore'),'previous recovery point');
+ assert.deepEqual(JSON.parse(target.storage.get('progress:passport-before-restore:1')).progress,target.original);
 });
 test('emergency export needs no lock, read or write and marks divergent in-memory data',()=>{
  const target=setup();const snapshot={...target.original,state:{...target.original.state,studyTracker:{sessions:Array.from({length:3000},(_,i)=>({id:`event-${i}`,title:'x'.repeat(300)})),events:[]}}};

@@ -1,5 +1,7 @@
 window.LanguageJourneyLocales=window.LanguageJourneyLocales||{};
 window.LanguageJourneyLocales.de={
+  'flashcards.legacyCheckpointPending':"Geplante Wiederholungen sind vorübergehend pausiert. Alte Recall-Daten bleiben erhalten, weil die Sicherung noch nicht bestätigt werden konnte. Freies Üben, Lektionen und der CSV-Import bleiben verfügbar.",
+  'passport.restoreCheckpointFailed':"Das aktuelle Profil konnte nicht als Sicherung bestätigt werden. Die JSON-Wiederherstellung wurde abgebrochen. Dein aktuelles Profil wurde nicht ersetzt.",
   'passport.backupCapture.pending':"Download gestartet. Diese Sicherung enthält noch nicht gespeicherte Änderungen.",
   'passport.backupCapture.conflict':"Download gestartet. Dies ist der Stand dieses Tabs. Ein anderer Tab kann neueren Fortschritt haben.",
   'passport.backupCapture.unavailable':"Download gestartet. Dies ist der sichtbare Stand. Der Speicherstatus ist nicht bestätigt.",
