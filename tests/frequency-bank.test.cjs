@@ -7,7 +7,7 @@ test('ranked 10,000 forms have distinct stable IDs and retain their audio decisi
  assert.equal(forms.size,10000);
  assert.equal(new Set(rows.map(r=>r.id)).size,10000);
  assert.deepEqual(rows.map(r=>r.rank),Array.from({length:10000},(_,i)=>i+1));
- assert.deepEqual([report.reuse,report.jobs,report.characters],[130,7634,26517]);
+ assert.deepEqual([report.reuse,report.jobs,report.characters],[135,7629,26498]);
  assert.equal(report.reuse+report.jobs+report.withoutReading+report.ambiguous+report.contextRequired,10000);
  const reused=rows.find(row=>reuse[row.id]);
  assert.equal(bank.match(forms,reuse,reused.form,reused.readings[0]).status,'existing-v4');

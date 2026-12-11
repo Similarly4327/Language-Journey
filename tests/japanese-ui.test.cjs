@@ -30,7 +30,7 @@ test('Level 11 lessons 2–5, later headers and quiz contexts share the same lea
       if(course.lessons[index].integrationExam){assert.match(app.element('testThematic').innerHTML,/Integratie-examen/);continue}
       assert.match(app.element('testThematic').innerHTML,new RegExp(`レベル ${level} · レッスン ${index+1}/5`));
       assert.ok(app.thematicQuizTitle(course,course.lessons[index]).includes(`レッスン ${index+1}`));
-      assert.match(app.element('thematicBody').innerHTML,/Lestoets/);
+      assert.match(app.element('testThematic').innerHTML+app.element('thematicBody').innerHTML,/Lestoets/);
       assert.doesNotMatch(app.element('testThematic').innerHTML,/\bLes \d/);
     }
   }

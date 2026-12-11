@@ -43,7 +43,7 @@ test('only Japanese-time reading questions lose digital labels in every generate
 
 test('two exercise labels depend on actual introduction while block order and IDs remain untouched',()=>{
   const app=createCrashCourseProbe({width:375});app.state.level=10;app.state.screen='module';app.openThematicLesson(0);
-  assert.equal(app.thematicExerciseLabel(1),'Oefening 1');assert.match(app.element('thematicBody').innerHTML,/Oefening 2/);assert.doesNotMatch(app.element('thematicBody').innerHTML,/Blok|A → B|A \+ B|C \+ D/);
+  assert.equal(app.thematicExerciseLabel(1),'Oefening 1');assert.match(app.element('thematicBody').innerHTML,/Module B/);assert.doesNotMatch(app.element('thematicBody').innerHTML,/Blok|A → B|A \+ B|C \+ D/);
   app.state.introducedVocabIds.push('vocab-れんしゅう');assert.equal(app.thematicExerciseLabel(2),'れんしゅう 2');
   assert.deepEqual(content.thematicCourses[10].lessons[0].didactics.microblocks.map(b=>b.key),['A','B','C','D']);
 });

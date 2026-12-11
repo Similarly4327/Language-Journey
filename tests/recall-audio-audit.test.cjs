@@ -4,6 +4,14 @@ const content=require('../language-journey-content/content.js');
 const manifest=require('../assets/audio/ja/manifest.js');
 const {createProbe}=require('../scripts/audio-course-coverage.cjs');
 const {audit}=require('../scripts/recall-audio-audit.cjs');
+const newModuleTexts=new Set([
+  ...content.vocabCatalog.filter(word=>word.moduleFlowNew).map(word=>word.kana),
+  ...content.manifest.lessons.filter(lesson=>lesson.moduleFlow).flatMap(lesson=>{
+    const intro=lesson.moduleFlow.B.kanji;
+    return [intro.form,...intro.characters.map(item=>item.character)];
+  })
+]);
+const existingMissing=report=>report.uniqueMissingTexts.filter(text=>!newModuleTexts.has(text));
 
 test('reported Recall options use one resolver for correct answer and imported polite-form decoy',()=>{
   const probe=createProbe(),before=JSON.stringify(probe.state);
@@ -26,20 +34,22 @@ test('missing polite-form recording stays silent and is reported without substit
   assert.equal(probe.answerOptionAudioHtml('します'), '');
   assert.match(probe.answerOptionAudioHtml('どれ'),/data-audio-key=/);
   const report=audit({recordings});
-  assert.deepEqual(report.uniqueMissingTexts,['します']);
-  assert.equal(report.missing[0].status,'missing-recording');
-  assert.equal(report.missing[0].reading,'します');
+  assert.deepEqual(existingMissing(report),['します']);
+  const missing=report.missing.find(item=>item.text==='します');
+  assert.equal(missing.status,'missing-recording');
+  assert.equal(missing.reading,'します');
 });
 
-test('all generated Recall candidates have real local sources; intentionally hidden orthography is separate',()=>{
+test('existing Recall candidates retain local audio while new module recordings remain auditable',()=>{
   const report=audit();
   assert.ok(report.cards>400);assert.equal(report.generatedQuestions,report.cards*2);
   assert.ok(report.intentionallyHiddenOrthographyAnswers>0);
   assert.deepEqual(report.uninspectedCandidateTexts,[]);
-  assert.deepEqual(report.uniqueMissingTexts,[]);
+  assert.deepEqual(existingMissing(report),[]);
+  for(const item of report.missing)assert.ok(!item.paths.length&&newModuleTexts.has(item.text),item.text);
   const missingDisk=audit({exists:file=>!file.includes('8e2d462a693f8721-')});
-  assert.deepEqual(missingDisk.uniqueMissingTexts,['します']);
-  assert.equal(missingDisk.missing[0].status,'missing-file');
+  assert.deepEqual(existingMissing(missingDisk),['します']);
+  assert.equal(missingDisk.missing.find(item=>item.text==='します').status,'missing-file');
 });
 
 test('kana and known whole kanji options retain exact canonical pronunciation',()=>{

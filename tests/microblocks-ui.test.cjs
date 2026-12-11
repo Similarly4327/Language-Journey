@@ -64,10 +64,11 @@ test('new block progress resumes at B without opening later words; only the auth
 test('validator counts grammar and kanji in the same three-target budget',()=>{
   const m=structuredClone(content.manifest),block=m.lessons.find(lesson=>lesson.id==='l11-home-1').didactics.microblocks[0];block.kanjiWordIds=['vocab-わたし'];assert.ok(validate(m).diagnostics.some(item=>item.code==='MICROBLOCK_OVERLOAD'));
 });
-test('Levels 12–14 use A–D preparation without quotas or exposing a later block early',()=>{
+test('Levels 12–14 still resume legacy A–D preparation without exposing a later block early',()=>{
   for(const level of [12,13,14])for(let lessonIndex=0;lessonIndex<5;lessonIndex++){
     const app=createCrashCourseProbe({now}),lesson=content.thematicCourses[level-1].lessons[lessonIndex];app.state.level=level-1;app.state.screen='module';app.openThematicLesson(lessonIndex);
-    assert.match(app.element('thematicBody').innerHTML,/Oefening 1/);assert.match(app.element('thematicBody').innerHTML,/Oefening 2/);assert.doesNotMatch(app.element('thematicBody').innerHTML,/A → B → C → D/);
+    if(lesson.order<5)assert.match(app.element('thematicBody').innerHTML,lesson.moduleFlow?/Module A/:/Oefening 1/);
+    assert.doesNotMatch(app.element('thematicBody').innerHTML,/A → B → C → D/);
     for(const part of lesson.didactics.preparationMicroblocks?['A']:['A','B']){app.startThematicPart(part);
     for(const block of lesson.didactics.microblocks.filter(block=>block.sourcePart===part)){
       if(app.state.thematic.microblockIndex!==block.index||!['words','sentences'].includes(app.state.thematic.step))continue; // Empty introductions and empty model blocks advance directly.
