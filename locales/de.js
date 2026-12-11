@@ -1,6 +1,10 @@
 window.LanguageJourneyLocales=window.LanguageJourneyLocales||{};
 window.LanguageJourneyLocales.de={
   'flashcards.legacyCheckpointPending':"Geplante Wiederholungen sind vorübergehend pausiert. Alte Recall-Daten bleiben erhalten, weil die Sicherung noch nicht bestätigt werden konnte. Freies Üben, Lektionen und der CSV-Import bleiben verfügbar.",
+  'flashcards.checkingRecovery':'Deine Sicherung wird geprüft. Geplante Wiederholungen sind verfügbar, sobald Prüfung und Speicherung erfolgreich waren.',
+  'flashcards.retryRecovery':'Sicherung erneut prüfen',
+  'flashcards.recoveryError':'Die Prüfung konnte nicht abgeschlossen werden ({error}). Du kannst deine Sicherung herunterladen und es erneut versuchen.',
+  'flashcards.recoveryConflict':'Ein anderer Tab hat deinen Fortschritt geändert. Öffne die App erneut, um mit dem zuletzt gespeicherten Stand fortzufahren.',
   'passport.restoreCheckpointFailed':"Das aktuelle Profil konnte nicht als Sicherung bestätigt werden. Die JSON-Wiederherstellung wurde abgebrochen. Dein aktuelles Profil wurde nicht ersetzt.",
   'passport.backupCapture.pending':"Download gestartet. Diese Sicherung enthält noch nicht gespeicherte Änderungen.",
   'passport.backupCapture.conflict':"Download gestartet. Dies ist der Stand dieses Tabs. Ein anderer Tab kann neueren Fortschritt haben.",
@@ -146,7 +150,7 @@ window.LanguageJourneyLocales.de={
   'flashcards.freeDirection':"Übungsrichtung",
   'flashcards.freeSelection':"{count} Wörter in deiner Übungsauswahl",
   'flashcards.emptyFree':"Deine Auswahl enthält keine verfügbaren Wörter. Wähle eine behandelte Lektion.",
-  'flashcards.countHelp':"Pool: einzigartige freigeschaltete Wörter. Fällig: Karten, deren Wiederholungszeit erreicht ist. Neu: Karten ohne Bewertung. Später geplant: Karten mit zukünftiger Wiederholungszeit.",
+  'flashcards.countHelp':"Der Pool zählt eindeutige Wort- und Kanji-Karten. Fällig, Neu und Später geplant zählen jede Richtung einzeln. Eine Karte kann in beiden Richtungen mit jeweils eigenem Status zählen.",
   'flashcards.infoAuto':"Auto wählt fällige Karten, dann neue Karten. Nur Wörter aus einer Herkunftslektion oder Levelprüfung mit mindestens Copper zählen.",
   'flashcards.infoManual':"Bei Frei üben wählst du Lektionen und eine Richtung aus denselben freigeschalteten Wörtern. Dein SRS-Zeitplan bleibt unverändert.",
   'flashcards.infoSrs':"Japanisch → Niederländisch und Niederländisch → Japanisch haben eigene Karten und Zeitpläne (SRS). Fehler kommen früher zurück, richtige Antworten später. Der Pool zählt jedes Wort einmal.",

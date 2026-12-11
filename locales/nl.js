@@ -1,6 +1,10 @@
 window.LanguageJourneyLocales=window.LanguageJourneyLocales||{};
 window.LanguageJourneyLocales.nl={
   'flashcards.legacyCheckpointPending':"Geplande Recall staat tijdelijk stil. De oude Recall-gegevens blijven bewaard omdat het herstelpunt nog niet kon worden bevestigd. Vrij oefenen, lessen en CSV-import blijven beschikbaar.",
+  'flashcards.checkingRecovery':'Je herstelpunt wordt gecontroleerd. Geplande Recall komt beschikbaar zodra de controle en het opslaan zijn gelukt.',
+  'flashcards.retryRecovery':'Herstelpunt opnieuw controleren',
+  'flashcards.recoveryError':'De controle kon niet worden afgerond ({error}). Download eventueel je back-up en probeer het opnieuw.',
+  'flashcards.recoveryConflict':'Een ander tabblad heeft je voortgang gewijzigd. Open de app opnieuw om met de laatst opgeslagen voortgang verder te gaan.',
   'passport.restoreCheckpointFailed':"Het huidige profiel kon niet veilig als herstelpunt worden bevestigd. JSON-herstel is afgebroken. Je huidige profiel is niet vervangen.",
   'passport.backupCapture.pending':"Download gestart. Deze back-up bevat wijzigingen die nog niet zijn opgeslagen.",
   'passport.backupCapture.conflict':"Download gestart. Dit is de stand van dit tabblad. Een ander tabblad kan nieuwere voortgang bevatten.",
@@ -146,7 +150,7 @@ window.LanguageJourneyLocales.nl={
   'flashcards.freeDirection':"Oefenrichting",
   'flashcards.freeSelection':"{count} woorden in je oefenselectie",
   'flashcards.emptyFree':"Je selectie bevat geen beschikbare woorden. Kies een behandelde les.",
-  'flashcards.countHelp':"Pool: unieke vrijgespeelde woorden. Aan de beurt: bestaande kaarten waarvan de herhaaltijd is bereikt. Nieuw: kaarten zonder review. Later gepland: kaarten met een toekomstige herhaaltijd.",
+  'flashcards.countHelp':"De pool telt unieke woord- en kanjikaarten. Aan de beurt, Nieuw en Later gepland tellen per richting. Een kaart kan daardoor in twee richtingen meetellen, elk met een eigen status.",
   'flashcards.infoAuto':"Auto kiest kaarten die nu aan de beurt zijn, daarna nieuwe kaarten. Alleen woorden uit een bronles of levelexamen met minimaal Koper tellen mee.",
   'flashcards.infoManual':"Bij Vrij oefenen kies je zelf lessen en een richting uit dezelfde vrijgespeelde woorden. Je SRS-planning verandert daar niet.",
   'flashcards.infoSrs':"Japans → Nederlands en Nederlands → Japans hebben elk hun eigen kaart en planning (SRS). Fouten keren eerder terug; goede antwoorden later. De pool telt elk woord één keer.",

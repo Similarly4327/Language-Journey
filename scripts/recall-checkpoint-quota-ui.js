@@ -44,6 +44,8 @@ async page => {
       await tab.addInitScript(({key,checkpoint})=>{
         const write=Storage.prototype.setItem;
         window.writeFailures=[];
+        // These scenarios exercise the safe deferral path when both recovery stores fail.
+        IDBFactory.prototype.open=()=>{throw new DOMException('Synthetic storage denial','SecurityError')};
         Storage.prototype.setItem=function(name,value){
           if(this===localStorage&&(name.startsWith(checkpoint)||(window.denyPrimary&&name===key)||(window.denyRestore&&name.startsWith(`${key}:passport-before-restore`)))){
             window.writeFailures.push(name===key?'primary':name.startsWith(checkpoint)?'mastery':'restore');

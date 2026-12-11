@@ -1,6 +1,10 @@
 window.LanguageJourneyLocales=window.LanguageJourneyLocales||{};
 window.LanguageJourneyLocales.en={
   'flashcards.legacyCheckpointPending':"Scheduled Recall is temporarily paused. The old Recall data is kept because its recovery copy could not yet be verified. Free practice, lessons and CSV import remain available.",
+  'flashcards.checkingRecovery':'Your recovery copy is being checked. Scheduled Recall will become available when verification and saving succeed.',
+  'flashcards.retryRecovery':'Check recovery copy again',
+  'flashcards.recoveryError':'The check could not be completed ({error}). You can download your backup and try again.',
+  'flashcards.recoveryConflict':'Another tab changed your progress. Reopen the app to continue with the latest saved progress.',
   'passport.restoreCheckpointFailed':"The current profile could not be verified in a recovery copy. JSON restore was stopped. Your current profile was not replaced.",
   'passport.backupCapture.pending':"Download started. This backup includes changes that have not been saved yet.",
   'passport.backupCapture.conflict':"Download started. This is the state of this tab. Another tab may have newer progress.",
@@ -146,7 +150,7 @@ window.LanguageJourneyLocales.en={
   'flashcards.freeDirection':"Practice direction",
   'flashcards.freeSelection':"{count} words in your practice selection",
   'flashcards.emptyFree':"Your selection has no available words. Choose a lesson you have studied.",
-  'flashcards.countHelp':"Pool: unique unlocked words. Due: reviewed cards whose review time has arrived. New: cards without a review. Upcoming: cards with a future review time.",
+  'flashcards.countHelp':"The pool counts unique word and kanji cards. Due, New and Upcoming count each direction separately. A card can count in two directions, each with its own status.",
   'flashcards.infoAuto':"Auto chooses due cards, then new cards. Only words from a source lesson or level exam completed with at least Copper qualify.",
   'flashcards.infoManual':"Free practice lets you choose lessons and a direction from the same unlocked words. It does not change your SRS schedule.",
   'flashcards.infoSrs':"Japanese → Dutch and Dutch → Japanese each have their own card and review schedule (SRS). Mistakes return sooner; correct answers later. The pool counts each word once.",
